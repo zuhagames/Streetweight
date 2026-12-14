@@ -159,7 +159,10 @@ randFree=function(cx,cz,r,minR){for(let k=0;k<40;k++){const a=Math.random()*6.28
 function walkSpot(x,z,r0,r1){for(let k=0;k<60;k++){const p=WALKPTS[Math.random()*WALKPTS.length|0],d=Math.hypot(p[0]-x,p[1]-z);if(d>r0&&d<r1&&freeAt(p[0],p[1]))return new V(p[0],baseH(p[0],p[1]),p[1])}return null}
 
 // ---------- build it all ----------
-buildWorld=function(A){const t0=performance.now();S.remove(grid);S.remove(ground);for(const m of meshes)S.remove(m);meshes.length=0;solids.length=0;SGRID.clear();RGRID.clear();LADDERS.length=0;meshes.push(COL);
+// building the island takes a second on a fast PC and many on a slow one: the work is cut into steps,
+// so the page stays answerable and the loading text can change
+const bwY=()=>new Promise(ok=>setTimeout(ok,0));
+buildWorld=async function(A){const t0=performance.now();S.remove(grid);S.remove(ground);for(const m of meshes)S.remove(m);meshes.length=0;solids.length=0;SGRID.clear();RGRID.clear();LADDERS.length=0;meshes.push(COL);
  S.fog.color.setRGB(.5,.62,.75);S.fog.near=55;S.fog.far=250;S.background=null;C.far=900;C.updateProjectionMatrix();sky.scale.setScalar(5);sky.renderOrder=-1;Object.assign(sun.shadow.camera,{left:-42,right:42,top:42,bottom:-42,near:1,far:190});sun.shadow.camera.updateProjectionMatrix();sun.shadow.bias=-.0004;sun.shadow.normalBias=.04;
- makeMats();layout();for(const s of RSAMP)s.h=H(s[0],s[1]);for(const l of LOTS){G_=rngOf(l.seed);(PLACE[l.type]||shop)(l)}G_=rngOf(77);roadMeshes();lookout();harbour();streetProps();nature();dumpsters(A);flushBatches();terrainMesh();sea();drawMap();buildNav();console.log('island',Math.round(performance.now()-t0)+' ms','lots',LOTS.length,'solids',solids.length,'chunks',CHUNKS.length)};
+ makeMats();await bwY();layout();for(const s of RSAMP)s.h=H(s[0],s[1]);await bwY();let __bn=0;for(const l of LOTS){G_=rngOf(l.seed);(PLACE[l.type]||shop)(l);if(++__bn%16==0)await bwY()}G_=rngOf(77);roadMeshes();lookout();harbour();await bwY();streetProps();await bwY();nature();await bwY();dumpsters(A);flushBatches();terrainMesh();await bwY();sea();await bwY();drawMap();await bwY();buildNav();console.log('island',Math.round(performance.now()-t0)+' ms','lots',LOTS.length,'solids',solids.length,'chunks',CHUNKS.length)};
 dressWorld=function(){};

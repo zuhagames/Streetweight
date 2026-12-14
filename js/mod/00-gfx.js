@@ -66,7 +66,7 @@ sun.color.setRGB(1,.90,.74);sun.intensity=2.7;
 const SUNS=[sun,sun.clone(),sun.clone()];
 SUNS.forEach((l,i)=>{if(i){l.target=new THREE.Object3D();l.castShadow=true;S.add(l)}S.add(l.target);l.shadow.autoUpdate=false});
 const GQ={
- performance:{name:'Performance',cap:1,scale:.7,sm:[1024],ext:[40],taps:4,ao:0,taa:0,bloom:0,blur:0,view:230,lay:38,grass:0,oct:3,an:2,refl:0},
+ performance:{name:'Performance',cap:1,scale:.6,sm:[1024],ext:[34],taps:3,ao:0,taa:0,bloom:0,blur:0,view:180,lay:30,grass:0,oct:3,an:1,refl:0},
  potato:{name:'Potato (weak PC)',cap:1,scale:.55,sm:[512],ext:[28],taps:2,ao:0,taa:0,bloom:0,blur:0,view:150,lay:24,grass:0,oct:2,an:1,refl:0},
  esport:{name:'Esport (max FPS)',cap:1,scale:.45,sm:[512],ext:[22],taps:2,ao:0,taa:0,bloom:0,blur:0,view:110,lay:18,grass:0,oct:2,an:1,refl:0},
  balanced:{name:'Balanced',cap:1,scale:.85,sm:[1536,512],ext:[18,90],taps:5,ao:.4,taa:1,bloom:1,blur:1,view:340,lay:50,grass:9000,oct:4,an:4},
@@ -202,7 +202,12 @@ function gfxApply(first){GP=GQ[SET.gfx]||GQ.high;const n=GP.sm.length;SUNS.forEa
  R.setPixelRatio(Math.min(devicePixelRatio||1,GP.cap)*GP.scale);comp.setPixelRatio(R.getPixelRatio());onresize();bloom.enabled=!!GP.bloom&&SET.bloom;sky.material.uniforms.oct.value=GP.oct;GRADE.sh.value=GP.taa?.38:.12;FX.q=GP.blur?2:GP.ao?1:0;
  S.traverse(o=>{if(o.material&&!first)for(const m of [].concat(o.material))if(m.lights||m.isMeshStandardMaterial)m.needsUpdate=true});if(window.GRASS)GRASS.setCount(GP.grass)}
 {const as=applySet;applySet=function(){as();for(const l of SUNS)l.castShadow=SET.shadows;bloom.enabled=!!GP.bloom&&SET.bloom}}
-if(!GQ[SET.gfx])SET.gfx='balanced';
+// a small, slow machine (a Celeron with 4 GB, for example) starts on Performance: the world is the same,
+// only the picture is smaller and the shadows, bloom and ambient light are off. The player can raise it in Settings.
+const WEAKPC=!!((navigator.deviceMemory&&navigator.deviceMemory<=4)||(navigator.hardwareConcurrency&&navigator.hardwareConcurrency<=4))||/[?&]weak=1/.test(location.search);
+window.WEAKPC=WEAKPC;
+if(!GQ[SET.gfx])SET.gfx=WEAKPC?'performance':'balanced';
+if(WEAKPC){if(['balanced','high','ultra','max'].includes(SET.gfx))SET.gfx='performance';Object.assign(SET,{shadows:false,bloom:false,ao:false,blur:false});}
 window.GFX={set(k){SET.gfx=k;gfxApply();applySet()},get:()=>SET.gfx,rows:()=>[{key:'gfx',label:'Graphics preset',get value(){return (GQ[SET.gfx]||GQ.high).name},next(d){const k=Object.keys(GQ),i=k.indexOf(SET.gfx);GFX.set(k[(i+(d||1)+k.length)%k.length])}}]};
 gfxApply(true);
 // the aa blur is only for pictures without the temporal filter

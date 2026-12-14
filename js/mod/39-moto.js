@@ -802,7 +802,7 @@ for (const [x, z, k] of SINGLES) {
 buildTrack();
 }
 // after the island is built: it clears the collision lists and levels the ground under buildings
-const build0 = buildWorld; buildWorld = function (A) { build0(A); layout(); };
+const build0 = buildWorld; buildWorld = async function (A) { await build0(A); layout(); };
 const ground0 = groundAt;
 groundAt = (x, z, y) => {
   let g = ground0(x, z, y); const lim = y + T.step + .3;
@@ -829,7 +829,9 @@ const spawn0 = spawnCars;
 spawnCars = function () {
   spawn0.apply(this, arguments);
   MT.bikes.length = 0;
-  for (const [k, x, z, a, col] of PARKED) { const q = spot(x, z); if (q) makeBike(k, q[0], q[1], a, col); }
+  // a bike is a couple of dozen parts: a weak machine keeps only every fourth one parked
+  const bstep = window.WEAKPC ? 4 : 1; let bi = 0;
+  for (const [k, x, z, a, col] of PARKED) { if (bi++ % bstep) continue; const q = spot(x, z); if (q) makeBike(k, q[0], q[1], a, col); }
   if (CM.sedan) for (const [x, c] of [[6.6, '#9c2020'], [9.2, '#2c4d7e'], [11.8, '#b9bcc0']]) if (!CARS.some(o => !o.bike && Math.hypot(o.p.x - x, o.p.z + 146) < 1)) makeCar('sedan', x, -146, 0, {parked: true, paint: c});
 };
 MT.make = makeBike; MT.throw = throwRider;

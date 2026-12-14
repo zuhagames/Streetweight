@@ -44,5 +44,5 @@ transformed=vec3(gb.x+q2.x+bend.x,hm.r-.045+y_*tall*(1.-.25*smoothstep(.75,.15,p
    q.fragmentShader=q.fragmentShader.replace('#include <lights_fragment_end>','#include <lights_fragment_end>\n#if NUM_DIR_LIGHTS > 0\n{float bk=pow(max(dot(-normalize(vViewPosition)*-1.,-directionalLights[0].direction),0.),3.);reflectedLight.directDiffuse+=diffuseColor.rgb*directionalLights[0].color*bk*vec3(.5,.6,.2)*.35;}\n#endif')};m.envMapIntensity=.6;const ck=m.customProgramCacheKey;m.customProgramCacheKey=()=>ck()+'w';m.roughness=.75}
   // rooms get their light from lamps and windows, not from the open sky
   for(const k in IM)if(/I$/.test(k))IM[k].envMapIntensity=.35;for(const k in IM)if(IM[k].isMeshStandardMaterial&&!IM[k].transparent)IM[k].shadowSide=THREE.DoubleSide;IM.asphalt.envMapIntensity=.45;IM.asphalt.color=lum(1.9);IM.glass.envMapIntensity=1.1;IM.glass.opacity=.2;IM.metal.envMapIntensity=1;IM.paint.envMapIntensity=.8}}
-{const bw=buildWorld;buildWorld=function(A){bw(A);S.fog.color.setRGB(.60,.76,.95);S.fog.near=150;S.fog.far=2600;C.far=4200;C.updateProjectionMatrix();sky.scale.setScalar(26);
+{const bw=buildWorld;buildWorld=async function(A){await bw(A);S.fog.color.setRGB(.60,.76,.95);S.fog.near=150;S.fog.far=2600;C.far=4200;C.updateProjectionMatrix();sky.scale.setScalar(26);
  gfxApply();GRASS.setCount(GP.grass)}}

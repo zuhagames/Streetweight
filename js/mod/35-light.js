@@ -81,7 +81,7 @@ function lvBuild(){const RXZ=1,RY=.5,YT=13;
  LVSTAT={NX,NY,NZ,lots:L.length,wins:LVW.win.length,lamps:LVW.lamp.length};}
 let LVSTAT=null;
 // buildings: record from the start of each build, lattice after it
-{const bw0=buildWorld;buildWorld=function(A){LVW.win.length=0;LVW.lamp.length=0;bw0(A);lvBuild()}}
+{const bw0=buildWorld;buildWorld=async function(A){LVW.win.length=0;LVW.lamp.length=0;await bw0(A);lvBuild()}}
 // interior parts cast sun shadows only near the player: the furniture, partitions and floors that shade the sun
 let LVON=true;
 {const cs0=cullStep;cullStep=function(){cs0();for(const c of CHUNKS){if(c.m.material&&c.m.material.userData&&c.m.material.userData.lvI){const d=Math.hypot(c.x-C.position.x,c.z-C.position.z)-c.r;c.m.castShadow=LVON&&!(SET.gfx=='performance'||SET.gfx=='potato'||SET.gfx=='esport')&&c.m.castShadow&&d<34}}}}

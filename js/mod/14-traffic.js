@@ -66,5 +66,7 @@ function trafficStep(dt){if(MPX.client||P.p.x>900||!CM.sedan)return;if((TN.t-=dt
  if(CARS.filter(c=>c.traffic&&c.ai||c.own!=null&&!c.drv).length<TN.n){spawnTraffic(TN.boot<8?25:60,140,TN.boot>=8);TN.boot++}}
 TICK.push(trafficStep);
 dispatch=function(){if(!CM.police||CARS.filter(c=>c.police&&c.mode).length>=2)return false;const q=roadSpot(60,140,true);if(!q)return false;const c=makeCar('police',0,0,0,{ai:1,cruise:18,max:32});putOnRoad(c,...q);c.mode='respond';c.resp=true;c.goal=nodeNear(P.p);c.dest=(P.lkp.lengthSq()?P.lkp:P.p).clone();c.vx=Math.sin(c.yaw)*10;c.vz=Math.cos(c.yaw)*10;addCrew(c,2);say('Police units are on the way.',2.2);return true};
-spawnCars=function(){if(!CM.sedan)return;const gl=carParts().glass;if(gl)gl.opacity=Math.min(gl.opacity,.42);PARKS.forEach((p,i)=>{const c=makeCar(i%7==3?'van':'sedan',p.x,p.z,p.a,{parked:true,paint:PAINT[(i*3)%PAINT.length]});c.pk=i});
+// every car is a large model: a weak machine parks only every third one and keeps few in the traffic
+if(window.WEAKPC){TN.n=5}
+spawnCars=function(){if(!CM.sedan)return;const gl=carParts().glass;if(gl)gl.opacity=Math.min(gl.opacity,.42);const step=window.WEAKPC?3:1;PARKS.forEach((p,i)=>{if(i%step)return;const c=makeCar(i%7==3?'van':'sedan',p.x,p.z,p.a,{parked:true,paint:PAINT[(i*3)%PAINT.length]});c.pk=i});
  const l=LOTS.find(l=>l.type=='police');if(l){const p=at3(l.f,-l.w/2-2,0,0),c=makeCar('police',p[0],p[2],l.f.a,{parked:true});c.pk='police'}};

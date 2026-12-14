@@ -9,7 +9,7 @@ const FPS=30,FADE=.9,DUR=10.5,FAR=4200;
 
 let on=false,poll=0,raf=0,lastT=0,t0=0,base=null,saved=null,shots=null,order=[],fogSaved=null;
 
-const ready=()=>typeof LOTS!=='undefined'&&LOTS.length>0&&typeof comp!=='undefined'&&typeof sky!=='undefined'&&typeof sun!=='undefined'&&typeof cullStep==='function'&&typeof H==='function'&&typeof ROADS!=='undefined'&&typeof SPOT!=='undefined';
+const ready=()=>typeof LOTS!=='undefined'&&LOTS.length>0&&typeof comp!=='undefined'&&typeof sky!=='undefined'&&typeof sun!=='undefined'&&typeof cullStep==='function'&&typeof H==='function'&&typeof ROADS!=='undefined'&&typeof SPOT!=='undefined'&&SPOT.lookout&&SPOT.church&&SPOT.barn&&SPOT.park;
 
 // ground-hugging point: never below the sea surface, h metres above it
 const cam=(x,z,h)=>[x,Math.max(H(x,z),SEA)+h,z];

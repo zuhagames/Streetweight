@@ -62,11 +62,11 @@ const make0=makeCar;makeCar=function(t,x,z,y,o){const sup=t=='super'||t=='superw
 
 // parked ones: take over some of the ordinary parking spaces, spread over the island
 const spawn0=spawnCars;spawnCars=function(){spawn0.apply(this,arguments);if(!ensureModels())return;
- const spots=CARS.filter(c=>c.parked&&!c.police&&!c.bike&&typeof c.pk=='number').sort((a,b)=>Math.atan2(a.p.z,a.p.x)-Math.atan2(b.p.z,b.p.x)),n=Math.min(6,spots.length);
+ const spots=CARS.filter(c=>c.parked&&!c.police&&!c.bike&&typeof c.pk=='number').sort((a,b)=>Math.atan2(a.p.z,a.p.x)-Math.atan2(b.p.z,b.p.x)),n=Math.min(window.WEAKPC?2:6,spots.length);
  for(let i=0;i<n;i++){const old=spots[Math.floor(spots.length*(i+.5)/n)],{x,z}=old.p,y=old.yaw,pk=old.pk;removeCar(old);
   const c=makeCar('super',x,z,y,{parked:true,paint:PAINTS[i%PAINTS.length]});c.pk=pk;c.locked=true;c.sname=NAMES[i]}
  const rest=spots.filter(c=>CARS.indexOf(c)>=0),old2=rest[Math.floor(rest.length/2)];
- if(old2){const {x,z}=old2.p,y=old2.yaw,pk=old2.pk;removeCar(old2);const m=makeCar('monster',x,z,y,{parked:true,paint:MPAINT});m.pk=pk;m.locked=true;m.sname='Brawler GT'}};
+ if(old2&&!window.WEAKPC){const {x,z}=old2.p,y=old2.yaw,pk=old2.pk;removeCar(old2);const m=makeCar('monster',x,z,y,{parked:true,paint:MPAINT});m.pk=pk;m.locked=true;m.sname='Brawler GT'}};
 MAPDOTS.push(()=>CARS.filter(c=>c.locked&&!c.wreck).map(c=>({x:c.p.x,z:c.p.z,t:'S',col:'#ff4d6d'})));
 
 // somebody else (traffic or another player) already has it: it is not locked any more

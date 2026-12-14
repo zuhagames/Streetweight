@@ -65,7 +65,7 @@ function dnScan(){DN_ENV.length=0;const seen=new Set();
   DN_ENV.push([m,m.envMapIntensity==null?1:m.envMapIntensity])}});}
 // the fog and the materials are ready after the island is built
 let DN_FOG=new THREE.Color(.60,.76,.95),DN_FOGOK=0;const DN_TWC=new THREE.Color(.075,.028,0);
-{const bw=buildWorld;buildWorld=function(A){bw(A);if(!DN_FOGOK){DN_FOG.copy(S.fog.color);DN_FOGOK=1}dnPatch();dnScan()}}
+{const bw=buildWorld;buildWorld=async function(A){await bw(A);if(!DN_FOGOK){DN_FOG.copy(S.fog.color);DN_FOGOK=1}dnPatch();dnScan()}}
 
 // ---- car lights: two white lamps in front, two red ones behind ----
 const DN_HL=new THREE.MeshBasicMaterial({color:0x000000}),DN_TL=new THREE.MeshBasicMaterial({color:0x000000});
