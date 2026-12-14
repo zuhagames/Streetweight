@@ -5,6 +5,12 @@ finished and tested.
 
 ## Unreleased (dev)
 
+- **Online races in a private lobby:** the host picks Street race, Supercar race, Takedown or Motocross as the lobby
+  mode. Every player picks a vehicle in the lobby (Change) and races it against the others; positions and results
+  are shared live. Takedowns work between players. After the finish the host starts the next race.
+- Other players' motorbikes are now visible online (before, only cars were shared).
+- Takedown: the car that rams drives on; only the car that is hit is wrecked.
+
 - **Race modes page:** Modes now opens a page with a card per race. Point at a card (or tap it once on a phone)
   to see a table of your stats for it: races, wins, podiums, best finish, best race, best lap and your ghost.
 - **Vehicle picker:** before a race you pick a vehicle allowed in that mode (street → road bikes only, motocross →

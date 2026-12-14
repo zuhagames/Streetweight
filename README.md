@@ -254,7 +254,7 @@ So **the order in `index.html` matters**. Roughly:
 | `60`    | Phone and tablet controls and layout                                                                                              |
 | `61`    | Day and night                                                                                                                     |
 | `62`    | Performance: culling, adaptive resolution, automatic preset                                                                       |
-| `63–64` | Race ghost (record and replay), the race modes page and the vehicle picker                                                        |
+| `63–65` | Race ghost, the race modes page and vehicle picker, online races and shared motorbikes                                            |
 
 ---
 

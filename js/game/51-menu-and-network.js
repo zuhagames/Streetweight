@@ -161,6 +161,24 @@
   }
   // the modes page and the vehicle picker (64-race-menu.js) start races and go back through these
   window.MENU = { main: () => mainMenu(), race, ready: () => ready() };
+  // the network for later modules: who is here, and sending to them. h: handlers by message type
+  const NET = (window.NET = {
+    h: {},
+    get on() {
+      return MPX.on && started;
+    },
+    get me() {
+      return myId;
+    },
+    get host() {
+      return hostId;
+    },
+    isHost: () => isHost(),
+    players: () => [...roster.values()].map(p => ({ id: p.id, name: p.name })),
+    send: (id, m) => tell(id, m),
+    all: m => tellAll(m),
+    leave: () => leave(),
+  });
   let waiting = 0;
   function wait() {
     if (waiting) return;
@@ -529,9 +547,9 @@
         } catch (_) {
           return;
         }
-        if (m.t == 'probe') tx(c, { t: 'info', n: roster.size, max: mode == 'duel' ? DUELMAX : MAXP, s: m.s });
+        if (m.t == 'probe') tx(c, { t: 'info', n: roster.size, max: small() ? DUELMAX : MAXP, s: m.s });
         else if (m.t == 'join') {
-          if (roster.size >= (mode == 'duel' ? DUELMAX : MAXP) || (mode == 'duel' && started)) {
+          if (roster.size >= (small() ? DUELMAX : MAXP) || (small() && started)) {
             tx(c, { t: 'full' });
             return;
           }
@@ -792,7 +810,14 @@
     { id: 'online', label: 'Roam the island' },
     { id: 'free', label: 'Free mode' },
     { id: 'duel', label: 'Duel, first to 5' },
+    { id: 'race:street', label: 'Street race' },
+    { id: 'race:super', label: 'Supercar race' },
+    { id: 'race:takedown', label: 'Takedown' },
+    { id: 'race:mx', label: 'Motocross' },
   ];
+  // a race in a private lobby: 'race:<kind>'
+  const raceKind = () => (/^race:/.test(mode) && window.RACE && RACE.isKind(mode.slice(5)) ? mode.slice(5) : null),
+    small = () => mode == 'duel' || !!raceKind(); // duels and races take eight players and nobody joins halfway
   function friendsMenu(note) {
     kind = 'friends';
     UI.friends({
@@ -806,7 +831,17 @@
     });
   }
   function lobby() {
+    if (UI.screen === 'race-ride') return; // the vehicle picker is open over the lobby: it repaints on the way back
+    const rk = raceKind(),
+      ride = rk && RACE.RIDES[RACE.choice(rk).ride];
     UI.friends({
+      extra: rk
+        ? {
+            text: 'Your vehicle: ' + (ride ? ride.name : ''),
+            label: 'Change',
+            onclick: () => RACEMENU.picker(rk, { lobby: true, back: () => lobby() }),
+          }
+        : null,
       pin,
       isHost: isHost(),
       modes: MODES,
@@ -825,7 +860,12 @@
         drop();
         mainMenu();
       },
-      note: mode == 'duel' && roster.size < 2 ? 'A duel needs at least two players.' : '',
+      note:
+        mode == 'duel' && roster.size < 2
+          ? 'A duel needs at least two players.'
+          : rk && roster.size < 2
+            ? 'A race needs at least two players.'
+            : '',
     });
   }
   async function create() {
@@ -879,7 +919,10 @@
   }
   function go() {
     if (started) return;
-    if (mode == 'duel') {
+    if (raceKind()) {
+      if (roster.size < 2) return;
+      beginRace(raceKind());
+    } else if (mode == 'duel') {
       if (roster.size < 2) return;
       started = true;
       hook();
@@ -887,6 +930,16 @@
       duelBegin();
     } else if (mode == 'free') beginFree();
     else begin();
+  }
+  // a race in a private lobby: everyone races the vehicle they picked, no bots (65-race-online.js runs it)
+  function beginRace(kind) {
+    started = true;
+    SAVEKEY = 'sw-race1';
+    hook();
+    MPX.on = true;
+    enter(kind);
+    freshStart();
+    RACENET.start(kind);
   }
   // free mode in a private lobby: no story, no contracts, endless ammo, the other players stay on the island
   function beginFree() {
@@ -1225,6 +1278,10 @@
       }
       case 'du':
         if (from == hostId) duelState(m);
+        break;
+      default:
+        // messages of later modules (online races: 65-race-online.js)
+        if (NET.h[m.t]) NET.h[m.t](from, m);
     }
   }
   let lastBy = -1,
@@ -2059,20 +2116,7 @@
     }
   }
   // for tests and the settings screen
-  window.NET = {
-    get id() {
-      return myId;
-    },
-    get host() {
-      return hostId;
-    },
-    roster: () => roster,
-    remote,
-    links: () => links,
-    DU,
-    list,
-    pauseMenu,
-    mainMenu,
-  };
+  Object.assign(NET, { roster: () => roster, remote, links: () => links, DU, list, pauseMenu, mainMenu });
+  Object.defineProperty(NET, 'id', { get: () => myId });
   mainMenu();
 })();

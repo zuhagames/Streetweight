@@ -311,6 +311,7 @@ body.sw-scenery #ui-s-main{background:linear-gradient(90deg,rgba(11,22,28,.82) 0
 #ui-s-friends .mode{padding:10px 14px;font:700 15px/1 var(--sw-hd);font-stretch:75%;letter-spacing:.6px;text-transform:uppercase;background:rgba(243,238,226,.07);border:1px solid rgba(243,238,226,.2)}
 #ui-s-friends .mode.on{background:var(--sw-ochre);border-color:var(--sw-ochre);color:var(--sw-ink)}
 #ui-s-friends .fr-right{display:flex;flex-direction:column;gap:6px;min-width:0}
+#ui-s-friends .fr-extra{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:10px 0;padding:8px 10px;background:rgba(243,238,226,.06);border:1px solid rgba(243,238,226,.14);font:600 15px var(--sw-tx)}
 #ui-s-friends .fr-note{margin-top:16px;min-height:20px;font:600 14px/1.4 var(--sw-tx);color:#ffb2a4}
 #ui-s-friends .fr-foot{margin-top:18px;display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
 
@@ -1305,6 +1306,19 @@ html body #mp .dim{color:var(--sw-mist);font-size:13px}
               $('div', { cls: 'dim', text: 'Players' }),
               $('ul', { cls: 'fr-ul' }, ...ppl),
               modeRow,
+              // a line under the modes with its own button (a race: your vehicle, Change)
+              o.extra
+                ? $(
+                    'div',
+                    { cls: 'fr-extra' },
+                    $('span', { text: o.extra.text || '' }),
+                    $(
+                      'button',
+                      { cls: 'btn', 'data-k': 'extra', onclick: () => o.extra.onclick() },
+                      o.extra.label || ''
+                    )
+                  )
+                : null,
               act
             )
           );

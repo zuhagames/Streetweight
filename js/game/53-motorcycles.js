@@ -1732,13 +1732,14 @@
     solids.push(c.sol);
     CARS.push(c);
     MT.bikes.push(c);
+    c.color = color; // other players are sent it online
     draw(c, 0);
     return c;
   }
   function draw(c, dt) {
     const sp = SPECS[c.bike],
       mine = P.inCar === c,
-      ridden = mine || !!c.bot,
+      ridden = mine || !!c.bot || (!!c.netRide && !c.down), // c.netRide: another player's bike online
       roll = c.air ? c.roll : ridden ? c.roll : c.down ? -1.42 : -0.15,
       w = c.wheelie;
     c.g.position.set(c.p.x, c.p.y, c.p.z);
@@ -2897,6 +2898,7 @@
           makeCar('sedan', x, -146, 0, { parked: true, paint: c });
   };
   MT.make = makeBike;
+  MT.draw = draw; // pose a bike that another player rides (65-race-online.js)
   MT.throw = throwRider;
 
   // ---------- per frame: hoops, flames, popups, lap timer ----------

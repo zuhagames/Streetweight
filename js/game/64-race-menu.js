@@ -234,7 +234,10 @@
   }
 
   // ---------- vehicle picker ----------
-  let pick = null; // { kind, ch, inRace }
+  // { kind, ch, inRace, lobby, back }. lobby: picked in a private lobby, the race starts there. Online (RACE.net)
+  // a pick between races only keeps the choice: the host starts the next race for everyone
+  let pick = null;
+  const keepOnly = () => pick.lobby || (pick.inRace && RACE.net);
   const bar = (label, v, txt) =>
     h(
       'div',
@@ -248,7 +251,7 @@
       cf = CFG[kind],
       paints = RACE.paints(kind),
       gh = window.RACEGHOST && RACEGHOST.info(kind),
-      ready = pick.inRace || !window.MENU || MENU.ready();
+      ready = pick.inRace || pick.lobby || !window.MENU || MENU.ready();
     const rides = h(
       'div',
       { cls: 'rides', role: 'radiogroup', 'aria-label': 'Vehicle' },
@@ -330,7 +333,8 @@
     );
     const start = () => {
       RACE.saveChoice(kind, ch);
-      if (pick.inRace) {
+      if (keepOnly()) back();
+      else if (pick.inRace) {
         UI.close();
         RACE.start(kind, ch);
       } else MENU.race(kind, ch);
@@ -350,7 +354,13 @@
         h(
           'div',
           { cls: 'foot' },
-          h('button', { cls: 'btn go', 'data-k': 'go', disabled: !ready, text: 'Start race ▸', onclick: start }),
+          h('button', {
+            cls: 'btn go',
+            'data-k': 'go',
+            disabled: !ready,
+            text: keepOnly() ? 'Use this vehicle ▸' : 'Start race ▸',
+            onclick: start,
+          }),
           h('button', { cls: 'btn', 'data-k': 'back', text: '◀ Back', onclick: back }),
           ready ? null : h('span', { cls: 'note', text: 'Building the island…' })
         )
@@ -358,7 +368,10 @@
     ];
   }
   function back() {
-    if (pick && pick.inRace) {
+    if (pick && pick.lobby) {
+      UI.close();
+      if (pick.back) pick.back();
+    } else if (pick && pick.inRace) {
       UI.close();
       RACE.endShown(true);
       const b = document.querySelector('#rc-end button');
@@ -372,7 +385,7 @@
       UI.custom('race-modes', buildModes, { esc: () => MENU.main(), scene: true, first: '.card.sel' });
     },
     picker(kind, o) {
-      pick = { kind, ch: RACE.choice(kind), inRace: !!(o && o.inRace) };
+      pick = { kind, ch: RACE.choice(kind), inRace: !!(o && o.inRace), lobby: !!(o && o.lobby), back: o && o.back };
       selKind = kind;
       if (pick.inRace) RACE.endShown(false);
       UI.custom('race-ride', buildPicker, {

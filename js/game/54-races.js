@@ -8,7 +8,7 @@
 //   RACE.hooks.start / tick / finish   the ghost of your best race (63-race-ghost.js)
 //   RACE.CFG, RACE.RIDES, RACE.stats   the modes screen and the vehicle picker (64-race-menu.js)
 (() => {
-  const RC = (window.RACE = { on: false, kind: null, hooks: { start: [], tick: [], finish: [] } });
+  const RC = (window.RACE = { on: false, kind: null, hooks: { start: [], tick: [], finish: [], wrecked: [] } });
   const fire = (h, ...a) => {
     for (const f of RC.hooks[h])
       try {
@@ -517,12 +517,21 @@
     window.SCREEN = null;
     lockMouse_();
     TN.n = 0;
-    for (const c of [...CARS]) if (c.traffic || c.police) removeCar(c);
+    for (const c of [...CARS]) if ((c.traffic || c.police) && c.own == null) removeCar(c);
     W.stars = 0;
-    const key = kind + '|' + ch.ride + '|' + paint;
+    // online (opts.net = { slot, others: [{ id, name }] }): only my vehicle is mine, the other players race their own
+    const net = (opts && opts.net) || null;
+    RC.net = net;
+    RC.ext = net
+      ? net.others.map(o => ({
+          netId: o.id,
+          race: { name: o.name, total: -1e4, done: 0, lap: 0, best: 0, takedowns: 0, wrecked: 0, out: 0 },
+        }))
+      : [];
+    const key = kind + '|' + ch.ride + '|' + paint + (net ? '|net' : '');
     if (!RC.riders || RC.made !== key) {
       for (const c of RC.riders || []) dropRide(c);
-      RC.riders = [makeRide(ch.ride, paint), ...cf.bots.map(([k, col]) => makeRide(k, col))];
+      RC.riders = [makeRide(ch.ride, paint), ...(net ? [] : cf.bots.map(([k, col]) => makeRide(k, col)))];
       RC.made = key;
     } else if (P.inCar && RC.riders.includes(P.inCar)) {
       P.inCar.mine = false;
@@ -532,13 +541,14 @@
     if (cf.cls == 'car' && !RC.cleared) {
       RC.cleared = true;
       const P_ = RC.path;
-      for (const c of [...CARS]) if (!RC.riders.includes(c) && !c.bike && P_.find(c.p.x, c.p.z).d < 4.2) removeCar(c);
+      for (const c of [...CARS])
+        if (!RC.riders.includes(c) && !c.bike && c.own == null && P_.find(c.p.x, c.p.z).d < 4.2) removeCar(c);
     }
     RC.me = RC.riders[0];
     RC.me.helmet = '#c62026';
     RC.riders.forEach((c, i) => {
       // the player starts at the back of the grid
-      const g = grid(i == 0 ? RC.riders.length - 1 : i - 1);
+      const g = grid(i == 0 ? (net ? net.slot : RC.riders.length - 1) : i - 1);
       repair(c);
       place(c, g.s, g.lane, 0);
       c.hold = true;
@@ -679,7 +689,9 @@
     else k.KeyD = Math.min(1, -err * 2.8);
   }
   const order = () =>
-    RC.riders.slice().sort((a, b) => (a.race.done || 1e9) - (b.race.done || 1e9) || b.race.total - a.race.total);
+    RC.riders
+      .concat(RC.ext || [])
+      .sort((a, b) => (a.race.done || 1e9) - (b.race.done || 1e9) || b.race.total - a.race.total);
 
   // ---------- Takedown ----------
   function takedown(victim, by) {
@@ -688,33 +700,51 @@
     v.out = 2.6;
     v.wrecked++;
     victim.hold = true; // no throttle and no steering while it slides
-    if (by && by.race && by !== victim) by.race.takedowns++;
-    if (by === RC.me) {
-      RC.boost = Math.min(1, RC.boost + 0.45);
-      shout('TAKEDOWN!', 'td', 1.3);
-      beep(660, 0.18);
-      setTimeout(() => beep(990, 0.25), 120);
-      if (typeof trauma == 'function') trauma(0.35);
-    } else if (victim === RC.me) {
+    // another player took me down: they count it themselves when told
+    if (by && by.netId != null) {
+      if (victim === RC.me) fire('wrecked', by.netId);
+    } else if (by && by.race && by !== victim) by.race.takedowns++;
+    if (by === RC.me) credit();
+    else if (victim === RC.me) {
       shout('WRECKED', 'wr', 1.6);
       beep(220, 0.4);
     }
   }
+  function credit() {
+    RC.boost = Math.min(1, RC.boost + 0.45);
+    shout('TAKEDOWN!', 'td', 1.3);
+    beep(660, 0.18);
+    setTimeout(() => beep(990, 0.25), 120);
+    if (typeof trauma == 'function') trauma(0.35);
+  }
+  // another player says I took them down
+  RC.credit = () => {
+    if (!RC.on || RC.over) return;
+    RC.me.race.takedowns++;
+    credit();
+  };
+  // the rival in a crash: one of my riders, or the vehicle of another player in an online race
+  const rivalOf = o =>
+    !o ? null : RC.riders.includes(o) ? o : RC.net && o.own != null ? RC.ext.find(e => e.netId === o.own) : null;
+  // how hard a vehicle was driving into the other one (n points from it to the other)
+  const push = (c, nx, nz) => (c.u || 0) * (Math.sin(c.yaw) * nx + Math.cos(c.yaw) * nz);
   {
     const crash0 = crash;
     crash = function (c, spd, hx, hz, nx, nz, other) {
       crash0.apply(this, arguments);
       if (!RC.on || RC.over || RC.count > 0 || !c.race || !RC.riders || !RC.riders.includes(c)) return;
-      const r = c.race;
-      if (other && other.race && RC.riders.includes(other) && spd > 3) {
-        r.hitBy = other;
+      const r = c.race,
+        rival = rivalOf(other);
+      if (rival && spd > 3) {
+        r.hitBy = rival;
         r.hitAt = RC.t;
       }
       if (!CFG[RC.kind].takedown) return;
       const recent = r.hitBy && RC.t - r.hitAt < 3 ? r.hitBy : null;
-      // slammed hard by a rival, or into a wall just after a rival touched you
-      if (other && other.race && spd > 17) takedown(c, other);
-      else if (!other && spd > 12.5 && recent) takedown(c, recent);
+      // slammed hard by a rival (the one who rammed drives on), or into a wall just after a rival touched you
+      if (rival && spd > 17) {
+        if (push(c, nx, nz) < push(other, -nx, -nz)) takedown(c, rival);
+      } else if (!other && spd > 12.5 && recent) takedown(c, recent);
     };
   }
 
@@ -754,17 +784,7 @@
       (me.best ? clock_(me.best) : '–') +
       (lapRec ? ' (new record)' : '') +
       (cf.takedown ? ' · ' + me.takedowns + ' takedown' + (me.takedowns == 1 ? '' : 's') : '');
-    rank.forEach((c, i) => {
-      const row = document.createElement('div');
-      row.className = 'row' + (c === RC.me ? ' me' : '');
-      const a = document.createElement('span'),
-        b = document.createElement('span');
-      a.textContent = i + 1 + '.  ' + c.race.name;
-      b.textContent =
-        (c.race.done ? clock_(c.race.done) : 'still racing') + (cf.takedown ? '  ·  ' + c.race.takedowns + ' TD' : '');
-      row.append(a, b);
-      end.querySelector('.list').appendChild(row);
-    });
+    fillList(rank);
     const btns = end.querySelector('.btns'),
       btn = (t, cls, fn) => {
         const b = document.createElement('button');
@@ -774,18 +794,45 @@
         btns.appendChild(b);
         return b;
       };
-    const again = btn('Race again', 'go', () => RC.start(RC.kind));
-    if (window.RACEMENU) btn('Change vehicle', '', () => RACEMENU.picker(RC.kind, { inRace: true }));
-    btn('Modes', '', () => {
-      // a fresh page is the clean way out of a race; the menu opens the modes page again
-      try {
-        sessionStorage.setItem('sw-open', 'modes');
-      } catch (_) {}
-      location.reload();
-    });
-    again.focus();
+    // online the lobby decides what comes next (65-race-online.js)
+    if (RC.net && RC.net.buttons) RC.net.buttons(btn);
+    else {
+      const again = btn('Race again', 'go', () => RC.start(RC.kind));
+      if (window.RACEMENU) btn('Change vehicle', '', () => RACEMENU.picker(RC.kind, { inRace: true }));
+      btn('Modes', '', () => {
+        // a fresh page is the clean way out of a race; the menu opens the modes page again
+        try {
+          sessionStorage.setItem('sw-open', 'modes');
+        } catch (_) {}
+        location.reload();
+      });
+      again.focus();
+    }
     beep(880, 0.5);
   }
+  // the results: online they keep changing while the others finish
+  function fillList(rank) {
+    const cf = CFG[RC.kind],
+      list = end && end.querySelector('.list');
+    if (!list) return;
+    list.replaceChildren(
+      ...rank.map((c, i) => {
+        const row = document.createElement('div');
+        row.className = 'row' + (c === RC.me ? ' me' : '');
+        const a = document.createElement('span'),
+          b = document.createElement('span');
+        a.textContent = i + 1 + '.  ' + c.race.name;
+        b.textContent =
+          (c.race.done ? clock_(c.race.done) : c.race.gone ? 'left' : 'still racing') +
+          (cf.takedown ? '  ·  ' + c.race.takedowns + ' TD' : '');
+        row.append(a, b);
+        return row;
+      })
+    );
+  }
+  RC.refreshEnd = () => {
+    if (RC.over && end) fillList(order());
+  };
   // the end screen hides while the vehicle picker is open over it
   RC.endShown = v => {
     if (end) end.style.display = v ? '' : 'none';
@@ -848,7 +895,7 @@
       const a = ACT[i];
       if (a.type == 'cop' && !a.gone) removeActor(a);
     }
-    for (const c of CARS.slice()) if (c.police && !c.parked && !RC.riders.includes(c)) removeCar(c);
+    for (const c of CARS.slice()) if (c.police && !c.parked && c.own == null && !RC.riders.includes(c)) removeCar(c);
     if (fireHeld || mouseAim || K.Fire) {
       fireHeld = false;
       mouseAim = false;
@@ -926,7 +973,7 @@
       ' &nbsp;·&nbsp; ' +
       nth(pos) +
       ' of ' +
-      RC.riders.length +
+      (RC.riders.length + (RC.ext || []).length) +
       ' &nbsp;·&nbsp; ' +
       clock_(RC.t) +
       '<small>' +
