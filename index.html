@@ -1,8 +1,11 @@
-<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
-<!doctype html><html lang="en"><head><meta charset="utf-8">
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Streetweight</title>
-<meta name="claude:search" content="A third-person 3D movement playground with an animated soldier character. Walk, jog, sprint, crouch, crawl, aim, lean, vault and climb around a test yard. Keyboard, mouse, gamepad and basic touch controls.">
+<meta name="description" content="Streetweight: a third-person open-world island game in the browser. Story, free roam, contracts, street and motocross races, cars, bikes and online lobbies.">
+<style>[hidden]:not([hidden=until-found i]){display:none!important}</style>
 <style>
 :root{color-scheme:dark;--ink:#e9e4d8;--panel:rgba(22,28,34,.78);--hi:#f2b63d}
 html,body{margin:0;height:100%;overflow:hidden;background:#8fa3b0;font:13px/1.5 system-ui,sans-serif;color:var(--ink);touch-action:none;user-select:none}
@@ -24,74 +27,98 @@ canvas{display:block}
 #wheel .ws i{display:block;font-style:normal;font-size:11px;opacity:.7}
 #wheel .ws.on{border-color:var(--hi);background:rgba(90,70,20,.9)}#wheel .ws.off{opacity:.35}
 #wheel .wc{position:absolute;left:50%;top:50%;width:14px;height:14px;margin:-7px;border-radius:50%;background:var(--hi);pointer-events:none}
-</style></head><body>
+</style>
+</head>
+<body>
 <div class="p" id="help"><b>Click to capture the mouse</b> (or drag to look)<br>WASD move, Shift runs (sprints in combat), walks when calm<br>C crouch, Z prone, Space vault or climb<br>Right mouse aim, left mouse fire<br>V swap shoulder, Q and E lean, R reload<br>1 rifle, 2 pistol, 3 holster, 4 medkit, 5 painkillers, 6 bandage<br>Hold Tab for the weapon wheel and medicine, move the mouse, release to pick<br>F use: enter or leave a car, hide in a dumpster<br>T trunk: lock your weapon in a car (police cannot find it on you)<br>Car: W gas, S brake and reverse, A D steer, Space handbrake<br>J graphics: basic, ambient occlusion and bounce light, plus motion blur<br>Sprint then Space dives, and you can shoot in the dive<br>Two hits to the leg knock you down<br>Space jumps, or dives when sprinting<br>G take or leave cover, A/D slide<br>Run at a fence or ledge you look at and press Space to leap onto it. Jump short and you grab the edge, Space climbs<br>Space gets up, or restarts after death<br>Alt while aiming: look down the sights<br>B weapon shop<br>H hide this<br>Esc menu</div>
 <div class="p" id="stat">Loading character…<div id="bar"></div></div><div id="dot"></div><canvas id="map" width="150" height="150" style="position:fixed;right:10px;top:calc(10px + env(safe-area-inset-top,0px));background:var(--panel);border-radius:50%"></canvas><div id="hurt" style="position:fixed;inset:0;pointer-events:none;background:#a00;opacity:0"></div><div id="touch"></div><div id="stars"></div><div id="sub"></div><div id="hint"></div><div id="busted">BUSTED</div><div id="wheel"></div>
-<script src="js/core/00.js"></script>
-<script src="js/core/01.js"></script>
-<script src="js/core/02.js"></script>
-<script src="js/core/03.js"></script>
-<script src="js/core/04.js"></script>
-<script src="js/core/05.js"></script>
-<script src="js/core/06.js"></script>
-<script src="js/core/07.js"></script>
-<script src="js/core/08.js"></script>
-<script src="js/core/09.js"></script>
-<script src="js/core/10.js"></script>
-<script src="js/core/11.js"></script>
-<script src="js/data/assets.js"></script>
+
+<!-- three.js r128 and its example add-ons -->
+<script src="js/vendor/three.min.js"></script>
+<script src="js/vendor/GLTFLoader.js"></script>
+<script src="js/vendor/SkeletonUtils.js"></script>
+<script src="js/vendor/postprocessing/CopyShader.js"></script>
+<script src="js/vendor/postprocessing/LuminosityHighPassShader.js"></script>
+<script src="js/vendor/postprocessing/GammaCorrectionShader.js"></script>
+<script src="js/vendor/postprocessing/EffectComposer.js"></script>
+<script src="js/vendor/postprocessing/RenderPass.js"></script>
+<script src="js/vendor/postprocessing/ShaderPass.js"></script>
+<script src="js/vendor/postprocessing/UnrealBloomPass.js"></script>
+
+<!-- data: models, textures and sounds. Opened from disk (file://) the browser will not hand separate
+     image and sound files to WebGL, so the embedded copy of assets/ is loaded instead of the paths. -->
+<script src="js/data/asset-paths.js"></script>
+<script>if(location.protocol==='file:')document.write('<script src="js/data/assets-embedded.js"><\/script>')</script>
+<script src="js/data/character-models.js"></script>
+<script src="js/data/core-sounds.js"></script>
+<script src="js/data/ground-textures.js"></script>
+<script src="js/data/bin-textures.js"></script>
 <script src="js/data/models.js"></script>
 <script src="js/data/people.js"></script>
-<script src="js/data/soundlist.js"></script>
+<script src="js/data/icons.js"></script>
 
-<script src="js/mod/00-gfx.js"></script>
-<script src="js/mod/01-settings.js"></script>
-<script src="js/mod/02-world1.js"></script>
-<script src="js/mod/03-world2.js"></script>
-<script src="js/mod/04-goods.js"></script>
-<script src="js/mod/05-bins.js"></script>
-<script src="js/mod/06-world3.js"></script>
-<script src="js/mod/07-farcity.js"></script>
-<script src="js/mod/08-bridges.js"></script>
-<script src="js/mod/09-world4.js"></script>
-<script src="js/mod/10-ui.js"></script>
-<script src="js/mod/11-cars.js"></script>
-<script src="js/mod/12-people.js"></script>
-<script src="js/mod/13-avatars.js"></script>
-<script src="js/mod/14-traffic.js"></script>
-<script src="js/mod/15-combat.js"></script>
-<script src="js/mod/16-combat2.js"></script>
-<script src="js/mod/17-combat3.js"></script>
-<script src="js/mod/18-guns.js"></script>
-<script src="js/mod/19-medmodels.js"></script>
-<script src="js/mod/20-wheel.js"></script>
-<script src="js/mod/21-moves.js"></script>
-<script src="js/mod/22-gunlook.js"></script>
-<script src="js/mod/23-slowmo.js"></script>
-<script src="js/mod/24-gunsound.js"></script>
-<script src="js/mod/25-sound.js"></script>
-<script src="js/mod/26-jobs.js"></script>
-<script src="js/mod/27-hitman.js"></script>
-<script src="js/mod/28-contract2.js"></script>
-<script src="js/mod/29-gore.js"></script>
-<script src="js/mod/30-cutscene.js"></script>
-<script src="js/mod/31-story.js"></script>
-<script src="js/mod/32-map.js"></script>
-<script src="js/mod/33-scenery.js"></script>
-<script src="js/mod/34-gfx2.js"></script>
-<script src="js/mod/35-light.js"></script>
-<script src="js/mod/36-contact.js"></script>
-<script src="js/mod/37-net.js"></script>
-<script src="js/mod/38-freemode.js"></script>
-<script src="js/mod/39-moto.js"></script>
-<script src="js/mod/40-race.js"></script>
-<script src="js/mod/41-streetlife.js"></script>
-<script src="js/mod/42-supercars.js"></script>
-<script src="js/mod/43-carstep.js"></script>
-<script src="js/mod/44-parkour.js"></script>
-<script src="js/mod/45-playeredit.js"></script>
-<script src="js/mod/46-mobile.js"></script>
-<script src="js/mod/47-daynight.js"></script>
-<script src="js/mod/48-opt.js"></script>
-
-</body></html></body></html>
+<!-- the game, in load order: later files extend the earlier ones -->
+<script src="js/game/01-player.js"></script>
+<script src="js/game/02-postfx.js"></script>
+<script src="js/game/03-ragdoll.js"></script>
+<script src="js/game/04-sfx-ik-cover-combat.js"></script>
+<script src="js/game/05-city-people-police.js"></script>
+<script src="js/game/06-player-extras.js"></script>
+<script src="js/game/07-cars.js"></script>
+<script src="js/game/08-camera-and-loop.js"></script>
+<script src="js/game/09-hud-shooting-money.js"></script>
+<script src="js/game/10-textures-ladders.js"></script>
+<script src="js/game/11-car-models.js"></script>
+<script src="js/game/12-controls-upgrades-sights.js"></script>
+<script src="js/game/13-duel-arena.js"></script>
+<script src="js/game/14-gfx.js"></script>
+<script src="js/game/15-settings.js"></script>
+<script src="js/game/16-island-terrain.js"></script>
+<script src="js/game/17-island-buildings.js"></script>
+<script src="js/game/18-shop-goods.js"></script>
+<script src="js/game/19-bins.js"></script>
+<script src="js/game/20-island-layout.js"></script>
+<script src="js/game/21-far-city.js"></script>
+<script src="js/game/22-bridges.js"></script>
+<script src="js/game/23-island-frame.js"></script>
+<script src="js/game/24-ui.js"></script>
+<script src="js/game/25-car-damage.js"></script>
+<script src="js/game/26-people.js"></script>
+<script src="js/game/27-avatars.js"></script>
+<script src="js/game/28-traffic.js"></script>
+<script src="js/game/29-combat.js"></script>
+<script src="js/game/30-combat-aim.js"></script>
+<script src="js/game/31-police-tactics.js"></script>
+<script src="js/game/32-gun-models.js"></script>
+<script src="js/game/33-medicine-models.js"></script>
+<script src="js/game/34-wheel-icons.js"></script>
+<script src="js/game/35-moves.js"></script>
+<script src="js/game/36-gun-look.js"></script>
+<script src="js/game/37-slow-motion.js"></script>
+<script src="js/game/38-gun-sounds.js"></script>
+<script src="js/game/39-sound.js"></script>
+<script src="js/game/40-jobs.js"></script>
+<script src="js/game/41-contract.js"></script>
+<script src="js/game/42-contract-extras.js"></script>
+<script src="js/game/43-blood.js"></script>
+<script src="js/game/44-cutscenes.js"></script>
+<script src="js/game/45-story.js"></script>
+<script src="js/game/46-map.js"></script>
+<script src="js/game/47-menu-scenery.js"></script>
+<script src="js/game/48-gfx-island.js"></script>
+<script src="js/game/49-interior-light.js"></script>
+<script src="js/game/50-contact-shadows.js"></script>
+<script src="js/game/51-menu-and-network.js"></script>
+<script src="js/game/52-free-mode.js"></script>
+<script src="js/game/53-motorcycles.js"></script>
+<script src="js/game/54-races.js"></script>
+<script src="js/game/55-street-life.js"></script>
+<script src="js/game/56-supercars.js"></script>
+<script src="js/game/57-car-entry.js"></script>
+<script src="js/game/58-parkour.js"></script>
+<script src="js/game/59-player-editor.js"></script>
+<script src="js/game/60-mobile.js"></script>
+<script src="js/game/61-day-night.js"></script>
+<script src="js/game/62-performance.js"></script>
+</body>
+</html>
