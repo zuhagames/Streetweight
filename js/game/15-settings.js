@@ -172,7 +172,7 @@ function swGfx() {
       grass: Math.round((b.grass * g.grass) / 100),
     });
   }
-  GFX.set(SET.gfx);
+  GFX.set(SET.gfx, SET.gfxAuto); // re-applies the same preset: keeps whether the game or the player picked it
 }
 SWH.gfx = swGfx;
 

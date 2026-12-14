@@ -612,7 +612,7 @@ body.mc-map #mmap{display:flex}
       saved = JSON.parse(keep || '{}') || {};
     } catch (_) {}
     // phones cannot carry the wide shadow maps and the temporal filter: use the light preset
-    if (window.GFX && saved.gfx !== 'performance' && saved.gfx !== 'balanced') GFX.set('performance');
+    if (window.GFX && saved.gfx !== 'performance' && saved.gfx !== 'balanced') GFX.set('performance', true);
     SET.ao = false;
     SET.blur = false;
     SET.bloom = false;

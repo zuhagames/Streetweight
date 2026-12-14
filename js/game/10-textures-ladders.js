@@ -1,7 +1,29 @@
 // ---------- ground and wall textures: seamless CC0 photo textures from Poly Haven (polyhaven.com), embedded ----------
 const TL = new THREE.TextureLoader();
+// A texture that cannot be loaded must never draw black: a missing colour map becomes a plain mid grey
+// and a missing normal map becomes flat, so the surface still takes the sun and the sky light.
+function texFallback(t, srgb) {
+  const c = document.createElement('canvas');
+  c.width = c.height = 1;
+  const g = c.getContext('2d');
+  g.fillStyle = srgb ? '#8a8a84' : '#8080ff';
+  g.fillRect(0, 0, 1, 1);
+  t.image = c;
+  t.needsUpdate = true;
+}
+let texWarned = false;
 function loadTex(src, srgb) {
-  const t = TL.load(src);
+  const t = TL.load(src, undefined, undefined, () => {
+    texFallback(t, srgb);
+    if (!texWarned) {
+      texWarned = true;
+      console.warn(
+        'Streetweight: a texture could not be loaded (' +
+          String(src).slice(0, 60) +
+          '). If the game was opened from disk, run "node tools/build-assets.mjs" so assets-embedded.js is up to date.'
+      );
+    }
+  });
   t.wrapS = t.wrapT = THREE.RepeatWrapping;
   t.anisotropy = 8;
   if (srgb) t.encoding = THREE.sRGBEncoding;

@@ -82,24 +82,28 @@ SUNS.forEach((l, i) => {
   S.add(l.target);
   l.shadow.autoUpdate = false;
 });
+// graphics presets, lowest first (the Settings menu steps through them in this order)
+// cap: highest device pixel ratio, scale: render scale, sm/ext: shadow map sizes and reach per cascade,
+// taps: shadow filter samples, view/lay: draw distance for buildings / small detail, grass: blades, an: anisotropy
 const GQ = {
-  performance: {
-    name: 'Performance',
+  esport: {
+    name: 'Esport (max FPS)',
     cap: 1,
-    scale: 0.6,
-    sm: [1024],
-    ext: [34],
-    taps: 3,
+    scale: 0.45,
+    sm: [512],
+    ext: [22],
+    taps: 2,
     ao: 0,
     taa: 0,
     bloom: 0,
     blur: 0,
-    view: 180,
-    lay: 30,
+    view: 110,
+    lay: 18,
     grass: 0,
-    oct: 3,
+    oct: 2,
     an: 1,
     refl: 0,
+    nmap: 0, // no normal maps: one texture read and the tangent maths less per pixel
   },
   potato: {
     name: 'Potato (weak PC)',
@@ -118,24 +122,26 @@ const GQ = {
     oct: 2,
     an: 1,
     refl: 0,
+    nmap: 0, // no normal maps: one texture read and the tangent maths less per pixel
   },
-  esport: {
-    name: 'Esport (max FPS)',
+  performance: {
+    name: 'Performance',
     cap: 1,
-    scale: 0.45,
-    sm: [512],
-    ext: [22],
-    taps: 2,
+    scale: 0.6,
+    sm: [1024],
+    ext: [34],
+    taps: 3,
     ao: 0,
     taa: 0,
     bloom: 0,
     blur: 0,
-    view: 110,
-    lay: 18,
+    view: 180,
+    lay: 30,
     grass: 0,
-    oct: 2,
+    oct: 3,
     an: 1,
     refl: 0,
+    nmap: 0, // no normal maps: one texture read and the tangent maths less per pixel
   },
   balanced: {
     name: 'Balanced',
@@ -511,6 +517,14 @@ scenePass.render = function (r) {
     b.px.value.set(1 / aoRT[0].width, 1 / aoRT[0].height);
     fsPass(r, abMat, aoRT[1]);
   }
+  // Without the temporal filter and ambient occlusion the resolve pass would only copy the picture:
+  // skip it and read the scene directly (one full-screen pass less, which counts on a weak GPU).
+  if (!ta && !ao) {
+    taOk = false;
+    u.tCol.value = sceneRT.texture;
+    _pvp.copy(_vp);
+    return;
+  }
   const t = taMat.uniforms,
     out = taRT[(taI ^= 1)];
   t.tC.value = sceneRT.texture;
@@ -647,14 +661,18 @@ const WEAKPC =
     (navigator.hardwareConcurrency && navigator.hardwareConcurrency <= 4)
   ) || /[?&]weak=1/.test(location.search);
 window.WEAKPC = WEAKPC;
-if (!GQ[SET.gfx]) SET.gfx = WEAKPC ? 'performance' : 'balanced';
-if (WEAKPC) {
-  if (['balanced', 'high', 'ultra', 'max'].includes(SET.gfx)) SET.gfx = 'performance';
-  Object.assign(SET, { shadows: false, bloom: false, ao: false, blur: false });
+// Only the first start picks a preset for the player. A preset the player chose in Settings is kept on every
+// later start, even on a weak machine (gfxAuto marks a preset the game picked, which it may still lower).
+if (!GQ[SET.gfx]) {
+  SET.gfx = WEAKPC ? 'performance' : 'balanced';
+  SET.gfxAuto = true;
+  if (WEAKPC) Object.assign(SET, { shadows: false, bloom: false, ao: false, blur: false });
 }
 window.GFX = {
-  set(k) {
+  // auto: the game lowers the preset itself (see 62-performance.js); a choice by the player clears it
+  set(k, auto) {
     SET.gfx = k;
+    SET.gfxAuto = !!auto;
     gfxApply();
     applySet();
   },

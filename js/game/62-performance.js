@@ -1,178 +1,201 @@
-// =============== EXTRA CULLING ===============
-// 1. frustum culling on cars and people (the game builds them with it off)
-// 2. a cheap occlusion test: when a building stands between the camera and a car or a person, that object is skipped
-const optCull0 = cullStep;
-let optCarI = 0,
-  optActI = 0;
+// ===================== PERFORMANCE: keeps the game smooth on weak machines =====================
+// Loaded last, so everything it adjusts already exists.
+//
+//  1. Occlusion: a car or a person standing behind a building is not drawn.
+//  2. Frustum culling for cars and people (the game builds them with it off), switched on once per object.
+//  3. Adaptive render scale: when frames are slow the picture is drawn smaller, in small steps, and it
+//     grows back once there is room again.
+//  4. Automatic preset: on a machine that is still too slow at the smallest render scale, a preset the game
+//     picked by itself is lowered one step. A preset the player picked in Settings is never touched.
+//  5. Light presets (Esport, Potato, Performance) draw without normal maps.
+(() => {
+  const CFG = {
+    occlusion: { from: 8, to: 95, carNear: 30, personNear: 22 }, // metres: tested only between these distances
+    window: 90, // frames per measurement
+    slowMs: 1000 / 40, // slower than 40 fps: draw smaller
+    fastMs: 1000 / 57, // faster than ~57 fps for a few windows: draw larger again
+    fastWindows: 3,
+    step: 0.85, // render scale factor per step
+    minScale: 0.6, // never below 60 % of the preset's own render scale
+    raiseCooldown: 8000, // ms after a lowering before the picture may grow again
+    dropMs: 1000 / 28, // still slower than 28 fps at the smallest scale: lower an automatic preset
+    dropWindows: 3,
+  };
+  // presets from best to lightest: the automatic drop walks down this list
+  const DOWN = ['max', 'ultra', 'high', 'balanced', 'performance', 'potato'];
+  const inGame = () => typeof GMODE !== 'undefined' && GMODE !== 'menu' && !(window.menuOpen && menuOpen());
 
-// a solid that stops the line of sight: buildings, walls, containers (not fences, glass, trees or cars)
-function optBlocked(px, py, pz, rad) {
-  const cx = C.position.x,
-    cy = C.position.y,
-    cz = C.position.z;
-  const dx = px - cx,
-    dy = py - cy,
-    dz = pz - cz;
-  const horiz = Math.hypot(dx, dz);
-  if (horiz < 8 || horiz > 95) return false;
-  const n = Math.min(14, Math.max(3, Math.floor(horiz / 5)));
-  for (let i = 1; i < n; i++) {
-    const k = i / n,
-      x = cx + dx * k,
-      y = cy + dy * k,
-      z = cz + dz * k;
-    for (const s of cellS(x, z)) {
-      if (s.car || s.fence || s.glass || s.tree || s.thin || s.floor) continue;
-      if (s.h < y + rad) continue;
-      if (x > s.x0 && x < s.x1 && z > s.z0 && z < s.z1) return true;
-    }
-  }
-  return false;
-}
-
-cullStep = function () {
-  optCull0();
-};
-
-// cars: a third of them each frame, never the player's car
-TICK.push(() => {
-  const n = CARS.length;
-  if (!n) return;
-  const batch = Math.max(1, Math.ceil(n / 3));
-  for (let i = 0; i < batch; i++) {
-    const c = CARS[optCarI++ % n];
-    const m = c.g; // c.px is the invisible aim box, c.g is the model
-    if (!m || c.gone_) continue;
-    if (c.mine || c === P.inCar) {
-      if (c._occHide) {
-        c._occHide = false;
-        m.visible = true;
+  // ---------- 1. occlusion: is a solid building between the camera and this point? ----------
+  // solids that block the view: buildings, walls, containers (not fences, glass, trees, cars or floors)
+  function blocked(px, py, pz, rad) {
+    const cx = C.position.x,
+      cy = C.position.y,
+      cz = C.position.z;
+    const dx = px - cx,
+      dy = py - cy,
+      dz = pz - cz;
+    const horiz = Math.hypot(dx, dz);
+    if (horiz < CFG.occlusion.from || horiz > CFG.occlusion.to) return false;
+    const n = Math.min(14, Math.max(3, Math.floor(horiz / 5)));
+    for (let i = 1; i < n; i++) {
+      const k = i / n,
+        x = cx + dx * k,
+        y = cy + dy * k,
+        z = cz + dz * k;
+      for (const s of cellS(x, z)) {
+        if (s.car || s.fence || s.glass || s.tree || s.thin || s.floor || s.h < y + rad) continue;
+        if (x > s.x0 && x < s.x1 && z > s.z0 && z < s.z1) return true;
       }
-      continue;
     }
-    if (!m.visible && !c._occHide) continue; // already hidden by the game
-    const dx = c.p.x - C.position.x,
-      dz = c.p.z - C.position.z,
-      d2 = dx * dx + dz * dz;
-    if (d2 < 30 * 30) {
-      if (c._occHide) {
-        c._occHide = false;
-        m.visible = true;
+    return false;
+  }
+
+  // Hides and shows one object. It only ever shows again what it hid itself (the flag _occHide),
+  // so objects the game hid for its own reasons stay hidden.
+  function occlude(item, obj, keep, x, y, z, rad, near) {
+    if (!obj) return;
+    if (keep) {
+      if (item._occHide) {
+        item._occHide = false;
+        obj.visible = true;
       }
-      continue;
+      return;
     }
-    const hide = optBlocked(c.p.x, c.p.y + 0.8, c.p.z, 1.0);
-    if (hide && !c._occHide) {
-      c._occHide = true;
-      m.visible = false;
-    } else if (!hide && c._occHide) {
-      c._occHide = false;
-      m.visible = true;
+    if (!obj.visible && !item._occHide) return; // hidden by the game
+    const dx = x - C.position.x,
+      dz = z - C.position.z;
+    const hide = dx * dx + dz * dz >= near * near && blocked(x, y, z, rad);
+    if (hide !== !!item._occHide) {
+      item._occHide = hide;
+      obj.visible = !hide;
     }
   }
-});
 
-// people: the same test for the whole body, a third each frame, and only far away where a hidden body is not missed
-TICK.push(() => {
-  if (typeof ACT === 'undefined' || !ACT.length) return;
-  const n = ACT.length,
-    batch = Math.max(1, Math.ceil(n / 3));
-  for (let i = 0; i < batch; i++) {
-    const a = ACT[optActI++ % n];
-    if (!a.rig || a.gone || a.hidden || (typeof P !== 'undefined' && a === P.act)) continue;
-    if (!a.rig.visible && !a._occHide) continue;
-    const dx = a.p.x - C.position.x,
-      dz = a.p.z - C.position.z,
-      d2 = dx * dx + dz * dz;
-    if (d2 < 22 * 22) {
-      if (a._occHide) {
-        a._occHide = false;
-        a.rig.visible = true;
+  // a third of each list per frame keeps the cost flat however many there are
+  let carI = 0,
+    actI = 0;
+  TICK.push(() => {
+    const nc = CARS.length;
+    for (let i = 0, b = Math.ceil(nc / 3); i < b; i++) {
+      const c = CARS[carI++ % nc];
+      if (c.gone_) continue;
+      occlude(c, c.g, c.mine || c === P.inCar, c.p.x, c.p.y + 0.8, c.p.z, 1.0, CFG.occlusion.carNear);
+    }
+    if (typeof ACT === 'undefined') return;
+    const na = ACT.length;
+    for (let i = 0, b = Math.ceil(na / 3); i < b; i++) {
+      const a = ACT[actI++ % na];
+      if (!a.rig || a.gone || a.hidden) continue;
+      occlude(a, a.rig, a.rig === rig, a.p.x, a.p.y + 1.0, a.p.z, 0.55, CFG.occlusion.personNear);
+    }
+  });
+
+  // ---------- 2. frustum culling for cars and people, once per object ----------
+  // The bind pose bounds cover the animated poses, so off-screen people can be skipped safely.
+  // The player is left alone: the camera is always on them.
+  const culled = new WeakSet();
+  const cullOn = root => {
+    if (!root || culled.has(root)) return;
+    culled.add(root);
+    root.traverse(o => {
+      if (o.isMesh) o.frustumCulled = true;
+    });
+  };
+  setInterval(() => {
+    if (typeof AV_REGS !== 'undefined')
+      for (const r of AV_REGS) {
+        if (r.mesh) r.mesh.frustumCulled = true;
+        for (const m of r.soldier) m.frustumCulled = true;
       }
-      continue;
-    }
-    const hide = optBlocked(a.p.x, a.p.y + 1.0, a.p.z, 0.55);
-    if (hide && !a._occHide) {
-      a._occHide = true;
-      a.rig.visible = false;
-    } else if (!hide && a._occHide) {
-      a._occHide = false;
-      a.rig.visible = true;
-    }
-  }
-});
+    if (typeof ACT !== 'undefined') for (const a of ACT) if (a.rig !== rig) cullOn(a.rig);
+    for (const c of CARS) cullOn(c.g);
+  }, 2000);
 
-// people are built with frustum culling off; the bind pose covers every animated pose, so turning it on is safe
-setInterval(() => {
-  if (typeof AV_REGS !== 'undefined')
-    for (const r of AV_REGS) {
-      if (r.mesh) r.mesh.frustumCulled = true;
-      for (const m of r.soldier) m.frustumCulled = true;
-    }
-  if (typeof ACT !== 'undefined')
-    for (const a of ACT) {
-      if (a.rig)
-        a.rig.traverse(o => {
-          if (o.isMesh) o.frustumCulled = true;
-        });
-    }
-  for (const c of CARS)
-    if (c.g)
-      c.g.traverse(o => {
-        if (o.isMesh) o.frustumCulled = true;
-      });
-}, 2000);
-
-// adaptive resolution: when the machine cannot hold about 45 fps for two seconds, the picture is drawn smaller
-// (six steps at most, never under half of the starting size)
-let optPrevT = 0,
-  optAcc = 0,
-  optN = 0,
-  optSteps = 0,
-  optBase = 0;
-TICK.push(() => {
-  const now = performance.now();
-  const d = optPrevT ? now - optPrevT : 0;
-  optPrevT = now;
-  if (!optBase && R.getPixelRatio) optBase = R.getPixelRatio();
-  if (d > 0 && d < 200) {
-    optAcc += d;
-    optN++;
-  }
-  if (optN < 120) return;
-  const avg = optAcc / optN;
-  optAcc = 0;
-  optN = 0;
-  if (avg > 22 && optSteps < 6 && typeof comp !== 'undefined' && comp.setPixelRatio) {
-    optSteps++;
-    const pr = Math.max(optBase * 0.5, R.getPixelRatio() * 0.85);
+  // ---------- 3 and 4. adaptive render scale, automatic preset ----------
+  let base = R.getPixelRatio(), // the preset's own pixel ratio
+    k = 1, // current fraction of it
+    lastDown = 0,
+    fastN = 0,
+    slowN = 0;
+  const applyScale = () => {
+    const pr = base * k;
+    if (Math.abs(R.getPixelRatio() - pr) < 1e-3) return;
     R.setPixelRatio(pr);
     comp.setPixelRatio(pr);
     onresize();
+  };
+  // a new preset sets its own pixel ratio: start again from it
+  {
+    const ga = gfxApply;
+    gfxApply = function (...a) {
+      ga.apply(this, a);
+      base = R.getPixelRatio();
+      k = 1;
+      fastN = slowN = 0;
+      flatMaps();
+    };
   }
-});
 
-// a very slow machine (a Celeron and its built-in graphics, for example) is moved down one preset at a time,
-// so the game stays playable without the player hunting in the settings menu. The player can still pick any preset.
-let optSlow = 0,
-  optDrop = 0,
-  optSAcc = 0,
-  optSN = 0;
-TICK.push(() => {
-  if (optDrop >= 2 || typeof GFX === 'undefined' || typeof SET === 'undefined') return;
-  const now = performance.now(),
-    d = optSlow ? now - optSlow : 0;
-  optSlow = now;
-  if (!(d > 30 && d < 200)) return; // a single long frame is not a slow machine
-  optSAcc += d;
-  optSN++;
-  if (optSN < 300) return;
-  const avg = optSAcc / optSN;
-  optSAcc = 0;
-  optSN = 0;
-  if (avg < 34) return;
-  const order = ['performance', 'potato'];
-  if (SET.gfx === 'esport' || SET.gfx === 'potato') return;
-  optDrop++;
-  GFX.set(order[optDrop - 1] || 'potato');
-});
+  let prev = 0,
+    sum = 0,
+    n = 0;
+  TICK.push(() => {
+    const now = performance.now(),
+      d = prev ? now - prev : 0;
+    prev = now;
+    if (!inGame() || d <= 0 || d > 250) return; // menus, pauses and hitches are not the machine's pace
+    sum += d;
+    if (++n < CFG.window) return;
+    const ms = sum / n;
+    sum = n = 0;
+    if (ms > CFG.slowMs) {
+      fastN = 0;
+      if (k > CFG.minScale + 1e-3) {
+        k = Math.max(CFG.minScale, k * CFG.step);
+        lastDown = now;
+        applyScale();
+      } else if (ms > CFG.dropMs && SET.gfxAuto && ++slowN >= CFG.dropWindows) {
+        slowN = 0;
+        const i = DOWN.indexOf(SET.gfx);
+        if (i >= 0 && i < DOWN.length - 1) GFX.set(DOWN[i + 1], true);
+      }
+    } else {
+      slowN = 0;
+      if (ms < CFG.fastMs && k < 1 && now - lastDown > CFG.raiseCooldown && ++fastN >= CFG.fastWindows) {
+        fastN = 0;
+        k = Math.min(1, k / CFG.step);
+        applyScale();
+      }
+    }
+  });
+
+  // ---------- 5. no normal maps on the light presets ----------
+  // The map is kept in userData and put back when a heavier preset is chosen.
+  // Materials made later (cars, people, the island) are picked up by a slow sweep.
+  const seen = new WeakSet();
+  function flatMap(m, flat) {
+    if (flat && m.normalMap) {
+      m.userData.nmap = m.normalMap;
+      m.normalMap = null;
+      m.needsUpdate = true;
+    } else if (!flat && m.userData.nmap) {
+      m.normalMap = m.userData.nmap;
+      delete m.userData.nmap;
+      m.needsUpdate = true;
+    }
+  }
+  function flatMaps(onlyNew) {
+    const flat = GP.nmap === 0;
+    if (onlyNew && !flat) return;
+    S.traverse(o => {
+      if (!o.material) return;
+      for (const m of Array.isArray(o.material) ? o.material : [o.material]) {
+        if (onlyNew && seen.has(m)) continue;
+        seen.add(m);
+        flatMap(m, flat);
+      }
+    });
+  }
+  flatMaps();
+  setInterval(() => flatMaps(true), 3000);
+})();
