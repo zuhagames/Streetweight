@@ -136,6 +136,17 @@ window.GRASS = (() => {
           }
       }
     }
+    // no grass on the dirt of the MX park (65-mx-park.js)
+    if (window.MXPARK)
+      for (const T of MXPARK.tracks)
+        for (const [px, pz] of T.pts)
+          for (let dz = -T.hw - 1; dz <= T.hw + 1; dz += 0.5)
+            for (let dx = -T.hw - 1; dx <= T.hw + 1; dx += 0.5) {
+              if (dx * dx + dz * dz > (T.hw + 1) ** 2) continue;
+              const i = Math.floor((px + dx + HX) * 2),
+                j = Math.floor((pz + dz + HZ) * 2);
+              if (i >= 0 && j >= 0 && i < W && j < HH) g[j * W + i] = 0;
+            }
     const GW = 2 * HX,
       GH = 2 * HZ,
       d = new Float32Array(GW * GH * 4);

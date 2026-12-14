@@ -400,10 +400,16 @@
     }
     const t = new THREE.CanvasTexture(c);
     t.encoding = THREE.sRGBEncoding;
-    const m = new THREE.Mesh(
-      new THREE.PlaneGeometry(w, h),
-      new THREE.MeshStandardMaterial({ map: t, roughness: 0.85, side: THREE.DoubleSide, emissive: 0x1a1a1a })
-    );
+    // two faces back to back: the text reads the right way from both sides (one double-sided plane mirrors it)
+    const mat = new THREE.MeshStandardMaterial({ map: t, roughness: 0.85, emissive: 0x1a1a1a }),
+      geo = new THREE.PlaneGeometry(w, h),
+      m = new THREE.Group();
+    for (const r of [0, Math.PI]) {
+      const f = new THREE.Mesh(geo, mat);
+      f.rotation.y = r;
+      f.position.z = r ? -0.01 : 0.01;
+      m.add(f);
+    }
     m.position.set(x, y, z);
     m.rotation.y = ry;
     S.add(m);

@@ -1330,7 +1330,7 @@ function terrainMesh() {
       'varying vec3 vMix;varying vec2 vXZ;uniform sampler2D tSand,tRock,tHole;\n' +
       s.fragmentShader.replace(
         '#include <map_fragment>',
-        `if(texture2D(tHole,(vXZ+vec2(${HX}.,${HZ}.)))/vec2(${HX * 2}.,${HZ * 2}.)).r>.5)discard;
+        `if(texture2D(tHole,(vXZ+vec2(${HX}.,${HZ}.))/vec2(${HX * 2}.,${HZ * 2}.)).r>.5)discard;
 vec3 gA=sRGBToLinear(texture2D(map,vUv)).rgb,gB=sRGBToLinear(texture2D(map,vUv*.17+.3)).rgb;
 vec3 gr_=mix(gA,gB,.45)*mix(vec3(.44,.80,.34),vec3(.72,.86,.44),vMix.b)*1.12;
 vec3 sa_=mix(sRGBToLinear(texture2D(tSand,vUv*.8)).rgb,sRGBToLinear(texture2D(tSand,vUv*.13)).rgb,.4)*vec3(2.1,1.9,1.5);

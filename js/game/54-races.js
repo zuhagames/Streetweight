@@ -153,7 +153,7 @@
       laps: 3,
       half: 1.5,
       row: 2.6,
-      aLat: 21,
+      aLat: 10,
       rides: ['mx', 'lbx', 'ultra'],
       bots: [
         ['mx', '#e8660f', '#e8660f'],
