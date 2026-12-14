@@ -5148,16 +5148,16 @@ camLag:.1,       // follow spring time
 drain:.14,       // stamina per second while sprinting
 regen:.22,       // stamina per second recovery
 regenWait:1,     // delay before recovery
-vault:1.2,       // max vault height
-climb:2.5,       // max mantle height
+vault:1.45,      // max vault height
+climb:2.85,      // max mantle height
 step:.35,        // max walkable step
 fall:1.5,        // fall height that staggers
-leapRange:3.2,   // how far ahead (m) a running Space press looks for something to leap onto, along the camera view
-grabMin:.9,      // lowest ledge (m above the feet) that can be caught in mid-air
-grabMax:2.45,    // highest ledge (m above the feet) that can be caught in mid-air
-leapMax:3.3,     // tallest wall (m) a running leap can reach
-grabDist:.9,     // how close (m) to the edge the body must be to catch it
-grabFall:10,     // fastest fall speed (m/s) at which a ledge can still be caught
+leapRange:3.7,   // how far ahead (m) a running Space press looks for something to leap onto, along the camera view
+grabMin:.7,      // lowest ledge (m above the feet) that can be caught in mid-air
+grabMax:2.8,     // highest ledge (m above the feet) that can be caught in mid-air
+leapMax:3.8,     // tallest wall (m) a running leap can reach
+grabDist:1.05,   // how close (m) to the edge the body must be to catch it
+grabFall:14,     // fastest fall speed (m/s) at which a ledge can still be caught
 leapRun:3.2,     // minimum run-up speed (m/s) kept while closing on the obstacle
 recoil:.035,     // rifle kick
 // camera shake: one trauma pool, decayed each frame, read through smooth noise
@@ -5307,10 +5307,21 @@ function hangLegs(dt,ix,fw,side){const on=!!P.hang&&!P.move,s=P.hs||(P.hs={a:0,a
  for(const [sd,k] of [['Left',1],['Right',-1]]){const th=new V(0,-1,0).addScaledVector(side,s.a+.03*k).addScaledVector(fw,s.b-.05+(car?.45+.08*k:0)),sh=new V(0,car?-.3:-1,0).addScaledVector(side,s.a*.8+.02*k).addScaledVector(fw,car?-1+s.b*.5:s.b*.5-.02);aimBone(sd+'UpLeg',sd+'Leg',th,P.hw);aimBone(sd+'Leg',sd+'Foot',sh,P.hw)}}
 // the limbs ease from the last pose over 0.3 s when a body state (hang, climb, air, fall, ...) switches, instead of snapping
 // the run clip is not seamless at the end of its cycle (the forearm turns by about 0.5 rad in one frame): every gait wrap gets a short 0.12 s ease too
+// how long each change of body state blends for (about ten named cases; the rest take 0.28 s)
+const PT={'|d':.17,'d|':.34,'a|':.3,'|a':.22,'o|':.28,'|o':.2,'da':.2,'ad':.2,'do':.26,'od':.22,'r|':.28,'|r':.24,'h|':.26,'|h':.2,'m|':.26,'|m':.24,'|p':.16,'p|':.2,'|f':.2,'f|':.24,'|i':.2,'i|':.2,'|c':.2,'c|':.22,'|k':.22,'k|':.22};
+function poseDur(a,b){const v=PT[a+'|'+b];if(v)return v;
+ const da=a.includes('d'),db=b.includes('d'),oa=a.includes('o'),ob=b.includes('o'),aa=a.includes('a'),ab=b.includes('a');
+ if(db&&!da)return .17;if(da&&!db)return .34;if(ob&&!oa)return .2;if(oa&&!ob)return .28;
+ if(ab&&!aa)return .22;if(aa&&!ab)return .3;if(a.includes('r')!=b.includes('r'))return .26;
+ if(a.includes('h')!=b.includes('h'))return .24;if(a.includes('m')!=b.includes('m'))return .26;
+ if(a.includes('p')!=b.includes('p'))return .18;if(a.includes('f')!=b.includes('f'))return .22;return .28}
 function poseEase(dt,key,lp){const bs=['LeftArm','LeftForeArm','LeftHand','RightArm','RightForeArm','RightHand','LeftUpLeg','LeftLeg','LeftFoot','RightUpLeg','RightLeg','RightFoot','Spine','Spine1','Spine2'].map(n=>B[n]).filter(Boolean);
  const e=P.pe||(P.pe={key,t:1,d:.3,from:null,last:null,ph:P.phase}),tg=bs.map(b=>b.quaternion.clone());
  const wrap=Math.abs(P.phase-e.ph)>.5;e.ph=P.phase;
- if(key!==e.key){e.key=key;if(e.last){e.from=e.last;e.t=0;e.d=.3}}else if(wrap&&e.last&&e.t>=1){e.from=e.last;e.t=0;e.d=.12}
+ // a state has to hold for 90 ms before it counts: a flag that flickers for one frame cannot restart the blend
+ if(key!==e.pend){e.pend=key;e.pendT=0}else e.pendT+=dt;
+ if(e.pendT>=.09&&key!==e.key){const f=e.key||'';e.key=key;if(e.last){e.from=e.last;e.t=0;e.d=poseDur(f,key)}}
+ else if(wrap&&e.last&&e.t>=1){e.from=e.last;e.t=0;e.d=.12}
  if(e.t<1&&e.from){e.t=Math.min(1,e.t+dt/e.d);const s=e.t*e.t*(3-2*e.t);bs.forEach((b,i)=>b.quaternion.copy(e.from[i]).slerp(tg[i],s))}
  if(lp){ // arms: a 30 ms low-pass takes the fast flick of the run clip out of the forearms (not while a gun is held: the hands follow it)
   const a=1-Math.exp(-dt/.03);e.lo=e.lo&&e.lo.length==6?e.lo:bs.slice(0,6).map(b=>b.quaternion.clone());for(let i=0;i<6;i++){e.lo[i].slerp(bs[i].quaternion,a);bs[i].quaternion.copy(e.lo[i])}}
@@ -6042,7 +6053,7 @@ function loop(now){requestAnimationFrame(loop);if(window.paused&&paused()){last=
  if(once.KeyC)P.stance=P.stance==1?0:1;if(once.KeyZ)P.stance=P.stance==2?0:2;
  if(once.KeyV)P.sh*=-1;if(once.KeyR&&!P.reload)startReload();
  if(once.Space&&combatRoll(mouseAim||padAim,fireHeld||K.Fire||padFire,f,r,ix,iz,mag))once.Space=0;if(once.Space){const tg=!P.air&&!P.rag&&!P.move&&!P.stance&&!P.dive&&P.spd>1.2?(leapTarget(f)||leapTarget(P.dir)):null;
-  if(tg){P.pend={s:tg.s,t:0};P.cov=null}else if(P.spd>3.8&&canDive()&&!P.air)dive(P.dir);else if(P.stance)P.stance=0;else if(!P.rag&&!P.move&&!P.pend){P.cov=null;tryVault(new V(Math.sin(P.yaw),0,Math.cos(P.yaw)));if(!P.move&&!P.hang&&!P.air){P.air=true;P.vy=P.limp>0?3:4.8;P.peak=P.p.y}}}
+  if(tg){P.pend={s:tg.s,t:0};P.cov=null}else if(P.spd>3.8&&canDive()&&!P.air)dive(P.dir);else if(P.stance)P.stance=0;else if(!P.rag&&!P.move&&!P.pend){P.cov=null;tryVault(new V(Math.sin(P.yaw),0,Math.cos(P.yaw)));if(!P.move&&!P.hang&&!P.air){P.air=true;P.vy=P.limp>0?3:5.5;P.peak=P.p.y}}}
  const firing=(fireHeld||K.Fire||padFire)&&!WH.open&&!P.hid&&!P.inCar&&P.loc=='hand'&&!P.heal,aimHeld=mouseAim||padAim;
  if(firing&&!P.wasFiring)P.queued=true;P.wasFiring=firing;
  if(!aimHeld&&!P.cov&&(firing||P.queued))P.hipT=.45;else if(aimHeld||P.cov||K.ShiftLeft||K.ShiftRight||padSprint)P.hipT=0;else P.hipT=Math.max(0,P.hipT-dt*(typeof SLOW!='undefined'?SLOW.hand:1));
@@ -6145,10 +6156,10 @@ function loop(now){requestAnimationFrame(loop);if(window.paused&&paused()){last=
  const sk=shakeStep(dt,now);
  const eye=P.inCar?1.6:P.roll&&P.roll.dive?lerp(.75,1.45,ease(cl(P.roll.t/P.roll.dur,0,1))):lerp(lerp(1.5,1.05,cr),.5,pr)-(P.spd>3?.1:0);
  const rb=P.rag&&P.rag.p[0];cam.lerp(rb?new V(rb.x,rb.y+.7,rb.z):new V(P.p.x,P.p.y+eye,P.p.z),1-Math.exp(-dt/T.camLag*1.6));
- camDist=lerp(camDist,P.inCar?(P.inCar.bike?4.3:5.4)+cl(Math.abs(P.inCar.u)*.09,0,2.6):P.ready>.5&&!P.hip?1.65:P.rag?3.3:P.stance==2?1.95:P.stance==1?2.3:sprint?3.35:2.8,1-Math.exp(-dt*8));
+ camDist=lerp(camDist,P.inCar?(P.inCar.bike?4.3:5.4)+cl(Math.abs(P.inCar.u)*.09,0,2.6):P.ready>.5&&!P.hip?1.9:P.rag?3.3:P.stance==2?1.95:P.stance==1?2.3:sprint?3.35:2.8,1-Math.exp(-dt*8));
  const vp=cp-P.kick,view=new V(f.x*Math.cos(vp),-Math.sin(vp),f.z*Math.cos(vp)).applyAxisAngle(UP,-sk.ry),breathe=SET.bob?Math.sin(now/900)*.008+Math.sin(P.phase*12.566)*.012*mv*(1-P.ready):0;
  const pivot=cam.clone();pivot.y+=breathe+sk.bob;
- const off=r.clone().multiplyScalar((P.inCar?0:P.shv*lerp(.45,.62,P.ready*(1-P.hipW))+P.lean*.35)+sk.sway).addScaledVector(view,-camDist);off.y+=.15;
+ const off=r.clone().multiplyScalar((P.inCar?0:P.shv*lerp(.45,.42,P.ready*(1-P.hipW))+P.lean*.35)+sk.sway).addScaledVector(view,-camDist);off.y+=.15;
  const len=off.length();ray.set(pivot,off.normalize());ray.far=len+.25;if(window.COL_)COL_.cam=true;const hit=ray.intersectObjects(meshes)[0];if(window.COL_)COL_.cam=false;
  C.position.copy(pivot).addScaledVector(off,hit?Math.max(.15,hit.distance-.2):len).addScaledVector(r,sk.px);C.position.y+=sk.py;C.position.y=Math.max(C.position.y,groundAt(C.position.x,C.position.z,C.position.y)+.12);
  const look=view.clone().applyAxisAngle(UP,sk.yaw).applyAxisAngle(r,sk.pit);
@@ -8777,7 +8788,7 @@ function buildMain(o){
 }
 
 // version shown in the corner of the main menu
-const GAMEVER='Beta 2.0';
+const GAMEVER='Beta 2.1';
 // ---------- LOADING ----------
 function tipText(){return S.load&&S.load.tip!=null?S.load.tip:TIPS[S.tipI%TIPS.length]}
 function buildLoad(){
@@ -10516,11 +10527,8 @@ function hold(g,i,dir,rdy,yaw,both,lift,out){
   const D_=D0.lerp(D1,ea).normalize(),upG=new V(0,1,0).addScaledVector(D_,-D_.y);if(upG.lengthSq()<.01)upG.copy(fw);upG.normalize();
   const up1=new V(0,1,0).addScaledVector(D1,-D1.y).normalize(),R1=new V().crossVectors(D1,up1).normalize();
   const G0=long?hips.clone().addScaledVector(fw,.23).addScaledVector(R,.17).add(new V(0,.11,0)):hips.clone().addScaledVector(fw,.07).addScaledVector(R,.27).add(new V(0,-.1,0));
-  let G1;
-  if(long){const Bt=wp(B.RightShoulder).addScaledVector(fw,q.sf).addScaledVector(R,q.sr).add(new V(0,q.sy,0));
-    GLKO.position.set(0,0,0);GLKO.up.copy(up1);GLKO.lookAt(D1);
-    G1=Bt.addScaledVector(D1,L*.5).add(new V(q.g[0],q.g[1],q.g[2]).applyQuaternion(GLKO.quaternion))}
-  else G1=eye.clone().addScaledVector(D1,q.d+q.g[2]).addScaledVector(up1,q.g[1]-q.s-.005).addScaledVector(R1,q.x);
+  // every gun aims from the eye on the sight line: the weapon is out in front of the face, not on the shoulder
+  const G1=eye.clone().addScaledVector(D1,q.d+q.g[2]).addScaledVector(up1,q.g[1]-q.s-.005).addScaledVector(R1,q.x);
   const G=G0.lerp(G1,ea).addScaledVector(R,out||0);G.y+=lift||0;
   g.position.copy(G);g.up.copy(upG);g.lookAt(G.clone().add(D_));g.up.set(0,1,0);
   const v=(x,y,z)=>new V(x,y,z).applyQuaternion(g.quaternion);g.position.sub(v(...q.g));
@@ -14168,7 +14176,8 @@ function slDrive(c, dt) {
 function slHit(c) {
   if (!c.ai || c.hitCd > 0 || P.inCar || P.rag || P.hid || P.hp <= 0 || P.mode == 'dead') return;
   const d = Math.hypot(c.p.x - P.p.x, c.p.z - P.p.z), v = Math.abs(c.u);
-  if (d > 1.35 || v < 6) return;
+  if (!(d <= 1.35) || !(v >= 6) || !Number.isFinite(v) || !Number.isFinite(c.vx) || !Number.isFinite(c.vz) || !Number.isFinite(P.p.x)) return;
+  if (!Number.isFinite(P.hp)) P.hp = 100;
   c.hitCd = 3.5;
   P.hp = Math.max(0, P.hp - slCl(v * 1.7, 8, 75));
   hurt.style.opacity = .65; trauma(slCl(v * .035, .2, .9)); play('imp', 1, P.p);
@@ -14345,6 +14354,576 @@ addEventListener('keydown',e=>{if(!G)return;e.stopImmediatePropagation();e.preve
  if(e.code=='Escape'||e.code=='KeyF'){close(e.code!='Escape')}else if(e.code=='Space'||e.code=='KeyE'||e.code=='Enter')hit();else if(KEYS[e.code])press(KEYS[e.code])},true);
 window.LOCKGAME={get state(){return G},open:openLock,close,hit,press};
 })();
+
+</script>
+<script>
+// ---- getting into a car: the driver walks to his own door first, then sits down.
+// You cannot dive, jump, roll or climb into a car: the body must be free to walk.
+const carEnterBase = enterCar;
+let CARIN = null;
+function carInDoor(c, from) {
+  const fw = carFw(c), L = carL(c);
+  const sd = ((from.x - c.p.x) * L.x + (from.z - c.p.z) * L.z) >= 0 ? 1 : -1;
+  for (const k of [sd, -sd]) {
+    const x = c.p.x + L.x * k * 1.9 + fw.x * .45, z = c.p.z + L.z * k * 1.9 + fw.z * .45;
+    const q = nearestFree(x, z);
+    if (q) return { p: q, sd: k };
+  }
+  return null;
+}
+const carInBusy = () => !!(P.air || P.dive || P.roll || P.rag || P.hang || P.move || P.ladder || P.inCar || P.hid);
+enterCar = function (c) {
+  if (!c || CARIN || c.bike || c.locked || c.wreck || c.mine) return carEnterBase(c);
+  if (typeof RC != 'undefined' && RC.on) return carEnterBase(c);
+  if (carInBusy()) { say('Stand or walk to get in.', 1.6); return true; }
+  const d = carInDoor(c, P.p);
+  const dist = d ? Math.hypot(d.p.x - P.p.x, d.p.z - P.p.z) : 9;
+  if (!d || dist < .6 || dist > 5) return carEnterBase(c);
+  CARIN = { c, t: 0, dur: Math.max(.22, Math.min(.6, dist / 2.2)), from: { x: P.p.x, z: P.p.z }, to: { x: d.p.x, z: d.p.z }, cx: c.p.x, cz: c.p.z, yaw: Math.atan2(c.p.x - d.p.x, c.p.z - d.p.z), w0: K.KeyW };
+  return true;
+};
+TICK.push(dt => {
+  const s = CARIN; if (!s) return;
+  const c = s.c;
+  if (!c || c.gone_ || CARS.indexOf(c) < 0 || Math.abs(c.u) > 7 || Math.hypot(c.p.x - s.cx, c.p.z - s.cz) > 1.2) {
+    CARIN = null; if (!s.w0) K.KeyW = 0;
+    say('The car moved away.', 1.4);
+    return;
+  }
+  s.t = Math.min(1, s.t + dt / s.dur);
+  const k = s.t * s.t * (3 - 2 * s.t);
+  P.p.x = s.from.x + (s.to.x - s.from.x) * k;
+  P.p.z = s.from.z + (s.to.z - s.from.z) * k;
+  const g = groundAt(P.p.x, P.p.z, P.p.y);
+  if (Number.isFinite(g)) P.p.y = g;
+  P.yaw = s.yaw;
+  P.spd = Math.max(P.spd, 2.2);
+  K.KeyW = 1; once.Space = 0;
+  if (s.t >= 1) { CARIN = null; if (!s.w0) K.KeyW = 0; carEnterBase(c); }
+});
+
+</script>
+<script>
+// =============== PARKOUR: fire escapes on the tall houses, planks between roofs,
+// and a climb tower near the spawn. Ledges are thin slabs: the top can be stood on,
+// the space under them stays free to walk through.
+const PK = { esc: 0, plank: 0, ledge: 0 };
+const pkSteel = new THREE.MeshStandardMaterial({ color: 0x6f757d, roughness: .72, metalness: .4 });
+const pkWood = new THREE.MeshStandardMaterial({ color: 0x9a7445, roughness: .9 });
+const pkBlue = new THREE.MeshStandardMaterial({ color: 0x315f86, roughness: .85 });
+let pkSeed = 20261214;
+const pkRnd = () => (pkSeed = (pkSeed * 1103515245 + 12345) & 0x7fffffff) / 0x7fffffff;
+
+// an axis aligned slab: bottom y0, top y1. The top is walkable, the column under it is not solid.
+function pkSlab(x0, x1, y0, y1, z0, z1, mat) {
+  const m = new THREE.Mesh(new THREE.BoxGeometry(x1 - x0, y1 - y0, z1 - z0), mat || pkSteel);
+  m.position.set((x0 + x1) / 2, (y0 + y1) / 2, (z0 + z1) / 2);
+  m.castShadow = m.receiveShadow = true; S.add(m); meshes.push(m);
+  const s = { x0, x1, z0, z1, h: y1, y0, parkour: 1 };
+  solids.push(s); PK.ledge++;
+  return s;
+}
+
+// a fire escape on one free wall: platforms every 2.4 m, the last one just under the roof
+function pkEscape(b, side) {
+  const w = b.x1 - b.x0, d = b.z1 - b.z0, out = .95;
+  let rect = null;
+  if (side < 2) {
+    const xw = side ? b.x0 : b.x1, xo = side ? b.x0 - out : b.x1 + out;
+    const len = Math.min(3.6, d - 1), zc = (b.z0 + b.z1) / 2;
+    const x0 = Math.min(xw, xo), x1 = Math.max(xw, xo);
+    rect = [x0, x1, zc - len / 2, zc + len / 2, (x0 + x1) / 2];
+  } else {
+    const zw = side > 2 ? b.z0 : b.z1, zo = side > 2 ? b.z0 - out : b.z1 + out;
+    const len = Math.min(3.6, w - 1), xc = (b.x0 + b.x1) / 2;
+    const z0 = Math.min(zw, zo), z1 = Math.max(zw, zo);
+    rect = [xc - len / 2, xc + len / 2, z0, z1, 0];
+  }
+  const [x0, x1, z0, z1] = rect;
+  const g = baseGround((x0 + x1) / 2, (z0 + z1) / 2), along = side < 2, wallX = side ? b.x0 : b.x1, wallZ = side > 2 ? b.z0 : b.z1;
+  const out2 = o => side < 2 ? [Math.min(wallX, wallX + (side ? -o : o)), Math.max(wallX, wallX + (side ? -o : o))]
+    : [Math.min(wallZ, wallZ + (side > 2 ? -o : o)), Math.max(wallZ, wallZ + (side > 2 ? -o : o))];
+  let top = g + 1.45, n = 0;
+  while (top < b.h - 1.1 && n < 7) {
+    const [e0, e1] = out2(n % 2 ? 1.75 : .95);
+    if (along) pkSlab(e0, e1, top - .13, top, z0, z1, pkSteel); else pkSlab(x0, x1, top - .13, top, e0, e1, pkSteel);
+    top += 2.4; n++;
+  }
+  if (b.h - top < 4.6) pkSlab(x0, x1, b.h - 1.15, b.h - 1.02, z0, z1, pkSteel);
+  PK.esc++;
+}
+
+// a plank between two roofs of a similar height, across a street or an alley
+function pkPlank(a, b) {
+  const xg = Math.max(a.x0 - b.x1, b.x0 - a.x1), zg = Math.max(a.z0 - b.z1, b.z0 - a.z1);
+  const top = Math.max(a.h, b.h) + .07;
+  if (xg > zg) {
+    const z0 = Math.max(a.z0, b.z0) + .35, z1 = Math.min(a.z1, b.z1) - .35;
+    if (z1 - z0 < .9) return false;
+    const x0 = Math.min(a.x1, b.x1), x1 = Math.max(a.x0, b.x0);
+    if (x1 - x0 < 1.2) return false;
+    pkSlab(x0, x1, top - .12, top, (z0 + z1) / 2 - .55, (z0 + z1) / 2 + .55, pkWood);
+  } else {
+    const x0 = Math.max(a.x0, b.x0) + .35, x1 = Math.min(a.x1, b.x1) - .35;
+    if (x1 - x0 < .9) return false;
+    const z0 = Math.min(a.z1, b.z1), z1 = Math.max(a.z0, b.z0);
+    if (z1 - z0 < 1.2) return false;
+    pkSlab((x0 + x1) / 2 - .55, (x0 + x1) / 2 + .55, top - .12, top, z0, z1, pkWood);
+  }
+  PK.plank++;
+  return true;
+}
+
+function pkRoofs() {
+  const roofs = solids.filter(s => s.bld && s.y0 !== undefined && s.h > 4.6 && (s.x1 - s.x0) > 3.5 && (s.z1 - s.z0) > 3.5);
+  for (const b of roofs) {
+    if (PK.esc >= 60 || b._pk) continue;
+    const w = b.x1 - b.x0, d = b.z1 - b.z0, sides = [];
+    const own = s => s.x0 < b.x1 + .5 && s.x1 > b.x0 - .5 && s.z0 < b.z1 + .5 && s.z1 > b.z0 - .5;
+    const free = (x, z) => !nearS(x, z, 1.2).some(s => !s.car && !own(s) && s.h > baseGround(x, z) + 1.2);
+    if (free(b.x1 + 1.4, (b.z0 + b.z1) / 2)) sides.push(0);
+    if (free(b.x0 - 1.4, (b.z0 + b.z1) / 2)) sides.push(1);
+    if (free((b.x0 + b.x1) / 2, b.z1 + 1.4)) sides.push(2);
+    if (free((b.x0 + b.x1) / 2, b.z0 - 1.4)) sides.push(3);
+    if (sides.length) pkEscape(b, w > d ? sides.find(s => s < 2) ?? sides[0] : sides.find(s => s > 1) ?? sides[0]);
+  }
+  for (let i = 0; i < roofs.length && PK.plank < 40; i++) {
+    const a = roofs[i]; if (a._pk) continue;
+    let best = null, bd = 1e9;
+    for (const b of roofs) {
+      if (b === a || b._pk || Math.abs(a.h - b.h) > 2.4) continue;
+      const dx = Math.max(0, Math.max(a.x0 - b.x1, b.x0 - a.x1)), dz = Math.max(0, Math.max(a.z0 - b.z1, b.z0 - a.z1));
+      const gap = Math.hypot(dx, dz);
+      if (gap < 1.4 || gap > 16) continue;
+      const cost = gap + Math.abs(a.h - b.h);
+      if (cost < bd) { bd = cost; best = b; }
+    }
+    if (best && pkPlank(a, best)) a._pk = best._pk = 1;
+  }
+}
+// a climb tower near the spawn: a crate box and three platforms up to about 8.5 m
+function pkTower() {
+  let spot = null;
+  for (let r = 7; r < 24 && !spot; r += 1.2) for (let a = 0; a < 6.28; a += .26) {
+    const x = P.p.x + Math.cos(a) * r, z = P.p.z + Math.sin(a) * r;
+    if (!nearS(x, z, 2).length && !CARS.some(c => Math.hypot(c.p.x - x, c.p.z - z) < 3.5)) { spot = [x, z]; break }
+  }
+  if (!spot) return;
+  const [x, z] = spot, g = baseGround(x, z);
+  pkSlab(x - 1.7, x + 1.7, g, g + 1.15, z - 1.7, z + 1.7, pkBlue);
+  for (let i = 1; i < 4; i++) {
+    const t = g + i * 2.4;
+    pkSlab(x - 1.7, x + 1.7, t - .14, t, z - 1.7, z + 1.7, i % 2 ? pkWood : pkBlue);
+  }
+}
+// the world is built after this script: the first frame adds the ledges, the first step out adds the tower
+let pkState = 0;
+TICK.push(() => {
+  if (!pkState) { pkState = 1; pkRoofs(); }
+  else if (pkState == 1 && Number.isFinite(P.p.x) && Math.abs(P.p.x) + Math.abs(P.p.z) > 1) { pkState = 2; pkTower(); }
+});
+
+</script>
+<script>
+// =============== PLAYER MODEL EDITOR: chooses the story model, shirt and trousers colours and a hat,
+// shows a live 3D preview in the main menu (bottom right, above its button) ===============
+const PE_MODELS = [
+  ['Business_Male_04', 'Mafia boss'],
+  ['Business_Male_05', 'Hitman'],
+  ['Business_Male_07', 'Consigliere'],
+  ['Business_Male_02', 'Underboss'],
+  ['Security_Male_01', 'Bodyguard'],
+  ['Male_Adult_09', 'Street thug'],
+  ['Male_Adult_18', 'Dealer'],
+  ['Male_Adult_02', 'Muscle'],
+  ['Male_Adult_12', 'Runner'],
+];
+const PE_SHIRTS = [null, '#c8c2b4', '#2b3a55', '#7a2530', '#2f5a3f', '#c08a2a', '#463a52', '#15161a'];
+const PE_PANTS = [null, '#2a2f3a', '#3d4450', '#1c1d22', '#5a4632', '#2e3f4e', '#4a3038', '#7c7f86'];
+const PE_HATS = [['none', 'No hat'], ['cap', 'Cap'], ['beanie', 'Beanie'], ['fedora', 'Fedora'], ['flat', 'Flat cap']];
+const PE_KEY = 'sw.playerlook';
+const PE = Object.assign({ model: 'Business_Male_04', shirt: null, pants: null, hat: 'none', hatColor: '#1e2430' }, (() => {
+  try { return JSON.parse(localStorage.getItem(PE_KEY)) || {} } catch (e) { return {} }
+})());
+
+// ---------- the hero uses the chosen model ----------
+const peHeroKey = avHeroKey;
+avHeroKey = function () {
+  if (typeof MPX !== 'undefined' && MPX.on) return peHeroKey();
+  return PE.model;
+};
+function peSave() { try { localStorage.setItem(PE_KEY, JSON.stringify(PE)) } catch (e) { } }
+
+// ---------- colours: a per vertex tint on the body where the clothes are (skin stays untouched) ----------
+// the geometry is bind space: Z up in metres, arms along X. Trousers below half height, shirt and sleeves above it.
+function peMask(geo) {
+  const p = geo.attributes.position, n = p.count, m = new Uint8Array(n);
+  let zmin = 1e9, zmax = -1e9, xmax = 0;
+  for (let i = 0; i < n; i++) { const z = p.getZ(i); if (z < zmin) zmin = z; if (z > zmax) zmax = z; const x = Math.abs(p.getX(i)); if (x > xmax) xmax = x }
+  const H = Math.max(.1, zmax - zmin);
+  for (let i = 0; i < n; i++) {
+    const t = (p.getZ(i) - zmin) / H, x = Math.abs(p.getX(i));
+    m[i] = t < .07 ? 0 : t < .5 ? 2 : t < .82 ? 1 : 0;   // .07 = the shoes stay as they are
+    if (t > .7 && x > xmax * .82) m[i] = 0;  // hands are skin
+  }
+  return m;
+}
+// the mask goes in an attribute (x = shirt, y = trousers): the shader mixes a flat colour with the texture's light and dark,
+// so a black suit still shows the picked colour
+function pePaint(geo, mask) {
+  const n = mask.length, a = new Float32Array(n * 2);
+  for (let i = 0; i < n; i++) { a[i * 2] = mask[i] == 1 ? 1 : 0; a[i * 2 + 1] = mask[i] == 2 ? 1 : 0 }
+  geo.setAttribute('peMask', new THREE.BufferAttribute(a, 2));
+}
+const peMats = [];
+function peShader(mat) {
+  const u = { uShirt: { value: new THREE.Color(PE.shirt || '#ffffff') }, uPants: { value: new THREE.Color(PE.pants || '#ffffff') }, uOn: { value: new THREE.Vector2(PE.shirt ? 1 : 0, PE.pants ? 1 : 0) } };
+  peMats.push({ mat, u });
+  mat.onBeforeCompile = sh => {
+    Object.assign(sh.uniforms, u);
+    const vhead = `attribute vec2 peMask;
+varying vec2 vPeMask;
+`;
+    sh.vertexShader = vhead + sh.vertexShader.replace('#include <begin_vertex>', `#include <begin_vertex>
+vPeMask = peMask;`);
+    const fhead = `uniform vec3 uShirt;
+uniform vec3 uPants;
+uniform vec2 uOn;
+varying vec2 vPeMask;
+`;
+    const fmix = `#include <color_fragment>
+ float peL = dot(diffuseColor.rgb, vec3(.333));
+ if(uOn.x>.5 && vPeMask.x>.01) diffuseColor.rgb = mix(diffuseColor.rgb, uShirt*(.42+peL*1.7), vPeMask.x);
+ if(uOn.y>.5 && vPeMask.y>.01) diffuseColor.rgb = mix(diffuseColor.rgb, uPants*(.42+peL*1.7), vPeMask.y);`;
+    sh.fragmentShader = fhead + sh.fragmentShader.replace('#include <color_fragment>', fmix);
+  };
+  mat.needsUpdate = true;
+  return mat;
+}
+function peUpdateMats() {
+  for (const e of peMats) {
+    e.u.uShirt.value.set(PE.shirt || '#ffffff');
+    e.u.uPants.value.set(PE.pants || '#ffffff');
+    e.u.uOn.value.set(PE.shirt ? 1 : 0, PE.pants ? 1 : 0);
+  }
+}
+const peSign = () => PE.shirt + '|' + PE.pants;
+// geometry and state live in maps, not in userData: a cloned object copies userData through JSON
+const peGeoMap = new WeakMap(), peLookMap = new WeakMap(), peMaskMap = new WeakMap();
+function peDress(m) {
+  try {
+    if (!m || !m.geometry || !m.geometry.attributes.position) return;
+    const src = m.geometry;
+    let mask = peMaskMap.get(src);
+    if (!mask) { mask = peMask(src); peMaskMap.set(src, mask) }
+    let geo = peGeoMap.get(m);
+    if (!geo) {
+      geo = src.clone();
+      peGeoMap.set(m, geo);
+      const mat = Array.isArray(m.material) ? m.material : [m.material];
+      const skin = peShader(mat[0].clone());
+      m.material = Array.isArray(m.material) ? [skin, mat[1]] : skin;
+    }
+    pePaint(geo, mask);
+    m.geometry = geo;
+    peLookMap.set(m, peSign());
+  } catch (e) { }
+}
+
+// ---------- hats: simple shapes that follow the head ----------
+function peHatMesh(style) {
+  const g = new THREE.Group();
+  const mat = new THREE.MeshStandardMaterial({ color: new THREE.Color(PE.hatColor || '#1e2430'), roughness: .85, metalness: 0 });
+  const add = (geo, y, z, sc) => { const m = new THREE.Mesh(geo, mat); m.position.set(0, y || 0, z || 0); if (sc) m.scale.copy(sc); m.castShadow = true; g.add(m); return m };
+  if (style == 'cap') { add(new THREE.SphereGeometry(.105, 18, 12, 0, 6.283, 0, 1.45)).scale.y = .8; add(new THREE.BoxGeometry(.19, .014, .1), -.005, .12) }
+  else if (style == 'beanie') { const c = add(new THREE.SphereGeometry(.107, 18, 12, 0, 6.283, 0, 2.1), -.01); c.scale.y = 1.05 }
+  else if (style == 'fedora') { add(new THREE.CylinderGeometry(.085, .095, .1, 18), .03); add(new THREE.CylinderGeometry(.18, .18, .012, 22), -.02) }
+  else if (style == 'flat') { const c = add(new THREE.SphereGeometry(.11, 18, 12, 0, 6.283, 0, 1.15), -.005); c.scale.y = .6; add(new THREE.BoxGeometry(.2, .012, .06), -.01, .09) }
+  else return null;
+  return g;
+}
+let peHat = null, peHatStyle = null;
+function peHatHead() { return B && B.Head ? B.Head : null }
+function peHatStep() {
+  const want = PE.hat;
+  if (want == 'none') { if (peHat) { peHat.visible = false } return }
+  const hb = peHatHead();
+  if (!hb) return;
+  if (!peHat) { peHat = new THREE.Group(); S.add(peHat) }
+  if (peHatStyle !== want || peHat.userData.col !== PE.hatColor) {
+    peHat.clear(); const h = peHatMesh(want); if (h) peHat.add(h);
+    peHatStyle = want; peHat.userData.col = PE.hatColor;
+  }
+  peHat.visible = !!(rig && rig.visible);
+  hb.getWorldPosition(peHat.position);
+  peHat.position.y += .155 * (rig ? rig.scale.y : 1);
+  peHat.rotation.set(0, P.yaw, 0);
+}
+
+// ---------- live player mesh: model, tint, hat ----------
+// a body left in the bind pose (arms straight out) is the one pose the game must never show: after a quarter of a second
+// with both arms sideways the arms are put down by hand
+let peTp = 0;
+const peV = () => new THREE.Vector3();
+function peArmsDown(m) {
+  const M = {};
+  m.skeleton.bones.forEach(b => M[b.name.replace(/^mixamorig:?/, '')] = b);
+  m.updateMatrixWorld(true);
+  try {
+    avCalmAim(M, 'LeftArm', 'LeftForeArm', new THREE.Vector3(-.3, -1, .05));
+    avCalmAim(M, 'LeftForeArm', 'LeftHand', new THREE.Vector3(-.12, -1, .12));
+    avCalmAim(M, 'RightArm', 'RightForeArm', new THREE.Vector3(.3, -1, .05));
+    avCalmAim(M, 'RightForeArm', 'RightHand', new THREE.Vector3(.12, -1, .12));
+  } catch (e) { }
+  m.updateMatrixWorld(true);
+}
+function peTposeGuard(dt) {
+  const m = (typeof AV_HEROREG !== 'undefined' && AV_HEROREG) ? AV_HEROREG.mesh : null;
+  if (!m || !m.parent || !m.skeleton) { peTp = 0; return }
+  const g = n => m.skeleton.bones.find(b => b.name.replace(/^mixamorig:?/, '') == n);
+  const L = g('LeftArm'), LF = g('LeftForeArm'), R = g('RightArm'), RF = g('RightForeArm');
+  if (!L || !LF || !R || !RF) { peTp = 0; return }
+  const p = b => b.getWorldPosition(peV());
+  const lv = p(LF).sub(p(L)).normalize(), rv = p(RF).sub(p(R)).normalize();
+  if (Math.abs(lv.x) > .75 && Math.abs(rv.x) > .75 && Math.abs(lv.y) < .45 && Math.abs(rv.y) < .45) peTp += dt;
+  else peTp = 0;
+  if (peTp > .25) { peTp = 0; peArmsDown(m) }
+}
+TICK.push((dt) => {
+  if (typeof AV_HEROREG !== 'undefined' && AV_HEROREG && AV_HEROREG.mesh) {
+    const m = AV_HEROREG.mesh;
+    if (peLookMap.get(m) !== peSign()) peDress(m);
+  }
+  peTposeGuard(dt || .016);
+  peHatStep();
+});
+
+// ---------- 3D preview ----------
+const PEV = { rnd: null, scene: null, cam: null, actor: null, canvas: null, on: false, spin: 0 };
+function peInitRender() {
+  if (PEV.rnd) return;
+  const cv = document.createElement('canvas');
+  cv.style.cssText = 'display:block;width:100%;height:100%';
+  const rnd = new THREE.WebGLRenderer({ canvas: cv, antialias: true, alpha: true });
+  rnd.setPixelRatio(Math.min(2, devicePixelRatio || 1));
+  const sc = new THREE.Scene();
+  sc.add(new THREE.HemisphereLight(0xdfe8ff, 0x2a2632, 1.35));
+  const d1 = new THREE.DirectionalLight(0xffffff, 1.15); d1.position.set(1.2, 2.4, 1.8); sc.add(d1);
+  const d2 = new THREE.DirectionalLight(0x9fb6ff, .5); d2.position.set(-1.6, 1.2, -1.4); sc.add(d2);
+  const cam = new THREE.PerspectiveCamera(30, 1, .05, 30);
+  cam.position.set(0, 1.05, 3.4); cam.lookAt(0, .9, 0);
+  PEV.rnd = rnd; PEV.scene = sc; PEV.cam = cam; PEV.canvas = cv;
+}
+function peBuildActor() {
+  if (!PEV.scene) return;
+  if (PEV.actor) { PEV.scene.remove(PEV.actor) }
+  PEV.actor = null;
+  if (typeof rig === 'undefined' || !rig) return;
+  // the menu pauses the game loop, so the hero avatar may not be built yet: build it before the clone
+  if (typeof AV_HEROREG !== 'undefined' && AV_HEROREG && !AV_HEROREG.mesh) {
+    try { avSwapHero(AV_HEROREG, avHeroKey()) } catch (e) { }
+  }
+  let c;
+  try { c = THREE.SkeletonUtils.clone(rig) } catch (e) { return }
+  const live = {}; rig.traverse(b => { if (b.isBone) live[b.name] = b });
+  c.traverse(o => {
+    if (o.isBone && live[o.name]) { o.quaternion.copy(live[o.name].quaternion); o.position.copy(live[o.name].position) }
+    if (o.isSkinnedMesh && !o.userData.avName) o.visible = false;
+    else if (o.isSkinnedMesh) o.visible = true;
+  });
+  c.position.set(0, 0, 0); c.rotation.set(0, 0, 0); c.visible = true;
+  // the menu is paused: the clone is in the bind pose, so the arms are put down by hand
+  const M = {};
+  c.traverse(b => { if (b.isBone) M[b.name.replace(/^mixamorig:?/, '')] = b });
+  c.updateMatrixWorld(true);
+  const dv = (x, y, z) => new THREE.Vector3(x, y, z).normalize();
+  try {
+    avCalmAim(M, 'LeftArm', 'LeftForeArm', dv(-.3, -1, .05)); avCalmAim(M, 'LeftForeArm', 'LeftHand', dv(-.12, -1, .12));
+    avCalmAim(M, 'RightArm', 'RightForeArm', dv(.3, -1, .05)); avCalmAim(M, 'RightForeArm', 'RightHand', dv(.12, -1, .12));
+    c.updateMatrixWorld(true);
+  } catch (e) { }
+  c.traverse(o => { if (o.isSkinnedMesh && o.userData.avName) { peDress(o) } });
+  PEV.scene.add(c); PEV.actor = c;
+  PEV.head = c.getObjectByName('mixamorigHead') || c.getObjectByName('Head') || null;
+  pePreviewHat();
+  PEV.spin = 0;
+}
+function pePreviewHat() {
+  if (PEV.hat) { PEV.scene.remove(PEV.hat); PEV.hat = null }
+  if (PE.hat == 'none' || !PEV.actor) return;
+  const h = peHatMesh(PE.hat);
+  if (!h) return;
+  PEV.scene.add(h); PEV.hat = h;
+}
+function peFrame() {
+  if (!PEV.on || !PEV.rnd) return;
+  requestAnimationFrame(peFrame);
+  if (!PEV.actor) return;
+  PEV.spin += .006;
+  PEV.actor.rotation.y = .5 + Math.sin(PEV.spin) * .55;
+  if (PEV.hat && PEV.head) {
+    PEV.head.getWorldPosition(PEV.hat.position);
+    PEV.hat.position.y += .155;
+    PEV.hat.rotation.y = PEV.actor.rotation.y;
+  }
+  PEV.rnd.render(PEV.scene, PEV.cam);
+}
+function peShow(cv, on) {
+  peInitRender();
+  PEV.on = !!on;
+  const box = cv.parentElement;
+  if (cv.firstChild !== PEV.canvas) { cv.replaceChildren(PEV.canvas) }
+  const r = box.getBoundingClientRect();
+  PEV.rnd.setSize(Math.max(80, r.width | 0), Math.max(80, r.height | 0), false);
+  PEV.cam.aspect = Math.max(.4, r.width / Math.max(1, r.height)); PEV.cam.updateProjectionMatrix();
+  if (on) { peBuildActor(); peFrame() }
+}
+
+// ---------- menu panel (bottom right): preview above, button below ----------
+function peMenuOn() { const el = document.querySelector('.m-logo'); return !!(el && el.getClientRects().length) }
+function peMountMenu() {
+  let box = document.querySelector('.pe-panel');
+  if (!box) {
+    box = document.createElement('div');
+    box.className = 'pe-panel';
+    box.style.cssText = 'position:fixed;right:26px;bottom:214px;z-index:60;width:186px;display:flex;flex-direction:column;gap:8px;align-items:stretch';
+    const cvw = document.createElement('div');
+    cvw.style.cssText = 'position:relative;height:222px;border-radius:14px;overflow:hidden;background:radial-gradient(120% 90% at 50% 20%,rgba(120,140,190,.28),rgba(12,14,22,.82));border:1px solid rgba(255,255,255,.16);box-shadow:0 10px 30px rgba(0,0,0,.45)';
+    const cv = document.createElement('div');
+    cv.className = 'pe-prev';
+    cv.style.cssText = 'position:absolute;inset:0';
+    const tag = document.createElement('div');
+    tag.textContent = 'YOUR PLAYER';
+    tag.style.cssText = 'position:absolute;left:10px;bottom:8px;font:600 10px/1 system-ui,sans-serif;letter-spacing:.14em;color:rgba(255,255,255,.55)';
+    cvw.append(cv, tag);
+    const btn = document.createElement('button');
+    btn.className = 'btn';
+    btn.type = 'button';
+    btn.textContent = 'Player model';
+    btn.style.cssText = 'font:600 14px/1 system-ui,sans-serif;padding:11px 12px;border-radius:10px;border:1px solid rgba(255,255,255,.22);background:rgba(20,24,34,.82);color:#f2eee4;cursor:pointer';
+    btn.addEventListener('click', e => { e.stopPropagation(); peOpenEditor() });
+    box.append(cvw, btn);
+    document.body.append(box);
+  }
+  peShow(box.querySelector('.pe-prev'), true);
+}
+setInterval(() => {
+  const on = peMenuOn();
+  const box = document.querySelector('.pe-panel');
+  if (on && !box) peMountMenu();
+  if (box) box.style.display = on ? 'flex' : 'none';
+  if (!on && PEV.on && !peEl) PEV.on = false;
+}, 350);
+
+// ---------- the editor overlay ----------
+let peEl = null;
+function peSwatchRow(title, list, key) {
+  const row = document.createElement('div');
+  row.style.cssText = 'display:flex;gap:8px;flex-wrap:wrap;align-items:center';
+  const lab = document.createElement('div');
+  lab.textContent = title;
+  lab.style.cssText = 'width:88px;font:600 11px/1.2 system-ui,sans-serif;letter-spacing:.12em;color:rgba(255,255,255,.55)';
+  row.append(lab);
+  list.forEach(c => {
+    const b = document.createElement('button');
+    b.type = 'button';
+    b.title = c ? c : 'Original';
+    b.style.cssText = 'width:30px;height:30px;border-radius:8px;cursor:pointer;border:2px solid ' + (PE[key] === c ? '#f3e6b8' : 'rgba(255,255,255,.18)') + ';background:' + (c || 'repeating-conic-gradient(#3a3d46 0 25%,#2a2d34 0 50%) 50%/10px 10px');
+    b.addEventListener('click', () => { PE[key] = c; peApply(); peRebuildEditor() });
+    row.append(b);
+  });
+  return row;
+}
+function peApply() {
+  peSave(); peUpdateMats();
+  // the menu pauses the game loop: swap the live hero now, so the preview shows the new model at once
+  try {
+    if (typeof AV_HEROREG !== 'undefined' && AV_HEROREG && AV_HEROREG.key !== avHeroKey()) avSwapHero(AV_HEROREG, avHeroKey());
+  } catch (e) { }
+  if (typeof AV_HEROREG !== 'undefined' && AV_HEROREG && AV_HEROREG.mesh) peLookMap.delete(AV_HEROREG.mesh);
+  peBuildActor();
+  peHatStyle = null;
+}
+function peRebuildEditor() {
+  if (!peEl) return;
+  const body = peEl.querySelector('.pe-body');
+  body.replaceChildren();
+  // models
+  const mrow = document.createElement('div');
+  mrow.style.cssText = 'display:flex;gap:8px;flex-wrap:wrap';
+  PE_MODELS.forEach(([id, name]) => {
+    if (!AV_AVS[id]) return;
+    const b = document.createElement('button');
+    b.type = 'button';
+    b.textContent = name;
+    b.style.cssText = 'padding:8px 11px;border-radius:9px;cursor:pointer;font:600 12px/1 system-ui,sans-serif;border:1px solid ' + (PE.model === id ? '#f3e6b8' : 'rgba(255,255,255,.18)') + ';background:' + (PE.model === id ? 'rgba(243,230,184,.16)' : 'rgba(255,255,255,.05)') + ';color:#f2eee4';
+    b.addEventListener('click', () => { PE.model = id; peApply(); peRebuildEditor() });
+    mrow.append(b);
+  });
+  const t1 = document.createElement('div');
+  t1.textContent = 'MODEL';
+  t1.style.cssText = 'font:600 11px/1.2 system-ui,sans-serif;letter-spacing:.14em;color:rgba(255,255,255,.5);margin:2px 0 2px';
+  body.append(t1, mrow, peSwatchRow('SHIRT', PE_SHIRTS, 'shirt'), peSwatchRow('TROUSERS', PE_PANTS, 'pants'));
+  // hats
+  const hrow = document.createElement('div');
+  hrow.style.cssText = 'display:flex;gap:8px;flex-wrap:wrap;align-items:center';
+  const lab = document.createElement('div');
+  lab.textContent = 'HAT';
+  lab.style.cssText = 'width:88px;font:600 11px/1.2 system-ui,sans-serif;letter-spacing:.12em;color:rgba(255,255,255,.55)';
+  hrow.append(lab);
+  PE_HATS.forEach(([id, name]) => {
+    const b = document.createElement('button');
+    b.type = 'button'; b.textContent = name;
+    b.style.cssText = 'padding:8px 11px;border-radius:9px;cursor:pointer;font:600 12px/1 system-ui,sans-serif;border:1px solid ' + (PE.hat === id ? '#f3e6b8' : 'rgba(255,255,255,.18)') + ';background:' + (PE.hat === id ? 'rgba(243,230,184,.16)' : 'rgba(255,255,255,.05)') + ';color:#f2eee4';
+    b.addEventListener('click', () => { PE.hat = id; peApply(); peRebuildEditor() });
+    hrow.append(b);
+  });
+  body.append(hrow);
+  // preview
+  const prev = peEl.querySelector('.pe-big');
+  if (prev) peShow(prev, true);
+}
+function peOpenEditor() {
+  if (peEl) return;
+  peEl = document.createElement('div');
+  peEl.style.cssText = 'position:fixed;inset:0;z-index:120;display:flex;align-items:center;justify-content:center;background:rgba(8,10,16,.78);backdrop-filter:blur(4px)';
+  const p = document.createElement('div');
+  p.style.cssText = 'width:min(760px,92vw);max-height:88vh;display:flex;gap:18px;padding:18px;border-radius:18px;background:linear-gradient(160deg,rgba(38,42,56,.98),rgba(18,20,28,.98));border:1px solid rgba(255,255,255,.14);box-shadow:0 24px 70px rgba(0,0,0,.6);color:#f2eee4';
+  const bank = document.createElement('div');
+  bank.style.cssText = 'flex:1 1 auto;display:flex;flex-direction:column;gap:10px;min-width:0';
+  const h = document.createElement('div');
+  h.textContent = 'PLAYER MODEL';
+  h.style.cssText = 'font:800 16px/1 system-ui,sans-serif;letter-spacing:.06em';
+  const body = document.createElement('div');
+  body.className = 'pe-body';
+  body.style.cssText = 'display:flex;flex-direction:column;gap:10px;overflow:auto;padding-right:4px';
+  const foot = document.createElement('div');
+  foot.style.cssText = 'display:flex;justify-content:flex-end;gap:8px';
+  const done = document.createElement('button');
+  done.type = 'button'; done.textContent = 'Done';
+  done.style.cssText = 'padding:10px 18px;border-radius:10px;cursor:pointer;font:700 13px/1 system-ui,sans-serif;border:0;background:#f3e6b8;color:#1b1c22';
+  done.addEventListener('click', peCloseEditor);
+  foot.append(done);
+  bank.append(h, body, foot);
+  const side = document.createElement('div');
+  side.style.cssText = 'flex:0 0 44%;height:min(460px,72vh);border-radius:14px;overflow:hidden;background:radial-gradient(120% 90% at 50% 22%,rgba(130,150,205,.3),rgba(10,12,18,.9));border:1px solid rgba(255,255,255,.12)';
+  const big = document.createElement('div');
+  big.className = 'pe-big';
+  big.style.cssText = 'position:relative;width:100%;height:100%';
+  side.append(big);
+  p.append(bank, side);
+  peEl.append(p);
+  document.body.append(peEl);
+  peEl.addEventListener('click', e => { if (e.target === peEl) peCloseEditor(); });
+  addEventListener('keydown', peEsc, true);
+  peRebuildEditor();
+}
+function peEsc(e) { if (e.code === 'Escape') { e.preventDefault(); e.stopPropagation(); peCloseEditor() } }
+function peCloseEditor() {
+  removeEventListener('keydown', peEsc, true);
+  if (peEl) { peEl.remove(); peEl = null }
+  peMountMenu();
+}
 
 </script>
 <script>
@@ -14825,6 +15404,99 @@ function dnStep(dt){
 }
 TICK.push(dnStep);
 window.DN=DN;
+
+</script>
+<script>
+// =============== EXTRA CULLING ===============
+// 1. frustum culling on cars and people (the game builds them with it off)
+// 2. a cheap occlusion test: when a building stands between the camera and a car or a person, that object is skipped
+const optCull0 = cullStep;
+let optCarI = 0, optActI = 0;
+
+// a solid that stops the line of sight: buildings, walls, containers (not fences, glass, trees or cars)
+function optBlocked(px, py, pz, rad) {
+  const cx = C.position.x, cy = C.position.y, cz = C.position.z;
+  const dx = px - cx, dy = py - cy, dz = pz - cz;
+  const horiz = Math.hypot(dx, dz);
+  if (horiz < 8 || horiz > 95) return false;
+  const n = Math.min(14, Math.max(3, Math.floor(horiz / 5)));
+  for (let i = 1; i < n; i++) {
+    const k = i / n, x = cx + dx * k, y = cy + dy * k, z = cz + dz * k;
+    for (const s of cellS(x, z)) {
+      if (s.car || s.fence || s.glass || s.tree || s.thin || s.floor) continue;
+      if (s.h < y + rad) continue;
+      if (x > s.x0 && x < s.x1 && z > s.z0 && z < s.z1) return true;
+    }
+  }
+  return false;
+}
+
+cullStep = function () { optCull0() };
+
+// cars: a third of them each frame, never the player's car
+TICK.push(() => {
+  const n = CARS.length;
+  if (!n) return;
+  const batch = Math.max(1, Math.ceil(n / 3));
+  for (let i = 0; i < batch; i++) {
+    const c = CARS[(optCarI++) % n];
+    const m = c.g;                                     // c.px is the invisible aim box, c.g is the model
+    if (!m || c.gone_) continue;
+    if (c.mine || c === P.inCar) { if (c._occHide) { c._occHide = false; m.visible = true } continue }
+    if (!m.visible && !c._occHide) continue;                 // already hidden by the game
+    const dx = c.p.x - C.position.x, dz = c.p.z - C.position.z, d2 = dx * dx + dz * dz;
+    if (d2 < 30 * 30) { if (c._occHide) { c._occHide = false; m.visible = true } continue }
+    const hide = optBlocked(c.p.x, c.p.y + .8, c.p.z, 1.0);
+    if (hide && !c._occHide) { c._occHide = true; m.visible = false }
+    else if (!hide && c._occHide) { c._occHide = false; m.visible = true }
+  }
+});
+
+// people: the same test for the whole body, a third each frame, and only far away where a hidden body is not missed
+TICK.push(() => {
+  if (typeof ACT === 'undefined' || !ACT.length) return;
+  const n = ACT.length, batch = Math.max(1, Math.ceil(n / 3));
+  for (let i = 0; i < batch; i++) {
+    const a = ACT[(optActI++) % n];
+    if (!a.rig || a.gone || a.hidden || (typeof P !== 'undefined' && a === P.act)) continue;
+    if (!a.rig.visible && !a._occHide) continue;
+    const dx = a.p.x - C.position.x, dz = a.p.z - C.position.z, d2 = dx * dx + dz * dz;
+    if (d2 < 22 * 22) { if (a._occHide) { a._occHide = false; a.rig.visible = true } continue }
+    const hide = optBlocked(a.p.x, a.p.y + 1.0, a.p.z, .55);
+    if (hide && !a._occHide) { a._occHide = true; a.rig.visible = false }
+    else if (!hide && a._occHide) { a._occHide = false; a.rig.visible = true }
+  }
+});
+
+// people are built with frustum culling off; the bind pose covers every animated pose, so turning it on is safe
+setInterval(() => {
+  if (typeof AV_REGS !== 'undefined') for (const r of AV_REGS) {
+    if (r.mesh) r.mesh.frustumCulled = true;
+    for (const m of r.soldier) m.frustumCulled = true;
+  }
+  if (typeof ACT !== 'undefined') for (const a of ACT) {
+    if (a.rig) a.rig.traverse(o => { if (o.isMesh) o.frustumCulled = true });
+  }
+  for (const c of CARS) if (c.g) c.g.traverse(o => { if (o.isMesh) o.frustumCulled = true });
+}, 2000);
+
+// adaptive resolution: when the machine cannot hold about 50 fps for two seconds, the picture is drawn smaller
+// (four steps at most, never under half of the starting size)
+let optPrevT = 0, optAcc = 0, optN = 0, optSteps = 0, optBase = 0;
+TICK.push(() => {
+  const now = performance.now();
+  const d = optPrevT ? now - optPrevT : 0;
+  optPrevT = now;
+  if (!optBase && R.getPixelRatio) optBase = R.getPixelRatio();
+  if (d > 0 && d < 200) { optAcc += d; optN++ }
+  if (optN < 120) return;
+  const avg = optAcc / optN; optAcc = 0; optN = 0;
+  if (avg > 24 && optSteps < 4 && typeof comp !== 'undefined' && comp.setPixelRatio) {
+    optSteps++;
+    const pr = Math.max(optBase * .55, R.getPixelRatio() * .85);
+    R.setPixelRatio(pr); comp.setPixelRatio(pr); onresize();
+  }
+});
 
 </script>
 </body></html></body></html>
