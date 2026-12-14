@@ -209,12 +209,15 @@ function sxLoopSched(L, now) {
     L.next = now + 0.05;
     L.on = true;
   }
-  if (L.next < now) L.next = now + 0.05;
-  while (L.next < now + 0.4) {
+  // a slow frame can leave the planned start in the past; the browser would then move the fade-in later and
+  // the events after it would overlap it (an exception). Never plan before the audio clock.
+  const ct = Math.max(now, AC.currentTime);
+  if (L.next < ct + 0.02) L.next = ct + 0.05;
+  while (L.next < ct + 0.4) {
     const b = L.buf,
       t = L.next,
       dur = b.duration,
-      X = L.X,
+      X = Math.min(L.X, dur / 2 - 0.01), // the two fades of one copy must not overlap either
       N = 64,
       up = new Float32Array(N),
       dn = new Float32Array(N);

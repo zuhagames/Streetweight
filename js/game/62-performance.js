@@ -117,20 +117,21 @@
     lastDown = 0,
     fastN = 0,
     slowN = 0;
+  // window.renderScaleK is read by the phone layout (60-mobile.js), which sets its own pixel budget on resize
+  window.renderScaleK = 1;
   const applyScale = () => {
-    const pr = base * k;
-    if (Math.abs(R.getPixelRatio() - pr) < 1e-3) return;
-    R.setPixelRatio(pr);
-    comp.setPixelRatio(pr);
+    window.renderScaleK = k;
+    R.setPixelRatio(base * k);
+    comp.setPixelRatio(base * k);
     onresize();
   };
   // a new preset sets its own pixel ratio: start again from it
   {
     const ga = gfxApply;
     gfxApply = function (...a) {
+      k = window.renderScaleK = 1;
       ga.apply(this, a);
       base = R.getPixelRatio();
-      k = 1;
       fastN = slowN = 0;
       flatMaps();
     };

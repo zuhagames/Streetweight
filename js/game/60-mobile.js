@@ -1,11 +1,14 @@
-// ===================== MOBILE: touch controls, full-screen picture and a lighter render =====================
+// ===================== MOBILE: touch controls, phone HUD, full-screen picture and a lighter render =====================
 // Runs only on phones and tablets (coarse pointer, no hover, small screen; ?mobile=1 forces it, ?mobile=0 stops it).
 // Every PC action has a touch button. The buttons send the same key events as the keyboard
 // (see kd/ku below), so the game's own handlers do the work and nothing is duplicated.
-// Controls that do not apply right now (cover, taxi, lean, car tools...) appear only while the game
-// lists them in its on-screen hints (actList), and the thumb buttons take the names of those actions.
-// The picture fills the screen in both orientations. Shadows are drawn every second frame,
-// and the cost is kept low without saving that choice to the settings of this browser.
+//
+// Layout (landscape, right thumb): FIRE sits in the corner, the main actions (run, jump, reload, aim) on an
+// arc around it and the rarer ones (prone, crouch, dive, cover, use, guns) on a second, smaller arc. In a car
+// or on a bike the arc turns into pedals: GAS in the corner, BRAKE and HANDBRAKE next to it, and the stick
+// only steers. The left thumb has a floating stick: it starts wherever the thumb lands, and rests faintly in
+// the corner so a new player sees where to put it. Buttons whose action the game offers only now and then
+// (lean, sights, trunk, taxi...) appear as pills above the arc while the game lists them in its hints.
 (() => {
   'use strict';
   if (window.MOBILE_CTL) return;
@@ -23,60 +26,85 @@
   document.documentElement.classList.add('is-mobile');
 
   // ---------- styles ----------
+  const SAFE_T = 'env(safe-area-inset-top,0px)',
+    SAFE_R = 'env(safe-area-inset-right,0px)',
+    SAFE_L = 'env(safe-area-inset-left,0px)';
   const css = `
 body.is-mobile{background:#000;touch-action:manipulation;overscroll-behavior:none;-webkit-tap-highlight-color:transparent}
 body.is-mobile #touch,body.is-mobile #help,body.is-mobile .hs,body.is-mobile #hint,body.is-mobile #keys,body.is-mobile #acts,body.is-mobile #cs-hint{display:none!important}
-body.is-mobile #vitals{width:clamp(140px,38vw,210px)!important}
-body.is-mobile #money{font-size:28px!important}
-body.is-mobile #stars{top:calc(132px + env(safe-area-inset-top,0px))!important}
-body.is-mobile #map{left:14px!important;right:auto!important;bottom:auto!important;top:calc(74px + env(safe-area-inset-top,0px))!important;width:clamp(84px,21vw,126px)!important;height:auto!important;cursor:pointer}
-body.is-mobile #ui-ammo,body.is-mobile #ammo{position:fixed!important;right:auto!important;left:calc(12px + env(safe-area-inset-left,0px))!important;bottom:auto!important;top:calc(46px + env(safe-area-inset-top,0px))!important;text-align:left!important}
-body.is-mobile #wheel{width:min(330px,88vw)!important;height:min(330px,88vw)!important;margin:calc(min(330px,88vw)/-2) 0 0 calc(min(330px,88vw)/-2)!important}
-body.is-mobile #hint{font-size:13px!important;white-space:normal!important;max-width:78vw;text-align:center}
+
+/* ---- HUD: health and minimap top left, money, ammo and the system buttons top right ---- */
+body.is-mobile #vitals{left:calc(10px + ${SAFE_L})!important;top:calc(8px + ${SAFE_T})!important;width:clamp(120px,26vw,190px)!important}
+body.is-mobile #map{left:calc(10px + ${SAFE_L})!important;right:auto!important;bottom:auto!important;top:calc(38px + ${SAFE_T})!important;width:clamp(78px,17vw,112px)!important;height:auto!important;transform-origin:0 0!important;cursor:pointer}
+body.is-mobile #money{top:calc(6px + ${SAFE_T})!important;font-size:24px!important}
+body.is-mobile #cardmg{left:calc(20px + clamp(78px,17vw,112px) + ${SAFE_L})!important;top:calc(38px + ${SAFE_T})!important}
+body.is-mobile #ui-ammo,body.is-mobile #ammo{position:fixed!important;left:auto!important;right:calc(10px + ${SAFE_R})!important;top:calc(54px + ${SAFE_T})!important;bottom:auto!important;min-width:0!important;transform:scale(.72);transform-origin:100% 0;pointer-events:auto!important;cursor:pointer}
+body.is-mobile #stars{top:calc(104px + ${SAFE_T})!important;right:calc(12px + ${SAFE_R})!important;font-size:15px!important}
+body.is-mobile #rc-hud{top:calc(6px + ${SAFE_T})!important;font-size:15px!important}
+body.is-mobile #rc-hud small{font-size:11px!important}
+body.is-mobile #wheel{width:min(330px,88vw,88vh)!important;height:min(330px,88vw,88vh)!important;margin:calc(min(330px,88vw,88vh)/-2) 0 0 calc(min(330px,88vw,88vh)/-2)!important}
 body.is-mobile #xmap{touch-action:none}
-body.is-mobile .m-top{top:calc(10px + env(safe-area-inset-top,0px))!important;right:14px!important}
+body.is-mobile #ui-call{position:fixed!important;left:50%!important;right:auto!important;bottom:auto!important;top:calc(64px + ${SAFE_T})!important;transform:translateX(-50%)!important;z-index:75}
+
+/* ---- menus ---- */
+body.is-mobile .m-top{top:calc(10px + ${SAFE_T})!important;right:calc(14px + ${SAFE_R})!important}
 body.is-mobile .m-money{font-size:24px!important}
-body.is-mobile #ui-call{position:fixed!important;left:50%!important;right:auto!important;bottom:auto!important;top:calc(64px + env(safe-area-inset-top,0px))!important;transform:translateX(-50%)!important;z-index:75}
 body.is-mobile .m-detail{display:none!important}
-body.is-mobile .m-col{top:0!important;padding-top:calc(10px + env(safe-area-inset-top,0px))!important}
+body.is-mobile .m-col{top:0!important;padding-top:calc(10px + ${SAFE_T})!important}
 body.is-mobile .m-logo{font-size:clamp(30px,9vh,64px)!important;margin-bottom:clamp(8px,2.5vh,24px)!important}
 body.is-mobile .m-list{overflow-y:auto;touch-action:pan-y;max-height:calc(100vh - 300px);-webkit-overflow-scrolling:touch}
 body.is-mobile #ui-screens{touch-action:pan-y}
 body.is-mobile #ui-screens button{min-height:44px}
-@media (orientation:portrait){body.is-mobile .m-col{padding-top:calc(54px + env(safe-area-inset-top,0px))!important}}
-@media (max-height:520px){body.is-mobile .m-list{max-height:none!important;overflow:visible!important}}
+@media (orientation:portrait){body.is-mobile .m-col{padding-top:calc(54px + ${SAFE_T})!important}}
+/* a phone held sideways is short: the whole menu column scrolls, the title sits on one line */
+@media (max-height:520px){
+ body.is-mobile #ui-s-main .m-col{overflow-y:auto;overscroll-behavior:contain;touch-action:pan-y;left:calc(16px + ${SAFE_L})!important;width:min(380px,52vw)!important;padding-bottom:20px!important}
+ body.is-mobile #ui-s-main .m-logo{font-size:34px!important;margin-bottom:8px!important}
+ body.is-mobile #ui-s-main .m-logo span{display:inline!important;margin-right:.22em}
+ body.is-mobile #ui-s-main .m-name{margin-bottom:8px!important}
+ body.is-mobile #ui-s-main .m-name input{font-size:17px!important}
+ body.is-mobile #ui-s-main .m-list{max-height:none!important;overflow:visible!important;gap:5px!important}
+ body.is-mobile #ui-s-main .it{min-height:44px!important;font-size:19px!important;padding:0 14px 0 16px!important}
+ body.is-mobile #ui-s-main .m-foot{display:none!important}
+ body.is-mobile .pe-panel{right:calc(12px + ${SAFE_R})!important;bottom:12px!important;width:118px!important}
+ body.is-mobile .pe-panel>div{height:128px!important}
+ body.is-mobile .pe-panel .btn{padding:9px 6px!important;font-size:12px!important}
+}
+
+/* ---- touch controls ---- */
 body.ui-open #mctl,body.mc-map #mctl{display:none}
-body.mc-wheel #mctl>*:not(.cl){display:none!important}
-body.mc-wheel #mctl .cl>*:not(.fz){display:none!important}
-body.mc-wheel #mctl .fz .fire{display:none!important}
-#mctl{--bs:52px;--fs:90px;position:fixed;inset:0;z-index:70;pointer-events:none;touch-action:none;font:700 10px/1.05 system-ui,sans-serif;letter-spacing:.3px;text-transform:uppercase;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
-#mctl .mb{pointer-events:auto;display:flex;align-items:center;justify-content:center;text-align:center;padding:2px;box-sizing:border-box;width:var(--bs);height:var(--bs);border-radius:50%;border:2px solid rgba(243,238,226,.32);background:rgba(11,22,28,.55);color:#f3eee2;touch-action:none;-webkit-tap-highlight-color:transparent;transition:background .08s,transform .08s;overflow:hidden;cursor:pointer}
-#mctl .mb.on{background:rgba(242,184,75,.9);border-color:#ffd27a;color:#0b161c;transform:scale(.95)}
+#mctl{--bs:54px;--ss:44px;--fs:92px;position:fixed;inset:0;z-index:70;pointer-events:none;touch-action:none;font:700 9px/1 system-ui,sans-serif;letter-spacing:.3px;text-transform:uppercase;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+#mctl .mb{position:absolute;left:0;top:0;pointer-events:auto;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;text-align:center;padding:3px;box-sizing:border-box;width:var(--bs);height:var(--bs);border-radius:50%;border:2px solid rgba(243,238,226,.3);background:rgba(11,22,28,.5);color:#f3eee2;font:inherit;letter-spacing:inherit;touch-action:none;-webkit-tap-highlight-color:transparent;transition:background .08s,border-color .08s;overflow:hidden;cursor:pointer}
+#mctl .mb svg{width:22px;height:22px;flex:none;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+#mctl .mb span{display:block;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#mctl .mb.s{width:var(--ss);height:var(--ss);font-size:8px;border-width:1.5px}
+#mctl .mb.long span{font-size:7px;letter-spacing:0}
+#mctl .mb.s svg{width:17px;height:17px}
+#mctl .mb.on{background:rgba(242,184,75,.9);border-color:#ffd27a;color:#0b161c}
 #mctl .mb.lit{background:rgba(242,184,75,.45);border-color:#ffd27a}
-#mctl .fire{width:var(--fs);height:var(--fs);font-size:12px;border-color:rgba(229,87,63,.75);background:rgba(90,24,14,.6)}
+#mctl .mb.big{width:var(--fs);height:var(--fs);font-size:11px}
+#mctl .mb.big svg{width:32px;height:32px}
+#mctl .fire{border-color:rgba(229,87,63,.8);background:rgba(90,24,14,.55)}
 #mctl .fire.on{background:rgba(229,87,63,.95);border-color:#ff9a86;color:#fff}
-#mctl .cl{position:absolute;right:calc(10px + env(safe-area-inset-right,0px));bottom:calc(10px + env(safe-area-inset-bottom,0px));display:flex;align-items:flex-end;gap:10px;pointer-events:none}
-#mctl .col{display:flex;flex-direction:column;align-items:flex-end;gap:8px;pointer-events:none}
-#mctl .ctx{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end;max-width:calc(3 * var(--bs) + 16px);pointer-events:none}
+#mctl .gas{border-color:rgba(127,192,160,.85);background:rgba(18,64,44,.55)}
+#mctl .gas.on{background:rgba(127,192,160,.95);border-color:#bff0d6;color:#0b161c}
+#mctl .mb[hidden]{display:none}
+#mctl .ctx{position:absolute;right:calc(10px + ${SAFE_R});display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end;max-width:56vw;pointer-events:none}
 #mctl .ctx:empty{display:none}
-#mctl .cb{width:auto;height:calc(var(--bs) * .78);padding:0 12px;border-radius:999px;font-size:10px}
-#mctl .cb[hidden]{display:none}
-#mctl .grid{display:grid;grid-template-columns:repeat(3,var(--bs));gap:8px;pointer-events:none}
-#mctl .fz{display:flex;flex-direction:column;align-items:center;gap:8px;pointer-events:none}
-#mctl .top{position:absolute;top:calc(8px + env(safe-area-inset-top,0px));left:50%;transform:translateX(-50%);display:flex;gap:8px;pointer-events:none;white-space:nowrap}
-#mctl .top .mb{width:auto;min-width:46px;height:40px;padding:0 10px;border-radius:20px;font-size:11px}
-#mctl .top .mpb{display:none}
-body.mc-mp #mctl .top .mpb{display:flex}
-#mctl .pause{width:42px;min-width:42px}
+#mctl .ctx .mb{position:static;width:auto;height:36px;padding:0 13px;border-radius:999px;font-size:10px;flex-direction:row}
+#mctl .sys{position:absolute;top:calc(128px + ${SAFE_T});left:calc(10px + ${SAFE_L});display:flex;gap:6px;pointer-events:none}
+#mctl .sys .mb{position:static;width:auto;min-width:42px;height:38px;padding:0 10px;border-radius:19px;font-size:10px;flex-direction:row}
+#mctl .sys .mpb{display:none}
+body.mc-mp #mctl .sys .mpb{display:flex}
 #mctl .skip{display:none;position:absolute;left:50%;bottom:calc(14px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);width:auto;height:44px;padding:0 20px;border-radius:22px;font-size:12px;pointer-events:auto}
 body.cs-hide #mctl .skip{display:flex}
 body.cs-hide #mctl>*:not(.skip){display:none!important}
-#mctl .jbase,#mctl .jknob{position:absolute;left:0;top:0;border-radius:50%;pointer-events:none;opacity:0;transition:opacity .12s}
-#mctl .jbase{width:132px;height:132px;margin:-66px 0 0 -66px;border:2px solid rgba(243,238,226,.22);background:radial-gradient(circle,rgba(243,238,226,.08),rgba(11,22,28,.15))}
+body.mc-wheel #mctl .mb:not(.guns),body.mc-wheel #mctl .ctx,body.mc-wheel #mctl .jbase,body.mc-wheel #mctl .jknob{display:none!important}
+#mctl .jbase,#mctl .jknob{position:absolute;left:0;top:0;border-radius:50%;pointer-events:none;opacity:.3;transition:opacity .15s}
+#mctl .jbase{width:132px;height:132px;margin:-66px 0 0 -66px;border:2px solid rgba(243,238,226,.4);background:radial-gradient(circle,rgba(243,238,226,.1),rgba(11,22,28,.18))}
 #mctl .jknob{width:54px;height:54px;margin:-27px 0 0 -27px;background:rgba(242,184,75,.82);box-shadow:0 2px 10px rgba(0,0,0,.4)}
-#mctl.live .jbase,#mctl.live .jknob{opacity:1}
-#mctl .jmove{display:none}
-#mmap{position:fixed;right:calc(10px + env(safe-area-inset-right,0px));top:calc(10px + env(safe-area-inset-top,0px));z-index:31;display:none;flex-direction:column;gap:8px}
+#mctl.live .jbase,#mctl.live .jknob{opacity:1;transition:none}
+#mmap{position:fixed;right:calc(10px + ${SAFE_R});top:calc(10px + ${SAFE_T});z-index:31;display:none;flex-direction:column;gap:8px}
 body.mc-map #mmap{display:flex}
 #mmap button{width:48px;height:48px;border-radius:50%;border:2px solid rgba(243,238,226,.4);background:rgba(11,22,28,.72);color:#f3eee2;font:700 20px system-ui,sans-serif;touch-action:none;padding:0}
 #mrot{position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);z-index:80;display:none;background:rgba(0,0,0,.74);color:#f3eee2;padding:14px 18px;border-radius:12px;font:600 14px/1.35 system-ui,sans-serif;text-align:center;max-width:78vw;pointer-events:auto}
@@ -85,6 +113,25 @@ body.mc-map #mmap{display:flex}
   st.id = 'mob-css';
   st.textContent = css;
   document.head.appendChild(st);
+
+  // ---------- icons: small line drawings, 24 x 24 ----------
+  const ICON = {
+    fire: '<circle cx="12" cy="12" r="7"/><path d="M12 2v5M12 17v5M2 12h5M17 12h5"/>',
+    aim: '<circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="1.5"/>',
+    jump: '<path d="M12 20V5M6 11l6-6 6 6"/>',
+    run: '<path d="M5 6l6 6-6 6M12 6l6 6-6 6"/>',
+    reload: '<path d="M20 12a8 8 0 1 1-2.3-5.7"/><path d="M20 4v5h-5"/>',
+    crouch: '<path d="M12 4v8M6 12h12M8 20l4-8 4 8"/>',
+    prone: '<path d="M3 16h18M6 12h9l3 4"/><circle cx="5" cy="11" r="1.5"/>',
+    dive: '<path d="M4 18c5-1 9-5 11-12M15 6l5 1-1 5"/>',
+    cover: '<path d="M12 3l7 3v6c0 4.5-3 7.5-7 9-4-1.5-7-4.5-7-9V6z"/>',
+    use: '<path d="M8 13V6a1.5 1.5 0 0 1 3 0v5M11 10V4.5a1.5 1.5 0 0 1 3 0V11M14 10.5V6a1.5 1.5 0 0 1 3 0v7c0 4-2.5 7-6 7-2.5 0-4-1-5.5-3L4 14a1.5 1.5 0 0 1 2.4-1.8L8 14"/>',
+    guns: '<path d="M3 9h15l2 2v2h-8l-1 4H7l1-4H3z"/>',
+    gas: '<path d="M12 20V6M6 12l6-6 6 6"/>',
+    brake: '<path d="M12 4v14M6 12l6 6 6-6"/>',
+    hand: '<rect x="5" y="5" width="14" height="14" rx="2"/><path d="M10 9v6M14 9v6"/>',
+  };
+  const svg = k => (ICON[k] ? '<svg viewBox="0 0 24 24" aria-hidden="true">' + ICON[k] + '</svg>' : '');
 
   // ---------- take over the canvas: no pointer lock, no desktop touch strip ----------
   const CV = R.domElement;
@@ -96,7 +143,9 @@ body.mc-map #mmap{display:flex}
     !!(
       t &&
       t.closest &&
-      t.closest('#mctl,#wheel,#ui-screens,#mp,#ui-players,#xmap,#mmap,#map,#mrot,button,input,select,textarea,a')
+      t.closest(
+        '#mctl .mb,#wheel,#ui-screens,#mp,#ui-players,#xmap,#mmap,#map,#mrot,#ui-ammo,button,input,select,textarea,a'
+      )
     );
   const old = document.getElementById('touch');
   if (old) {
@@ -119,6 +168,7 @@ body.mc-map #mmap{display:flex}
       ku(c);
     };
   const mapOn = () => !!(window.mapOpen && mapOpen());
+  const driving = () => typeof P !== 'undefined' && !!P.inCar;
 
   // ---------- controls ----------
   const ctl = document.createElement('div');
@@ -127,18 +177,17 @@ body.mc-map #mmap{display:flex}
   jb.className = 'jbase';
   const jk = document.createElement('div');
   jk.className = 'jknob';
-  const jm = document.createElement('div');
-  jm.className = 'jmove';
-  jm.textContent = 'MOVE · LOOK';
-  ctl.append(jb, jk, jm);
+  ctl.append(jb, jk);
   document.body.appendChild(ctl);
 
   // a thumb button: `down` on touch, `up` on release (a tap is down+up)
-  function mkBtn(cls, label, down, up) {
+  function mkBtn(cls, icon, label, down, up) {
     const b = document.createElement('button');
     b.type = 'button';
     b.className = 'mb ' + cls;
-    b.textContent = label;
+    b.innerHTML = svg(icon) + '<span></span>';
+    b._label = b.lastChild;
+    b._label.textContent = label;
     b.setAttribute('aria-label', label);
     let on = false;
     const go = e => {
@@ -164,69 +213,43 @@ body.mc-map #mmap{display:flex}
     b.addEventListener('pointercancel', end);
     b.addEventListener('lostpointercapture', end);
     b.addEventListener('contextmenu', e => e.preventDefault());
+    ctl.appendChild(b);
     return b;
   }
-  // a button that sends one key (down on touch, up on release)
-  const kb = (cls, label, code) =>
+  // a button that holds one key while touched, and one that taps it
+  const kb = (cls, icon, label, code) =>
     mkBtn(
       cls,
+      icon,
       label,
       () => kd(code),
       () => ku(code)
     );
-  const tk = (cls, label, code) => mkBtn(cls, label, () => tap(code));
+  const tk = (cls, icon, label, code) => mkBtn(cls, icon, label, () => tap(code));
   const setTxt = (b, t) => {
-    if (b.textContent !== t) {
-      b.textContent = t;
+    if (b._label.textContent !== t) {
+      b._label.textContent = t;
       b.setAttribute('aria-label', t);
+      b.classList.toggle('long', t.length > 7); // the game's own words can be long ("Hide in the dumpster")
     }
   };
 
-  const cl_ = document.createElement('div');
-  cl_.className = 'cl';
-  const colR = document.createElement('div');
-  colR.className = 'col';
-  const ctx = document.createElement('div');
-  ctx.className = 'ctx';
-  const grid = document.createElement('div');
-  grid.className = 'grid';
-  const fz = document.createElement('div');
-  fz.className = 'fz';
-  cl_.append(colR);
-  colR.append(ctx, grid);
-  cl_.appendChild(fz);
-  ctl.appendChild(cl_);
-
-  // main thumb group, 3 by 3: the labels of Jump, Use and Cover follow the game's hints
-  const bJump = kb('w', 'Jump', 'Space');
-  const bRun = kb('w', 'Run', 'ShiftLeft'); // a double tap dives (the game watches Shift)
-  const bDive = mkBtn('w', 'Dive', () => {
-    once.Dive = 1;
-  });
-  const bCrouch = kb('w', 'Crouch', 'KeyC');
-  const bProne = kb('w', 'Prone', 'KeyZ');
-  const bCover = kb('w', 'Cover', 'KeyG');
-  const bUse = kb('w', 'Use', 'KeyF');
-  const bReload = kb('w', 'Reload', 'KeyR');
-  const bAim = mkBtn('w', 'Aim', () => {
+  // on foot: the main arc and the small arc
+  const bRun = kb('', 'run', 'Run', 'ShiftLeft'); // a double tap dives (the game watches Shift)
+  const bJump = kb('', 'jump', 'Jump', 'Space');
+  const bReload = kb('', 'reload', 'Reload', 'KeyR');
+  const bAim = mkBtn('', 'aim', 'Aim', () => {
     mouseAim = !mouseAim;
     bAim.classList.toggle('lit', mouseAim);
   });
-  grid.append(bJump, bRun, bDive, bCrouch, bProne, bCover, bUse, bReload, bAim);
-  // context row: shown only while the game offers the action
-  const cLeftL = kb('cb', 'Lean L', 'KeyQ'),
-    cLeftR = kb('cb', 'Lean R', 'KeyE'),
-    cAds = tk('cb', 'Sights', 'AltLeft'),
-    cShoulder = tk('cb', 'Shoulder', 'KeyV'),
-    cTrunk = tk('cb', 'Trunk', 'KeyT'),
-    cTaxi = tk('cb', 'Taxi', 'KeyN');
-  const cAll = [cLeftL, cLeftR, cAds, cShoulder, cTrunk, cTaxi];
-  for (const b of cAll) {
-    b.hidden = true;
-    ctx.appendChild(b);
-  }
-  // fire, and the weapon wheel above it
-  // the wheel is open while Tab is held on a PC: a tap sets and clears that same state
+  const bProne = kb('s', 'prone', 'Prone', 'KeyZ');
+  const bCrouch = kb('s', 'crouch', 'Crouch', 'KeyC');
+  const bDive = mkBtn('s', 'dive', 'Dive', () => {
+    once.Dive = 1;
+  });
+  const bCover = kb('s', 'cover', 'Cover', 'KeyG');
+  const bUse = kb('s', 'use', 'Use', 'KeyF');
+  // the weapon wheel is open while Tab is held on a PC: a tap sets and clears that same state
   const wheelOpen = () => {
     K.Tab = 1;
     openWheel();
@@ -235,11 +258,10 @@ body.mc-map #mmap{display:flex}
     K.Tab = 0;
     closeWheel(false);
   };
-  const bGuns = mkBtn('w', 'Guns', () => {
-    if (WH.open) wheelShut();
-    else wheelOpen();
-  });
+  const wheelToggle = () => (WH.open ? wheelShut() : wheelOpen());
+  const bGuns = mkBtn('s guns', 'guns', 'Guns', wheelToggle);
   const bFire = mkBtn(
+    'big fire',
     'fire',
     'Fire',
     () => {
@@ -250,17 +272,84 @@ body.mc-map #mmap{display:flex}
       fireHeld = false;
     }
   );
-  fz.append(bGuns, bFire);
+  // in a car or on a bike: pedals in the corner, the stick steers (the stick can still drive too)
+  const pedal = { gas: 0, brake: 0 };
+  const bGas = mkBtn(
+    'big gas',
+    'gas',
+    'Gas',
+    () => {
+      pedal.gas = 1;
+      applyDirs();
+    },
+    () => {
+      pedal.gas = 0;
+      applyDirs();
+    }
+  );
+  const bBrake = mkBtn(
+    '',
+    'brake',
+    'Brake',
+    () => {
+      pedal.brake = 1;
+      applyDirs();
+    },
+    () => {
+      pedal.brake = 0;
+      applyDirs();
+    }
+  );
+  const bHand = kb('', 'hand', 'Drift', 'Space'); // the handbrake
+  const bStunt = kb('s', 'jump', 'Stunt', 'ShiftLeft'); // bikes: Superman in the air
+  const bExit = kb('', 'use', 'Exit', 'KeyF');
+  const bTrack = kb('s', 'reload', 'Reset', 'KeyR'); // races: back on the track
 
-  // top row: map, pause, weapon shop, player list (online only)
-  const top = document.createElement('div');
-  top.className = 'top';
-  const bMap = tk('', 'Map', 'KeyM');
-  const bPause = tk('pause', 'II', 'Escape');
-  const bShop = tk('', 'Shop', 'KeyB');
-  const bList = kb('mpb', 'List', 'Backquote');
-  top.append(bMap, bPause, bShop, bList);
-  ctl.appendChild(top);
+  const FOOT = { big: bFire, main: [bRun, bJump, bReload, bAim], small: [bProne, bCrouch, bDive, bCover, bUse, bGuns] };
+  const DRIVE = { big: bGas, main: [bBrake, bHand, bExit, bFire], small: [bStunt, bTrack, bAim, bGuns] };
+  const ALL = new Set([...Object.values(FOOT).flat(), ...Object.values(DRIVE).flat()]);
+
+  // context pills: shown only while the game offers the action
+  const ctx = document.createElement('div');
+  ctx.className = 'ctx';
+  ctl.appendChild(ctx);
+  const pill = (label, code, hold) => {
+    const b = (hold ? kb : tk)('', '', label, code);
+    b.hidden = true;
+    ctx.appendChild(b);
+    return b;
+  };
+  const cLeanL = pill('Lean L', 'KeyQ', true),
+    cLeanR = pill('Lean R', 'KeyE', true),
+    cAds = pill('Sights', 'AltLeft'),
+    cShoulder = pill('Shoulder', 'KeyV'),
+    cTrunk = pill('Trunk', 'KeyT'),
+    cTaxi = pill('Taxi', 'KeyN');
+  const cAll = [cLeanL, cLeanR, cAds, cShoulder, cTrunk, cTaxi];
+
+  // system row, top right: map, pause, weapon shop (duel buy phase), player list (online)
+  const sys = document.createElement('div');
+  sys.className = 'sys';
+  ctl.appendChild(sys);
+  const bShop = tk('', '', 'Shop', 'KeyB'),
+    bList = kb('mpb', '', 'List', 'Backquote'),
+    bMap = tk('', '', 'Map', 'KeyM'),
+    bPause = tk('', '', 'II', 'Escape');
+  sys.append(bShop, bList, bMap, bPause);
+
+  // the ammo counter opens the weapon wheel too
+  const hookAmmo = () => {
+    const a = document.getElementById('ui-ammo');
+    if (!a || a._mob) return;
+    a._mob = 1;
+    a.addEventListener('pointerdown', e => {
+      e.preventDefault();
+      e.stopPropagation();
+      wheelToggle();
+    });
+  };
+  hookAmmo();
+  setTimeout(hookAmmo, 3000);
 
   // cutscene skip: a touch is a press of Space, held to skip (touch events are not blocked during scenes)
   const bSkip = document.createElement('button');
@@ -318,6 +407,69 @@ body.mc-map #mmap{display:flex}
   });
   document.body.appendChild(rot);
 
+  // ---------- layout: the arcs around the corner button ----------
+  // safe-area insets (notches, rounded corners) as pixels, read from a probe element
+  const probe = document.createElement('div');
+  probe.style.cssText =
+    'position:fixed;visibility:hidden;pointer-events:none;padding:env(safe-area-inset-top,0px) env(safe-area-inset-right,0px) env(safe-area-inset-bottom,0px) env(safe-area-inset-left,0px)';
+  document.body.appendChild(probe);
+  const inset = () => {
+    const s = getComputedStyle(probe);
+    return {
+      t: parseFloat(s.paddingTop) || 0,
+      r: parseFloat(s.paddingRight) || 0,
+      b: parseFloat(s.paddingBottom) || 0,
+      l: parseFloat(s.paddingLeft) || 0,
+    };
+  };
+  const SZ = { bs: 54, ss: 44, fs: 92 };
+  const place = (b, x, y, d) => (b.style.transform = 'translate(' + (x - d / 2) + 'px,' + (y - d / 2) + 'px)');
+  // buttons spread evenly over a quarter circle (a little more) left of and above (cx, cy); returns the radius
+  // used, which grows when the buttons would otherwise touch
+  const A0 = (176 / 180) * Math.PI,
+    A1 = (274 / 180) * Math.PI;
+  function arc(list, cx, cy, rMin, d) {
+    const vis = list.filter(b => !b.hidden),
+      n = vis.length;
+    const r = Math.max(rMin, n > 1 ? ((d + 8) * (n - 1)) / (A1 - A0) : 0);
+    vis.forEach((b, i) => {
+      const a = n > 1 ? A0 + ((A1 - A0) * i) / (n - 1) : (A0 + A1) / 2;
+      place(b, cx + Math.cos(a) * r, cy + Math.sin(a) * r, d);
+    });
+    return r;
+  }
+  let idle = { x: 120, y: 300 },
+    lastMode = '';
+  function layout() {
+    const W = innerWidth,
+      H = innerHeight,
+      s = inset(),
+      m = Math.min(W, H);
+    SZ.bs = Math.round(Math.max(46, Math.min(60, m * 0.13)));
+    SZ.ss = Math.round(SZ.bs * 0.8);
+    SZ.fs = Math.round(Math.max(78, Math.min(104, m * 0.22)));
+    ctl.style.setProperty('--bs', SZ.bs + 'px');
+    ctl.style.setProperty('--ss', SZ.ss + 'px');
+    ctl.style.setProperty('--fs', SZ.fs + 'px');
+    const set = driving() ? DRIVE : FOOT;
+    // a button can sit in a different ring on foot and in a car (fire, aim): its size follows the ring
+    for (const b of ALL) {
+      const used = b === set.big || set.main.includes(b) || set.small.includes(b);
+      b.style.display = used ? '' : 'none';
+      b.classList.toggle('big', b === set.big);
+      b.classList.toggle('s', set.small.includes(b));
+    }
+    const cx = W - s.r - 12 - SZ.fs / 2,
+      cy = H - s.b - 12 - SZ.fs / 2;
+    place(set.big, cx, cy, SZ.fs);
+    const r1 = arc(set.main, cx, cy, SZ.fs / 2 + SZ.bs / 2 + 10, SZ.bs),
+      r2 = arc(set.small, cx, cy, r1 + SZ.bs / 2 + SZ.ss / 2 + 6, SZ.ss);
+    ctx.style.bottom = Math.round(H - cy + r2 + SZ.ss / 2 + 8) + 'px';
+    // the stick rests in the opposite corner
+    idle = { x: s.l + 26 + 66, y: H - s.b - 22 - 66 };
+    if (sid === null) restStick();
+  }
+
   // ---------- labels and context buttons, from the game's own hints ----------
   const KC = {
     SPACE: 'Space',
@@ -346,8 +498,11 @@ body.mc-map #mmap{display:flex}
     for (const [label, keys] of L) if (keys.some(k => KC[k] === code)) return label;
     return null;
   };
-  let offerKey = null,
-    offerLabel = '';
+  // a context pill: shown with the game's own words while the game offers it
+  const offer = (b, label) => {
+    b.hidden = !label;
+    if (label) setTxt(b, label);
+  };
   function poll() {
     const open = mapOn();
     body.classList.toggle('mc-map', open);
@@ -359,31 +514,38 @@ body.mc-map #mmap{display:flex}
       lid = null;
       fireHeld = false;
     }
-    const L = hintsNow();
+    const L = hintsNow(),
+      drive = driving();
     setTxt(bGuns, WH.open ? 'Close' : 'Guns');
-    setTxt(bJump, hintFor(L, 'Space') || 'Jump');
-    setTxt(bUse, hintFor(L, 'KeyF') || 'Use');
-    setTxt(bCover, hintFor(L, 'KeyG') || 'Cover');
-    setTxt(bCrouch, hintFor(L, 'KeyC') || 'Crouch');
-    setTxt(bProne, hintFor(L, 'KeyZ') || 'Prone');
-    setTxt(bReload, hintFor(L, 'KeyR') || 'Reload');
-    const lean = hintFor(L, 'KeyQ');
-    cLeftL.hidden = cLeftR.hidden = !lean;
-    const ads = hintFor(L, 'AltLeft');
-    cAds.hidden = !ads;
-    if (ads) setTxt(cAds, ads);
-    const sh = hintFor(L, 'KeyV');
-    cShoulder.hidden = !sh;
-    if (sh) setTxt(cShoulder, sh);
-    const tr = hintFor(L, 'KeyT');
-    cTrunk.hidden = !tr;
-    if (tr) setTxt(cTrunk, tr);
+    if (drive) {
+      setTxt(bExit, hintFor(L, 'KeyF') || 'Exit');
+      bStunt.hidden = !hintFor(L, 'ShiftLeft'); // "Superman in the air" is too long for a thumb button
+      bTrack.hidden = !hintFor(L, 'KeyR'); // "Back on the track"
+      setTxt(bHand, 'Drift');
+    } else {
+      setTxt(bJump, hintFor(L, 'Space') || 'Jump');
+      setTxt(bUse, hintFor(L, 'KeyF') || 'Use');
+      setTxt(bCover, hintFor(L, 'KeyG') || 'Cover');
+      setTxt(bCrouch, hintFor(L, 'KeyC') || 'Crouch');
+      setTxt(bProne, hintFor(L, 'KeyZ') || 'Prone');
+      setTxt(bReload, hintFor(L, 'KeyR') || 'Reload');
+    }
+    const lean = !drive && hintFor(L, 'KeyQ');
+    cLeanL.hidden = cLeanR.hidden = !lean;
+    offer(cAds, hintFor(L, 'AltLeft'));
+    offer(cShoulder, hintFor(L, 'KeyV'));
+    offer(cTrunk, hintFor(L, 'KeyT'));
     // taxi shift: the game uses N for it, and the hint says which
     const tx = L.find(q => q[1] && q[1].includes('N'));
-    cTaxi.hidden = !tx;
-    if (tx) setTxt(cTaxi, tx[0]);
-    // the context row is hidden when nothing in it applies
-    ctx.style.display = cAll.some(b => !b.hidden) ? '' : 'none';
+    offer(cTaxi, tx && tx[0]);
+    // on foot or driving, and which buttons apply: lay the arcs out again only when that changes
+    const mode = (drive ? 'd' : 'f') + (bStunt.hidden ? 0 : 1) + (bTrack.hidden ? 0 : 1);
+    if (mode !== lastMode) {
+      lastMode = mode;
+      if (!drive) pedal.gas = pedal.brake = 0;
+      layout();
+    }
+    if (drive) applyDirs();
   }
   // run from a timer (the phone is in front) and from the game's frame hook (the frame loop stops while the map or a menu is open, the timer does not)
   setInterval(poll, 120);
@@ -405,14 +567,23 @@ body.mc-map #mmap{display:flex}
   let sid = null,
     ox = 0,
     oy = 0,
+    sdx = 0,
+    sdy = 0,
     lid = null,
     lx = 0,
     ly = 0;
-  function setDirs(on, dx, dy) {
-    K.KeyW = on && dy < -0.3 ? 1 : 0;
-    K.KeyS = on && dy > 0.3 ? 1 : 0;
-    K.KeyA = on && dx < -0.3 ? 1 : 0;
-    K.KeyD = on && dx > 0.3 ? 1 : 0;
+  // the move keys: from the stick, and in a vehicle from the pedals as well
+  function applyDirs() {
+    const on = sid !== null;
+    K.KeyW = pedal.gas || (on && sdy < -0.3) ? 1 : 0;
+    K.KeyS = pedal.brake || (on && sdy > 0.3) ? 1 : 0;
+    K.KeyA = on && sdx < -0.3 ? 1 : 0;
+    K.KeyD = on && sdx > 0.3 ? 1 : 0;
+  }
+  const knobAt = (x, y) => (jk.style.transform = 'translate(' + x + 'px,' + y + 'px)');
+  function restStick() {
+    jb.style.transform = 'translate(' + idle.x + 'px,' + idle.y + 'px)';
+    knobAt(idle.x, idle.y);
   }
   function putStick(x, y) {
     const r = jr();
@@ -423,16 +594,19 @@ body.mc-map #mmap{display:flex}
       dx /= m;
       dy /= m;
     }
+    sdx = dx;
+    sdy = dy;
     stick = { dx, dy };
-    setDirs(true, dx, dy);
-    jk.style.transform = 'translate(' + (ox + dx * r) + 'px,' + (oy + dy * r) + 'px)';
+    applyDirs();
+    knobAt(ox + dx * r, oy + dy * r);
   }
   function endStick() {
     sid = null;
     stick = null;
-    setDirs(false);
+    sdx = sdy = 0;
+    applyDirs();
     ctl.classList.remove('live');
-    jb.style.left = jb.style.top = jk.style.left = jk.style.top = '';
+    restStick();
   }
   function down(e) {
     if (
@@ -453,9 +627,7 @@ body.mc-map #mmap{display:flex}
       sid = e.pointerId;
       ox = e.clientX;
       oy = e.clientY;
-      jb.style.left = jk.style.left = ox + 'px';
-      jb.style.top = jk.style.top = oy + 'px';
-      jk.style.transform = 'translate(' + ox + 'px,' + oy + 'px)';
+      jb.style.transform = 'translate(' + ox + 'px,' + oy + 'px)';
       ctl.classList.add('live');
       putStick(e.clientX, e.clientY);
     } else if (lid === null && !WH.open) {
@@ -506,17 +678,19 @@ body.mc-map #mmap{display:flex}
   addEventListener('pointercancel', e => {
     if (e.pointerType !== 'mouse') up(e);
   });
-  addEventListener('blur', () => {
+  const letGo = () => {
     endStick();
     lid = null;
     fireHeld = false;
-  });
+    pedal.gas = pedal.brake = 0;
+    applyDirs();
+  };
+  addEventListener('blur', letGo);
   document.addEventListener('visibilitychange', () => {
     if (document.hidden) {
-      endStick();
-      lid = null;
-      fireHeld = false;
+      letGo();
       mouseAim = false;
+      bAim.classList.remove('lit');
     }
   });
   addEventListener('contextmenu', e => {
@@ -642,16 +816,20 @@ body.mc-map #mmap{display:flex}
   } catch (_) {}
 
   // ---------- full-screen picture: the game fills the window, with a pixel budget for phones ----------
+  // window.renderScaleK is the adaptive render scale of 62-performance.js (1 = full budget)
   const PIXELS = 170000;
   function fit() {
     const W = innerWidth,
       H = innerHeight;
     let pr = Math.min(devicePixelRatio || 1, GP.cap) * GP.scale;
-    pr = Math.min(pr, Math.sqrt(PIXELS / Math.max(1, W * H)));
+    pr = Math.min(pr, Math.sqrt(PIXELS / Math.max(1, W * H))) * (window.renderScaleK || 1);
     R.setPixelRatio(pr);
     comp.setPixelRatio(pr);
     R.setSize(W, H);
     comp.setSize(W, H);
+    // fixed and last in the page, the picture would paint over the fixed HUD parts (minimap, red flash):
+    // as the first child of <body> it stays under all of them (a negative z-index would hide it behind the page background)
+    if (body.firstChild !== CV) body.insertBefore(CV, body.firstChild);
     CV.style.position = 'fixed';
     CV.style.left = '0px';
     CV.style.top = '0px';
@@ -659,10 +837,7 @@ body.mc-map #mmap{display:flex}
     CV.style.height = H + 'px';
     C.aspect = W / H;
     C.updateProjectionMatrix();
-    // thumb buttons scale with the short side of the screen
-    const m = Math.min(W, H);
-    ctl.style.setProperty('--bs', Math.round(Math.max(46, Math.min(60, m * 0.14))) + 'px');
-    ctl.style.setProperty('--fs', Math.round(Math.max(80, Math.min(104, m * 0.235))) + 'px');
+    layout();
     const port = H > W;
     if (port !== body.classList.contains('mc-port')) {
       body.classList.toggle('mc-port', port);
