@@ -12,7 +12,14 @@ import { join, extname, basename, relative } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const ROOT = join(fileURLToPath(import.meta.url), '..', '..');
-const MIME = { '.jpg': 'image/jpeg', '.jpeg': 'image/jpeg', '.png': 'image/png', '.ogg': 'audio/ogg', '.wav': 'audio/wav', '.mp3': 'audio/mpeg' };
+const MIME = {
+  '.jpg': 'image/jpeg',
+  '.jpeg': 'image/jpeg',
+  '.png': 'image/png',
+  '.ogg': 'audio/ogg',
+  '.wav': 'audio/wav',
+  '.mp3': 'audio/mpeg',
+};
 
 // table name -> folder (files directly inside it, keyed by file name without extension)
 const TABLES = {
@@ -38,7 +45,16 @@ let bytes = 0;
 for (const [table, dir] of Object.entries(TABLES)) {
   const list = files(dir);
   const entry = f => JSON.stringify(basename(f, extname(f)));
-  paths += `const ${table}={\n${list.map(f => `  ${entry(f)}: ${JSON.stringify(relative(ROOT, join(ROOT, dir, f)).split('\\').join('/'))}`).join(',\n')}\n};\n`;
+  paths += `const ${table}={\n${list
+    .map(
+      f =>
+        `  ${entry(f)}: ${JSON.stringify(
+          relative(ROOT, join(ROOT, dir, f))
+            .split('\\')
+            .join('/')
+        )}`
+    )
+    .join(',\n')}\n};\n`;
   embedded += `Object.assign(${table},{\n${list
     .map(f => {
       const buf = readFileSync(join(ROOT, dir, f));
