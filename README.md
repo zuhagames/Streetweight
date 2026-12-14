@@ -1,1 +1,276 @@
-<!doctype html><meta charset="utf-8"><title>Streetweight</title><p>Streetweight is one HTML file: <a href="index.html">play</a>.
+# Streetweight
+
+> **This is a vibecoded project, made for fun.** Most of the code was written together with AI assistants.
+> Don't expect a polished commercial game: expect a big, slightly chaotic browser sandbox that is fun to poke at.
+
+Streetweight is a third-person crime and action sandbox that runs in the browser. You get an island town with
+streets, houses, shops, traffic, people and police. You can walk, sprint, take cover, shoot, drive cars, ride
+motorbikes, race and play a story. It is built with plain JavaScript and [three.js](https://threejs.org/).
+There is no build step, no bundler and no server code, so you open `index.html` and play.
+
+---
+
+## Contents
+
+- [How to play](#how-to-play)
+- [Game modes](#game-modes)
+- [Controls](#controls)
+- [Graphics and performance](#graphics-and-performance)
+- [Playing on a phone or tablet](#playing-on-a-phone-or-tablet)
+- [Project structure](#project-structure)
+- [Working on the code](#working-on-the-code)
+- [Troubleshooting](#troubleshooting)
+- [Credits](#credits)
+
+---
+
+## How to play
+
+### Option 1: just open it
+
+Download or clone the repository and double-click **`index.html`**. That's all.
+
+Browsers do not allow a page opened from disk (`file://`) to hand local image and sound files to WebGL, which is
+why the ground and houses used to render **black**. The game now handles this itself. When it sees it was opened
+from disk, it loads `js/data/assets-embedded.js`, which holds every texture and sound in the page, and textures
+and sounds work offline.
+
+### Option 2: serve it (loads faster)
+
+When the game is served over http(s), it loads the real files from `assets/` and skips the ~9 MB embedded copy.
+Any static file server works:
+
+```bash
+python3 -m http.server 8080
+```
+
+Then open <http://localhost:8080>. GitHub Pages also works as-is: point Pages at the branch and open the page.
+
+### Requirements
+
+- A browser with WebGL 2: current Chrome, Edge, Firefox or Safari.
+- Desktop: keyboard and mouse. Phones and tablets get touch controls.
+- Online modes need an internet connection. They use [PeerJS](https://peerjs.com/), which is loaded from unpkg
+  when you start one.
+
+---
+
+## Game modes
+
+| Mode                    | What it is                                                                                                        |
+| ----------------------- | ----------------------------------------------------------------------------------------------------------------- |
+| **Story**               | Your brother is gone and both bridges are closed. Eleven chapters of a crime story, with choices that follow you. |
+| **Free mode**           | No missions, no hitmen, endless ammo. The island is yours to use as you like.                                     |
+| **Contract**            | Five tasks around town while a sniper and their partners hunt you.                                                |
+| **Modes → Motocross**   | Eight laps on the dirt track against five riders. Jumps, whoops and a double.                                     |
+| **Modes → Street race** | Two laps of the Coast Road on sport bikes against five riders.                                                    |
+| **Duels**               | Looks for another player for ten seconds. If nobody turns up, a bot takes the other side.                         |
+| **Play online**         | Joins the closest lobby with a free place.                                                                        |
+| **Private lobby**       | Share a 6-digit PIN with friends. Roam the island together or fight a duel, first to five rounds.                 |
+
+The menu also has a **Player model** editor, a weapon **shop**, and **Settings** for sound, graphics, controls,
+gameplay and HUD.
+
+---
+
+## Controls
+
+### Keyboard and mouse (defaults)
+
+Every action can be rebound in **Settings → Controls**.
+
+| Action                     | Key                      |
+| -------------------------- | ------------------------ |
+| Move                       | `W` `A` `S` `D`          |
+| Sprint                     | `Left Shift`             |
+| Jump                       | `Space`                  |
+| Crouch / Prone             | `C` / `Z`                |
+| Take cover                 | `G`                      |
+| Use / enter or leave a car | `F`                      |
+| Shoot / Aim                | Left mouse / Right mouse |
+| Reload                     | `R`                      |
+| Switch shoulder side       | `V`                      |
+| Lean left / right          | `Q` / `E`                |
+| Weapon wheel (hold)        | `Tab`                    |
+| Weapons                    | `1` `2` `3` `5` `6`      |
+| Medicine                   | `4`                      |
+| Weapon shop                | `B`                      |
+| Map                        | `M`                      |
+| Pause menu                 | `Esc`                    |
+
+### Vehicles
+
+| Action                       | Key          |
+| ---------------------------- | ------------ |
+| Throttle / brake and reverse | `W` / `S`    |
+| Steer                        | `A` / `D`    |
+| Handbrake / drift            | `Space`      |
+| Wheelie / stunt (motorbikes) | `Left Shift` |
+| Get out                      | `F`          |
+| Back on the track (races)    | `R`          |
+
+---
+
+## Graphics and performance
+
+### Presets
+
+**Settings → Graphics** has seven presets, from fastest to prettiest:
+
+| Preset          | Meant for                                                                |
+| --------------- | ------------------------------------------------------------------------ |
+| **esport**      | Lowest latency: no post effects, lowest resolution, short view distance. |
+| **potato**      | Very old laptops and integrated graphics.                                |
+| **performance** | Low-end PCs and phones (the default on weak machines). No normal maps.   |
+| **balanced**    | The default on most computers.                                           |
+| **high**        | A decent dedicated GPU.                                                  |
+| **ultra**       | A strong GPU.                                                            |
+| **max**         | Everything on.                                                           |
+
+Shadows, bloom, ambient occlusion and motion blur can also be switched on their own.
+
+### What the game does to stay smooth on low-end machines
+
+- **Weak machine detection.** On the first run, a device that reports 4 GB of memory or less, or 4 CPU cores or
+  fewer, starts on the **performance** preset with shadows, bloom, AO and blur off. The choice is saved, and a
+  preset you pick yourself is never overridden.
+- **Adaptive resolution.** `js/game/62-performance.js` watches the frame time. If the game runs below ~40 fps for a
+  few seconds, it lowers the render resolution step by step, down to 60%. It raises the resolution again when
+  there is headroom.
+- **Automatic preset drop.** If resolution scaling is not enough, it moves down one preset at a time. This only
+  happens while you are on an automatically chosen preset, never on one you picked.
+- **Occlusion and frustum culling.** Cars and people hidden behind buildings, or outside the view, are not drawn.
+- **Cheaper post-processing.** The temporal anti-aliasing resolve pass is skipped entirely when TAA and AO are off.
+- **No normal maps on low presets.** This saves texture bandwidth and shader work.
+- **Missing textures never go black.** If a texture fails to load, a neutral grey (or flat normal) stands in for
+  it, and the console says why.
+
+---
+
+## Playing on a phone or tablet
+
+The game detects touch devices and switches to a dedicated layout:
+
+- **Left thumb:** a floating joystick. It starts wherever your thumb lands on the left side of the screen.
+- **Right thumb:** drag on the right side to look around. The large button in the corner is **Fire** on foot and
+  **Gas** in a vehicle.
+- **Button arc** around the big button, with icons:
+  - On foot: Run, Jump, Reload and Aim, plus smaller Prone, Crouch, Dive, Cover, Use and Guns buttons.
+  - In a car or on a bike: Brake, Drift, Exit and Fire, plus Stunt and Reset when they are useful, Aim and Guns.
+- **Context buttons** (lean, sights, shoulder, trunk, taxi...) pop up above the cluster only when they apply.
+- **HUD for small screens:** health and the minimap sit top left, money and ammo top right. Tap the minimap for the
+  big map (pinch to zoom). Tap the ammo panel for the weapon wheel.
+- **Menus** scroll on short landscape screens and the buttons are large enough to hit with a thumb.
+- **Pixel budget:** phones render at a capped resolution that follows the adaptive scale. Shadows update every
+  other frame.
+
+Landscape works best.
+
+---
+
+## Project structure
+
+```
+index.html                  the page: HUD markup, base styles and the list of scripts in load order
+assets/
+  textures/                 ground, wall, roof and prop textures (*_d colour, *_n normal), decals/
+  sounds/                   footsteps, ambience, doors, crashes...   guns/  gunshots and reloads
+  images/                   UI pictures
+js/
+  vendor/                   three.js r128 and its examples (GLTFLoader, SkeletonUtils, post-processing)
+  data/                     generated or embedded data: asset tables, character and prop models (base64 GLB),
+                            core sounds, ground and bin textures, icons
+  game/                     the game itself, 62 files, loaded in numeric order
+tools/
+  build-assets.mjs          rebuilds js/data/asset-paths.js and js/data/assets-embedded.js from assets/
+```
+
+### The game files (`js/game/`)
+
+The game uses classic `<script>` tags and globals, with no modules or bundler. The files load in numeric order, and
+a later file often extends an earlier one by wrapping a global function:
+
+```js
+{
+  const base = minimap;
+  minimap = function () {
+    base();
+    // ...extra drawing
+  };
+}
+```
+
+So **the order in `index.html` matters**. Roughly:
+
+| Files   | What they do                                                                                                                      |
+| ------- | --------------------------------------------------------------------------------------------------------------------------------- |
+| `01–08` | Core: player and animation, post-processing, ragdolls, sound/IK/cover/combat, city, people and police, cars, camera and main loop |
+| `09–13` | HUD and shooting, textures and ladders, car models, control helpers, duel arena                                                   |
+| `14–15` | Graphics presets (`GFX`, `GQ`) and the settings screen                                                                            |
+| `16–23` | The island: terrain, buildings, shops, bins, layout, far city, bridges, minimap and big map                                       |
+| `24`    | The menu and screen UI                                                                                                            |
+| `25–39` | Car damage, people, avatars, traffic, combat and aiming, police tactics, weapon and medicine models, moves, slow motion, sound    |
+| `40–46` | Jobs, contract mode, blood, cutscenes, story, map                                                                                 |
+| `47–51` | Menu scenery, island lighting, interior light, contact shadows, main menu and online play                                         |
+| `52–59` | Free mode, motorbikes, races, street life, supercars, car entry, parkour, player editor                                           |
+| `60`    | Phone and tablet controls and layout                                                                                              |
+| `61`    | Day and night                                                                                                                     |
+| `62`    | Performance: culling, adaptive resolution, automatic preset                                                                       |
+
+---
+
+## Working on the code
+
+There is no build step for the game itself. Edit a file in `js/game/`, reload the page, and the change is live.
+
+### After changing anything in `assets/`
+
+The asset tables are generated. Run:
+
+```bash
+node tools/build-assets.mjs
+```
+
+This writes `js/data/asset-paths.js` (file paths, used over http) and `js/data/assets-embedded.js` (the same files
+as base64, used from `file://`). Commit both.
+
+### Formatting
+
+The game code is formatted with [Prettier](https://prettier.io/) (`.prettierrc.json`). Vendor code, data blobs and
+assets are ignored (`.prettierignore`).
+
+```bash
+npx prettier --write js/game tools
+```
+
+A `package.json` has the same commands as scripts: `npm run assets` and `npm run format`.
+
+### Debugging tips
+
+- Open the browser console (F12). Load problems are logged there, for example a texture that fell back to grey.
+- `SET` holds the saved settings (`localStorage['sw-set']`). Run `localStorage.clear()` in the console to start fresh.
+- `GFX.set('balanced')` switches the preset from the console.
+
+---
+
+## Troubleshooting
+
+| Problem                                   | Fix                                                                                                                                      |
+| ----------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------- |
+| Ground and houses are black               | Use the latest version (this is fixed). If you added textures, run `node tools/build-assets.mjs`.                                        |
+| Low frame rate                            | Pick **performance** or **potato** in Settings → Graphics, and turn off shadows and AO.                                                  |
+| The game picked a low preset on a fast PC | Choose a preset yourself. Your choice is kept from then on.                                                                              |
+| The page stays on "Building the island…"  | Check the console. The first load parses about 30–40 MB of models and embedded data, which can take a while on slow machines and phones. |
+| Online modes don't connect                | They need internet access and use WebRTC; some school and office networks block it.                                                      |
+
+---
+
+## Credits
+
+- **[three.js](https://threejs.org/)** r128 (MIT), with its GLTFLoader, SkeletonUtils and post-processing examples.
+- **[PeerJS](https://peerjs.com/)** (MIT) for the peer-to-peer online play.
+- **Ground, wall and prop textures:** CC0 from [Poly Haven](https://polyhaven.com/).
+- Character rigs use the Mixamo skeleton layout.
+- The code was vibecoded with AI assistants, for fun.
+
+If you own an asset in this repository and want it credited differently or removed, please open an issue.

@@ -1,0 +1,15 @@
+{
+  "name": "streetweight",
+  "version": "2.5.0",
+  "private": true,
+  "description": "A vibecoded third-person crime and action sandbox for the browser, built with three.js.",
+  "scripts": {
+    "assets": "node tools/build-assets.mjs",
+    "format": "prettier --write js/game tools",
+    "format:check": "prettier --check js/game tools",
+    "start": "python3 -m http.server 8080"
+  },
+  "devDependencies": {
+    "prettier": "^3.8.1"
+  }
+}
