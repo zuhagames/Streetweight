@@ -940,7 +940,7 @@ html body #mp .dim{color:var(--sw-mist);font-size:13px}
   }
 
   // version shown in the corner of the main menu
-  const GAMEVER = 'Beta 2.5';
+  const GAMEVER = 'Beta 2.6';
   // ---------- LOADING ----------
   function tipText() {
     return S.load && S.load.tip != null ? S.load.tip : TIPS[S.tipI % TIPS.length];

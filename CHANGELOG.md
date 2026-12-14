@@ -27,6 +27,19 @@ finished and tested.
   time, the current preset and the render resolution the adaptive performance system is using.
 - `CHANGELOG.md` (this file).
 
+## Beta 2.6 (14 December 2026)
+
+- **The island grew east.** A new headland sits east of the Coast Road, reached by a new road (Headland Road).
+  It has its own shore, beaches, trees and a hill, so the island now runs from the west shore to the far east.
+- **Gull MX Park.** The headland holds a long dirt circuit (425 m, three laps in race mode) with a tabletop, a
+  double, a step-up, a rhythm lane, whoops, a big double and three banked turns. An enduro trail (233 m) runs over
+  the north-east hill. Marker pegs, tyre stacks, a start gate and banners stand around the circuit.
+- **A paddock** at the end of Headland Road: gravel yard, team tents, a timing tower, containers, flags, a road
+  sign and a few parked bikes.
+- **Motocross race** now runs on the new circuit (three laps). The old oval stays as a practice track.
+- Big map, minimap, grass, sea and terrain now cover the larger island (the world grid grew from 600 x 500 m to
+  972 x 500 m).
+
 ## Beta 2.5 (14 December 2026)
 
 - **Black terrain and houses fixed.** When the game is opened straight from disk (double-clicked `index.html`),

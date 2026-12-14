@@ -89,7 +89,7 @@ shows your takedowns. Open a card to pick a vehicle before the start.
 
 | Mode              | Vehicles                                            | What it is                                                                                          |
 | ----------------- | --------------------------------------------------- | --------------------------------------------------------------------------------------------------- |
-| **Motocross**     | MX 450, Light Bee X, Ultra Bee                      | Eight laps on the dirt track. Jumps, whoops and a double.                                           |
+| **Motocross**     | MX 450, Light Bee X, Ultra Bee                      | Three laps of the long headland circuit. Tabletops, whoops, a step-up and two doubles.              |
 | **Street race**   | Sport 600, Naked 800                                | Two laps of the Coast Road on road bikes.                                                           |
 | **Supercar race** | Supercar, Brawler GT                                | Two laps of the Coast Road in supercars. A clean race: crashes only cost you time.                  |
 | **Takedown**      | Sedan, Taxi, Interceptor, Van, Supercar, Brawler GT | Two laps where contact is the point. Ram rivals into walls to wreck them, and they will try it too. |
@@ -218,7 +218,7 @@ js/
   vendor/                   three.js r128 and its examples (GLTFLoader, SkeletonUtils, post-processing)
   data/                     generated or embedded data: asset tables, character and prop models (base64 GLB),
                             core sounds, ground and bin textures, icons
-  game/                     the game itself, 62 files, loaded in numeric order
+  game/                     the game itself, 63 files, loaded in numeric order
 tools/
   build-assets.mjs          rebuilds js/data/asset-paths.js and js/data/assets-embedded.js from assets/
 ```

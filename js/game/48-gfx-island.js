@@ -37,7 +37,7 @@ sea = function () {
 float h(vec2 p){p=fract(p*vec2(.1031,.1030));p+=dot(p,p.yx+33.33);return fract((p.x+p.y)*p.x*37.);}float n(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(h(i),h(i+vec2(1,0)),f.x),mix(h(i+vec2(0,1)),h(i+1.),f.x),f.y);}
 float wv(vec2 p,float fa){mat2 m=mat2(.8,.6,-.6,.8);float a=n(p*.16+t*vec2(.16,.07))*1.5;p=m*p;a+=n(p*.42-t*vec2(.22,.30))*.62;p=m*p;a+=n(p*1.1+t*vec2(.5,-.35))*.24*(1.-fa*.7);p=m*p;a+=n(p*2.9+t*vec2(-.7,.8))*.085*(1.-fa);return a;}
 void main(){vec2 p=w.xz;float di=length(cameraPosition-w),fa=clamp(di/170.,0.,1.),e=.10+di*.0035;float a=wv(p,fa),b=wv(p+vec2(e,0.),fa),c=wv(p+vec2(0.,e),fa);vec3 N=normalize(vec3((a-b)/e*.30,1.,(a-c)/e*.30));N=normalize(mix(N,vec3(0,1,0),clamp(di/900.,0.,.72)));
- vec3 V_=normalize(cameraPosition-w);float F=.02+.98*pow(1.-max(dot(N,V_),0.),5.);F=min(F,.92);vec2 uv=(p+vec2(300.,250.))/vec2(600.,500.);uv=uv*vec2(300.,250.)/vec2(301.,251.)+.5/vec2(301.,251.);float d=uv.x<0.||uv.y<0.||uv.x>1.||uv.y>1.?1.:texture2D(tH,uv).r;
+ vec3 V_=normalize(cameraPosition-w);float F=.02+.98*pow(1.-max(dot(N,V_),0.),5.);F=min(F,.92);vec2 uv=(p+vec2(${HX}.,${HZ}.))/vec2(${HX * 2}.,${HZ * 2}.);uv=uv*vec2(${HX}.,${HZ}.)/vec2(${HX + 1}.,${HZ + 1}.)+.5/vec2(${HX + 1}.,${HZ + 1}.);float d=uv.x<0.||uv.y<0.||uv.x>1.||uv.y>1.?1.:texture2D(tH,uv).r;
  vec3 deep=vec3(.010,.075,.125),sh=vec3(.07,.36,.36);vec3 col=mix(sh,deep,smoothstep(0.,.55,d));col+=vec3(.02,.12,.11)*max(0.,a-1.15)*.55;col*=1.-.74*dnk;
  vec3 r=reflect(-V_,N);r.y=abs(r.y)+.02;r=normalize(r);vec3 sk=skyBase(r,sd);col=mix(col,sk,F);float g=max(dot(r,sd),0.),gm=max(dot(r,mdir),0.);col+=vec3(1.,.85,.6)*(pow(g,420.)*9.+pow(g,60.)*.35)*(1.-dnk)+vec3(.75,.82,1.)*pow(gm,420.)*5.*dnk;
  float fo=smoothstep(.16,.0,d+(n(p*1.4+t*.4)-.5)*.1+sin(t*.8+n(p*.12)*6.)*.025);fo*=smoothstep(.35,.62,n(p*3.+t*.3)+.25);col=mix(col,vec3(1.05,1.08,1.1),fo*.8*(1.-.55*dnk));
@@ -63,14 +63,14 @@ window.GRASS = (() => {
     gP: { value: new V() },
   };
   function maskTex() {
-    const W = 1200,
-      HH = 1000,
+    const W = 4 * HX,
+      HH = 4 * HZ,
       g = new Uint8Array(W * HH);
     for (let j = 0; j < HH; j++)
       for (let i = 0; i < W; i++) {
         const k = j * W + i,
-          x = i / 2 - 300 + 0.25,
-          z = j / 2 - 250 + 0.25;
+          x = i / 2 - HX + 0.25,
+          z = j / 2 - HZ + 0.25;
         if (SURF[k]) continue;
         const l = landD(x, z);
         if (l < 15) continue;
@@ -94,8 +94,8 @@ window.GRASS = (() => {
           const X = x - cx,
             Z = z - cz;
           if (Math.abs(X * c - Z * s) < hw && Math.abs(X * s + Z * c) < hd) {
-            const i = Math.floor((x + 300) * 2),
-              j = Math.floor((z + 250) * 2);
+            const i = Math.floor((x + HX) * 2),
+              j = Math.floor((z + HZ) * 2);
             if (i >= 0 && j >= 0 && i < W && j < HH) g[j * W + i] = 0;
           }
         }
@@ -130,25 +130,27 @@ window.GRASS = (() => {
           for (let b = 0; b <= nw; b++) {
             const x = ax + (ux * a) / nu + (wx * b) / nw,
               z = az + (uz * a) / nu + (wz * b) / nw,
-              i = Math.floor((x + 300) * 2),
-              j = Math.floor((z + 250) * 2);
+              i = Math.floor((x + HX) * 2),
+              j = Math.floor((z + HZ) * 2);
             if (i >= 0 && j >= 0 && i < W && j < HH) g[j * W + i] = 0;
           }
       }
     }
-    const d = new Float32Array((((W / 2) * HH) / 2) * 4);
-    for (let j = 0; j < 500; j++)
-      for (let i = 0; i < 600; i++) {
-        const k = (j * 600 + i) * 4,
+    const GW = 2 * HX,
+      GH = 2 * HZ,
+      d = new Float32Array(GW * GH * 4);
+    for (let j = 0; j < GH; j++)
+      for (let i = 0; i < GW; i++) {
+        const k = (j * GW + i) * 4,
           a = j * 2 * W + i * 2,
-          x = i - 299.5,
-          z = j - 249.5;
+          x = i - HX + 0.5,
+          z = j - HZ + 0.5;
         d[k] = H(x, z);
         d[k + 1] = Math.min(g[a], g[a + 1], g[a + W], g[a + W + 1]) / 255;
         d[k + 2] = fbm(x / 26 + 3, z / 26 + 7);
         d[k + 3] = 1;
       }
-    const t = new THREE.DataTexture(d, 600, 500, THREE.RGBAFormat, THREE.FloatType);
+    const t = new THREE.DataTexture(d, GW, GH, THREE.RGBAFormat, THREE.FloatType);
     t.minFilter = t.magFilter = R.getContext().getExtension('OES_texture_float_linear')
       ? THREE.LinearFilter
       : THREE.NearestFilter;
@@ -208,7 +210,7 @@ window.GRASS = (() => {
           .replace(
             '#include <begin_vertex>',
             `
-vec2 gb=mod(off.xy*gL-gC+gL*.5,gL)-gL*.5+gC;vec4 hm=texture2D(gH,(gb+vec2(300.,250.))/vec2(600.,500.));float di=length(gb-cameraPosition.xz),fd=1.-smoothstep(gL*.30,gL*.49,di);
+vec2 gb=mod(off.xy*gL-gC+gL*.5,gL)-gL*.5+gC;vec4 hm=texture2D(gH,(gb+vec2(${HX}.,${HZ}.))/vec2(${HX * 2}.,${HZ * 2}.));float di=length(gb-cameraPosition.xz),fd=1.-smoothstep(gL*.30,gL*.49,di);
 float tall=mix(.6,1.5,smoothstep(.35,.75,hm.b))*mix(.55,1.25,off.z)*.145*smoothstep(.35,.9,hm.g)*fd,an=off.w*6.2832;mat2 ro=mat2(cos(an),-sin(an),sin(an),cos(an));
 vec3 transformed=vec3(0.);float wd=1.+di*.07;vec2 q2=ro*(position.xz*wd);float y_=position.y;float gu=sin(gT*1.7+gb.x*.35+gb.y*.22)*.5+sin(gT*3.9+gb.x*1.3+off.w*9.)*.22;vec2 bend=(vec2(.8,.45)*(gu*.35+.18)+ro*vec2(.35,0.)*off.z)*y_*y_*tall;
 vec2 aw=gb-gP.xz;float pd=length(aw);bend+=aw/max(pd,.05)*smoothstep(.75,.15,pd)*y_*.16;
