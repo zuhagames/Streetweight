@@ -1000,21 +1000,52 @@
   }
   let hudKey = '',
     hud,
-    hudBox = {};
+    hudCap,
+    hudCar = {},
+    hudBike = {};
+  // Top-down outlines in a 44x66 box. Car: hood (.en, engine colour), windscreen, roof, rear window, four wheels
+  // (w0 front-left, w1 front-right, w2 rear-left, w3 rear-right) tucked at the corners. Bike: front wheel (.wf) at the
+  // top and rear wheel (.wr) at the bottom, half under the body (fairing, handlebar with mirrors, tank (.en), seat).
+  const HUD_CAR = `<svg class="vc" viewBox="0 0 44 66" aria-hidden="true">
+<path d="M22,2C29,2 35,6 36,13C36.5,18 35,24 34.5,28C34,31 34,34 34.5,38C35,44 36.5,52 36,58C35.5,63 30,65 22,65C14,65 8.5,63 8,58C7.5,52 9,44 9.5,38C10,34 10,31 9.5,28C9,24 7.5,18 8,13C9,6 15,2 22,2Z" fill="rgba(40,45,50,.85)" stroke="#5b6165" stroke-width="1"/>
+<path class="en" d="M22,4C28,4 31.5,7 32.3,12L32.3,16.5L11.7,16.5L11.7,12C12.5,7 16,4 22,4Z" fill="#7f9f73"/>
+<path d="M11.6,18Q22,15.2 32.4,18L30.4,25Q22,23 13.6,25Z" fill="rgba(14,17,20,.85)"/>
+<rect x="13" y="25" width="18" height="14" rx="3" fill="#2c3237"/>
+<path d="M13.6,39.5Q22,41.5 30.4,39.5L31.6,45Q22,47.5 12.4,45Z" fill="rgba(14,17,20,.8)"/>
+<rect x="10.5" y="58" width="5" height="2.5" rx="1" fill="#8a3b33"/>
+<rect x="28.5" y="58" width="5" height="2.5" rx="1" fill="#8a3b33"/>
+<rect class="w0" x="1.5" y="8" width="8" height="14" rx="2.5" fill="#7f9f73" stroke="#14181b" stroke-width=".6"/>
+<rect class="w1" x="34.5" y="8" width="8" height="14" rx="2.5" fill="#7f9f73" stroke="#14181b" stroke-width=".6"/>
+<rect class="w2" x="1.5" y="43" width="8" height="14" rx="2.5" fill="#7f9f73" stroke="#14181b" stroke-width=".6"/>
+<rect class="w3" x="34.5" y="43" width="8" height="14" rx="2.5" fill="#7f9f73" stroke="#14181b" stroke-width=".6"/>
+</svg>`;
+  const HUD_BIKE = `<svg class="vb" viewBox="0 0 44 66" aria-hidden="true">
+<rect class="wf" x="19" y="1" width="6" height="18" rx="3" fill="#7f9f73" stroke="#14181b" stroke-width=".6"/>
+<rect class="wr" x="18.5" y="46" width="7" height="19" rx="3.5" fill="#7f9f73" stroke="#14181b" stroke-width=".6"/>
+<path d="M22,12C25,12 26.6,15 26.6,18.5L27.4,23.5C29.6,26.5 30.2,31 29.2,35C28.4,38 26.8,40 26.6,42.5L26.2,52C26,54.8 24.2,56.5 22,56.5C19.8,56.5 18,54.8 17.8,52L17.4,42.5C17.2,40 15.6,38 14.8,35C13.8,31 14.4,26.5 16.6,23.5L17.4,18.5C17.4,15 19,12 22,12Z" fill="rgba(40,45,50,.92)" stroke="#5b6165" stroke-width="1"/>
+<path d="M10,21.5H34" stroke="#8a9196" stroke-width="1.8" stroke-linecap="round" fill="none"/>
+<rect x="8" y="19.8" width="3.6" height="3.4" rx="1.4" fill="#2c3237"/><rect x="32.4" y="19.8" width="3.6" height="3.4" rx="1.4" fill="#2c3237"/>
+<circle cx="13" cy="17.5" r="1.6" fill="#2c3237" stroke="#5b6165" stroke-width=".5"/><circle cx="31" cy="17.5" r="1.6" fill="#2c3237" stroke="#5b6165" stroke-width=".5"/>
+<path d="M19.6,15Q22,13.6 24.4,15L24,18Q22,17.2 20,18Z" fill="rgba(14,17,20,.85)"/>
+<path class="en" d="M22,24.5C25.6,24.5 27.6,28.2 27.2,32C26.8,35.6 24.8,38 22,38C19.2,38 17.2,35.6 16.8,32C16.4,28.2 18.4,24.5 22,24.5Z" fill="#7f9f73" stroke="#14181b" stroke-width=".6"/>
+<rect x="18.8" y="39.5" width="6.4" height="12" rx="3" fill="#1d2226" stroke="#5b6165" stroke-width=".6"/>
+<rect x="20.2" y="54.4" width="3.6" height="1.6" rx=".8" fill="#8a3b33"/>
+</svg>`;
   function hudMake() {
     const st = document.createElement('style');
     st.textContent = `#cardmg{position:fixed;left:16px;top:calc(60px + env(safe-area-inset-top,0px));width:52px;padding:4px;background:rgba(14,17,20,.55);pointer-events:none;display:none;font:700 9px system-ui,sans-serif;letter-spacing:1px;color:#d9d9d4;text-align:center}
-#cardmg .cb{position:relative;width:44px;height:66px;margin:0 auto}#cardmg .cb i{position:absolute;display:block;background:#7f9f73}
-#cardmg .bd{left:9px;top:2px;width:26px;height:62px;background:rgba(40,45,50,.85)!important;border:1px solid #5b6165;box-sizing:border-box}
-#cardmg .ws{left:11px;top:27px;width:22px;height:8px;background:rgba(14,17,20,.8)!important}
+#cardmg .cb{position:relative;width:44px;height:66px;margin:0 auto}
+#cardmg svg{display:block;width:44px;height:66px;overflow:visible}
+#cardmg .vb{display:none}#cardmg.bk .vb{display:block}#cardmg.bk .vc{display:none}
 #cardmg .cap{height:11px;line-height:11px;margin-top:2px}`;
     document.head.appendChild(st);
     hud = document.createElement('div');
     hud.id = 'cardmg';
-    hud.innerHTML =
-      '<div class="cb"><i class="bd"></i><i class="ws"></i><i class="en" style="left:12px;top:5px;width:20px;height:18px"></i><i class="w0" style="left:1px;top:9px;width:8px;height:14px"></i><i class="w1" style="left:35px;top:9px;width:8px;height:14px"></i><i class="w2" style="left:1px;top:42px;width:8px;height:14px"></i><i class="w3" style="left:35px;top:42px;width:8px;height:14px"></i></div><div class="cap"></div>';
+    hud.innerHTML = `<div class="cb">${HUD_CAR}${HUD_BIKE}</div><div class="cap"></div>`;
     document.body.appendChild(hud);
-    for (const k of ['en', 'w0', 'w1', 'w2', 'w3', 'cap']) hudBox[k] = hud.querySelector('.' + k);
+    for (const k of ['en', 'w0', 'w1', 'w2', 'w3']) hudCar[k] = hud.querySelector('.vc .' + k);
+    for (const k of ['en', 'wf', 'wr']) hudBike[k] = hud.querySelector('.vb .' + k);
+    hudCap = hud.querySelector('.cap');
   }
   const COL = ['#7f9f73', '#c7b36a', '#d08f4f', '#b5483c'],
     ECOL = e => (e > 0.6 ? COL[0] : e > 0.3 ? COL[1] : e > 0 ? COL[2] : COL[3]);
@@ -1025,22 +1056,34 @@
       if (hud.style.display != 'none') hud.style.display = 'none';
       return;
     }
-    const D = c.D,
+    const bike = !!c.bike,
+      D = c.D,
       e = D ? D.eng : 1,
       w = D ? D.w : [0, 0, 0, 0],
       blink = D && D.fire && ((performance.now() / 220) | 0) & 1;
-    const key = ((e * 20) | 0) + '|' + w.join('') + '|' + (D && D.fire ? 1 : 0) + blink + (D && D.dead ? 1 : 0);
+    // the vehicle type is part of the key so that switching between car and bike redraws the widget
+    const key = [bike ? 'b' : 'c', (e * 20) | 0, w.join(''), D && D.fire ? 1 : 0, blink, D && D.dead ? 1 : 0].join('|');
     if (key == hudKey && hud.style.display == 'block') return;
     hudKey = key;
     hud.style.display = 'block';
     hud.style.zoom = (document.getElementById('vitals') || { style: {} }).style.zoom || '';
-    hudBox.en.style.background = D && D.fire ? (blink ? '#e0802a' : '#b5483c') : ECOL(e);
-    for (let i = 0; i < 4; i++)
-      hudBox['w' + i].style.background = COL[w[i] == 3 ? 3 : w[i] == 2 ? 2 : w[i] == 1 ? 1 : 0];
-    hudBox.w0.style.opacity = hudBox.w1.style.opacity = hudBox.w2.style.opacity = hudBox.w3.style.opacity = 1;
-    for (let i = 0; i < 4; i++) if (w[i] == 3) hudBox['w' + i].style.opacity = 0.35;
-    hudBox.cap.textContent = D && D.fire ? 'FIRE' : D && D.dead ? 'ENGINE' : '';
-    hudBox.cap.style.color = D && D.fire ? '#e0802a' : '#b5483c';
+    hud.classList.toggle('bk', bike);
+    const engCol = D && D.fire ? (blink ? '#e0802a' : '#b5483c') : ECOL(e),
+      part = (el, s) => {
+        el.style.fill = COL[s == 3 ? 3 : s == 2 ? 2 : s == 1 ? 1 : 0];
+        el.style.opacity = s == 3 ? 0.35 : 1;
+      };
+    if (bike) {
+      // bikes have no per-wheel damage of their own: the front wheel shows the worse of w0/w1, the rear the worse of w2/w3
+      hudBike.en.style.fill = engCol;
+      part(hudBike.wf, Math.max(w[0], w[1]));
+      part(hudBike.wr, Math.max(w[2], w[3]));
+    } else {
+      hudCar.en.style.fill = engCol;
+      for (let i = 0; i < 4; i++) part(hudCar['w' + i], w[i]);
+    }
+    hudCap.textContent = D && D.fire ? 'FIRE' : D && D.dead ? 'ENGINE' : '';
+    hudCap.style.color = D && D.fire ? '#e0802a' : '#b5483c';
   }
   const carsStepBase = carsStep;
   carsStep = function (dt, now) {
