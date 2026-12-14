@@ -5,6 +5,10 @@ finished and tested.
 
 ## Unreleased (dev)
 
+- **Faster top presets:** High, Ultra and Maximum keep drawing above screen resolution, but within a pixel budget
+  (Maximum at most about 6.6 megapixels). Before, Maximum on a 4K screen with 150 % scaling drew about
+  5000 x 2800 pixels with every effect on. Grass blades use a cheap 4-tap sun shadow instead of the full soft
+  shadow, and Maximum uses 12 shadow taps instead of 20.
 - **Arcade motorbike handling:** much more grip in corners and quicker steering. In the air A/D now steer the
   bike (it turns together with its flight path, so it lands straight). Whips, tailwhips and barspins moved to
   Shift + A / D (hold Stunt and steer on a phone). Small bumps no longer throw you off: flips only start on a real

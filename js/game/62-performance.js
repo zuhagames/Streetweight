@@ -137,6 +137,15 @@
     };
   }
 
+  // the pixel budget of the top presets depends on the window size: a resized window gets a new base
+  addEventListener('resize', () => {
+    if (window.MOBILE_CTL || !window.gfxPR) return; // phones have their own budget (60-mobile.js)
+    const b = gfxPR();
+    if (Math.abs(b - base) < 0.01) return;
+    base = b;
+    applyScale();
+  });
+
   let prev = 0,
     sum = 0,
     n = 0;

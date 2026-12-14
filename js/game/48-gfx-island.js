@@ -212,6 +212,7 @@ window.GRASS = (() => {
     U.gL.value = n < 20000 ? 34 : n < 60000 ? 46 : n < 100000 ? 58 : 72;
     const m = new THREE.MeshStandardMaterial({ color: 0xffffff, roughness: 0.8, side: THREE.DoubleSide });
     m.envMapIntensity = 0.55;
+    m.defines = { SUN_CHEAP: '' }; // a few shadow taps for grass: thousands of blades overlap on every pixel
     m.onBeforeCompile = q => {
       Object.assign(q.uniforms, U);
       q.vertexShader =

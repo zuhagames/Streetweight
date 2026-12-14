@@ -48,6 +48,9 @@ float sunCmp(sampler2D m,vec2 uv,float z,vec2 sz){vec2 f=fract(uv*sz-.5),b=(floo
 // rad: whole part = samples, fraction = turn of the pattern this frame. k = depth range / width * tan(sun size)
 float sunCas(sampler2D m,vec2 sz,float bias,float rad,vec4 co,float k,out float w){vec3 c=co.xyz/co.w;vec2 e=min(c.xy,1.-c.xy);w=c.z>=1.?0.:clamp(min(e.x,e.y)*14.,0.,1.);if(w<=0.)return 1.;
  c.z+=bias;float n=floor(rad),a0=(sunIgn(gl_FragCoord.xy)+fract(rad))*6.2832,tx=1./sz.x,r=tx*1.6;
+ #ifdef SUN_CHEAP
+ n=min(n,4.);
+ #endif
  if(n>7.){float s=0.,q=0.,R=max(k*.035,tx*3.);for(int i=0;i<6;i++){float fi=float(i),t=a0+fi*2.39996,d=unpackRGBAToDepth(texture2D(m,c.xy+vec2(cos(t),sin(t))*sqrt((fi+.5)/6.)*R));if(d<c.z){s+=d;q++;}}if(q<.5)return 1.;r=clamp((c.z-s/q)*k,tx*1.1,R);}
  float o=0.;for(int i=0;i<24;i++){float fi=float(i);if(fi>=n)break;float t=a0+fi*2.39996;o+=sunCmp(m,c.xy+vec2(cos(t),sin(t))*sqrt((fi+.5)/n)*r,c.z,sz);}return o/n;}
 #define SUNC(i,k) sunCas(directionalShadowMap[i],directionalLightShadows[i].shadowMapSize,directionalLightShadows[i].shadowBias,directionalLightShadows[i].shadowRadius,vDirectionalShadowCoord[i],k,w)
@@ -200,7 +203,7 @@ const GQ = {
     scale: 1.3,
     sm: [4096, 4096, 4096],
     ext: [13, 55, 280],
-    taps: 20,
+    taps: 12,
     ao: 1,
     taa: 1,
     bloom: 1,
@@ -604,6 +607,16 @@ const ALLTEX = new Set();
     return t;
   };
 }
+// Pixel budget: the top presets draw above screen resolution, but never more than this many pixels.
+// Without it Maximum on a 4K screen at 150 % scaling drew about 5000 x 2800 with every effect on.
+const GPIX = { high: 4.2e6, ultra: 5.2e6, max: 6.6e6 };
+function gfxPR() {
+  const pr = Math.min(devicePixelRatio || 1, GP.cap) * GP.scale,
+    b = GPIX[SET.gfx],
+    px = Math.max(1, innerWidth * innerHeight);
+  return b ? Math.max(0.5, Math.min(pr, Math.sqrt(b / px))) : pr;
+}
+window.gfxPR = gfxPR;
 function gfxApply(first) {
   GP = GQ[SET.gfx] || GQ.high;
   const n = GP.sm.length;
@@ -632,7 +645,7 @@ function gfxApply(first) {
       t.anisotropy = an;
       if (t.image) t.needsUpdate = true;
     }
-  R.setPixelRatio(Math.min(devicePixelRatio || 1, GP.cap) * GP.scale);
+  R.setPixelRatio(gfxPR());
   comp.setPixelRatio(R.getPixelRatio());
   onresize();
   bloom.enabled = !!GP.bloom && SET.bloom;
