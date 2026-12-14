@@ -130,7 +130,7 @@ function layout() {
   placeNear('tower', 60, -96, 9, 9, 6, 2, 1);
   // everything else along the roads: houses
   for (const r of ROADS) {
-    if (r.id == 'hill') continue;
+    if (r.id == 'hill' || r.id == 'head') continue;
     const dens = r.id == 'loop' ? 0.42 : 0.95;
     for (const side of [1, -1]) {
       let i = 6;
@@ -958,9 +958,9 @@ function nature() {
     return (!q || q.d > RW_ + SWK + m) && !inLot(x, z, m * 0.6);
   };
   let n = 0;
-  for (let k = 0; k < 5200 && n < 520; k++) {
-    const x = gr(-270, 270),
-      z = gr(-215, 215),
+  for (let k = 0; k < 9000 && n < 900; k++) {
+    const x = gr(-HX + 14, HX - 14),
+      z = gr(-HZ + 14, HZ - 14),
       d = landD(x, z);
     if (d < 11 || !ok(x, z, 2)) continue;
     const dens = fbm(x / 34 + 5, z / 34 + 2);
@@ -981,9 +981,9 @@ function nature() {
     );
     n++;
   }
-  for (let k = 0; k < 2600; k++) {
-    const x = gr(-265, 265),
-      z = gr(-210, 210);
+  for (let k = 0; k < 4400; k++) {
+    const x = gr(-HX + 12, HX - 12),
+      z = gr(-HZ + 12, HZ - 12);
     if (landD(x, z) < 18 || !ok(x, z, 0.8)) continue;
     if (fbm(x / 22 + 9, z / 22) > 0.4) bush(x, z, gr(0.6, 1.5));
   }
@@ -994,18 +994,18 @@ function nature() {
     ball(f, 'rock', s * 0.5, s * 0.05, s * 0.3, s * 0.6, s * 0.42, s * 0.55, c, 8);
     if (s > 0.6) solid(f, 0, 0, s * 1.5, s * 1.2, null, s * 0.7);
   };
-  for (let k = 0; k < 130; k++) {
-    const x = gr(-265, 265),
-      z = gr(-215, 215),
+  for (let k = 0; k < 210; k++) {
+    const x = gr(-HX + 12, HX - 12),
+      z = gr(-HZ + 12, HZ - 12),
       d = landD(x, z);
     if (d < -6 || !ok(x, z, 1.5)) continue;
     if (d < 8 || (Math.hypot(x - HILL.x, z - HILL.z) < HILL.r && gc(0.7))) rk(x, z, gr(0.4, d < 8 ? 2 : 1.5));
   }
   const HARD_ = LOTS.filter(l => l.type != 'house' && l.type != 'church').map(l => l.o);
   LAY = 1;
-  for (let k = 0; k < 34000; k++) {
-    const x = gr(-255, 255),
-      z = gr(-200, 200);
+  for (let k = 0; k < 56000; k++) {
+    const x = gr(-HX + 12, HX - 12),
+      z = gr(-HZ + 8, HZ - 8);
     if (
       landD(x, z) < 24 ||
       surfAt(x, z) ||
@@ -1252,8 +1252,8 @@ function dumpsters(A) {
 // ---------- ground mesh: grass, sand and rock blended by height, slope and shore ----------
 // where a building stands there is no ground: rooms would fill with grass on a slope
 function holeTex() {
-  const W = 2400,
-    HH = 2000,
+  const W = HX * 8,
+    HH = HZ * 8,
     d = new Uint8Array(W * HH);
   for (const l of LOTS) {
     if (l.type == 'park' || l.type == 'site' || l.type == 'tower') continue;
@@ -1266,8 +1266,8 @@ function holeTex() {
         const X = x - f.x,
           Z = z - f.z;
         if (Math.abs(X * f.c - Z * f.s) < hw && Math.abs(X * f.s + Z * f.c) < hd) {
-          const i = Math.floor((x + 300) * 4),
-            j = Math.floor((z + 250) * 4);
+          const i = Math.floor((x + HX) * 4),
+            j = Math.floor((z + HZ) * 4);
           if (i >= 0 && j >= 0 && i < W && j < HH) d[j * W + i] = 255;
         }
       }
@@ -1330,7 +1330,7 @@ function terrainMesh() {
       'varying vec3 vMix;varying vec2 vXZ;uniform sampler2D tSand,tRock,tHole;\n' +
       s.fragmentShader.replace(
         '#include <map_fragment>',
-        `if(texture2D(tHole,(vXZ+vec2(300.,250.))/vec2(600.,500.)).r>.5)discard;
+        `if(texture2D(tHole,(vXZ+vec2(${HX}.,${HZ}.)))/vec2(${HX * 2}.,${HZ * 2}.)).r>.5)discard;
 vec3 gA=sRGBToLinear(texture2D(map,vUv)).rgb,gB=sRGBToLinear(texture2D(map,vUv*.17+.3)).rgb;
 vec3 gr_=mix(gA,gB,.45)*mix(vec3(.44,.80,.34),vec3(.72,.86,.44),vMix.b)*1.12;
 vec3 sa_=mix(sRGBToLinear(texture2D(tSand,vUv*.8)).rgb,sRGBToLinear(texture2D(tSand,vUv*.13)).rgb,.4)*vec3(2.1,1.9,1.5);
@@ -1373,7 +1373,7 @@ function sea() {
 float h(vec2 p){return fract(sin(dot(p,vec2(12.9898,78.233)))*43758.5453);}float n(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(h(i),h(i+vec2(1,0)),f.x),mix(h(i+vec2(0,1)),h(i+1.),f.x),f.y);}
 float wv(vec2 p){return n(p*.35+t*vec2(.25,.12))*.6+n(p*.9-t*vec2(.2,.33))*.3+n(p*2.4+t*vec2(.5,-.3))*.12;}
 void main(){vec2 p=w.xz;float far=length(cameraPosition-w),e=.18+far*.004;float a=wv(p),b=wv(p+vec2(e,0.)),c=wv(p+vec2(0.,e));vec3 N=normalize(vec3((a-b)/e*.55,1.,(a-c)/e*.55));N=normalize(mix(N,vec3(0,1,0),clamp(far/260.,0.,.8)));
- vec3 V=normalize(cameraPosition-w);float F=.03+.97*pow(1.-max(dot(N,V),0.),5.);vec2 uv=(p+vec2(300.,250.))/vec2(600.,500.);uv=uv*vec2(300.,250.)/vec2(301.,251.)+.5/vec2(301.,251.);vec4 g=texture2D(tH,uv);float d=uv.x<0.||uv.y<0.||uv.x>1.||uv.y>1.?1.:g.r;
+ vec3 V=normalize(cameraPosition-w);float F=.03+.97*pow(1.-max(dot(N,V),0.),5.);vec2 uv=(p+vec2(${HX}.,${HZ}.))/vec2(${HX * 2}.,${HZ * 2}.);uv=uv*vec2(${HX}.,${HZ}.)/vec2(${HX + 1}.,${HZ + 1}.)+.5/vec2(${HX + 1}.,${HZ + 1}.);vec4 g=texture2D(tH,uv);float d=uv.x<0.||uv.y<0.||uv.x>1.||uv.y>1.?1.:g.r;
  vec3 deep=vec3(.008,.07,.11),sh=vec3(.06,.34,.33);vec3 col=mix(sh,deep,smoothstep(0.,.6,d));vec3 r=reflect(-V,N);r.y=abs(r.y);vec3 sk=mix(vec3(.5,.62,.75),vec3(.12,.27,.55),pow(r.y,.5));col=mix(col,sk,F);col+=vec3(1.,.85,.6)*(pow(max(dot(r,sd),0.),260.)*2.+pow(max(dot(r,sd),0.),22.)*.1);
  float fo=smoothstep(.16,.0,d+(n(p*1.4+t*.4)-.5)*.1+sin(t*.8+n(p*.12)*6.)*.025)*step(0.,d);fo*=smoothstep(.35,.62,n(p*3.+t*.3)+.25);col=mix(col,vec3(.85,.9,.92),fo*.8);
  float al=mix(.55,.96,smoothstep(0.,.2,d));al=max(al,max(fo,F));col=mix(col,fc,smoothstep(fn,ff,fd));gl_FragColor=vec4(col,al);}`,
@@ -1387,19 +1387,21 @@ void main(){vec2 p=w.xz;float far=length(cameraPosition-w),e=.18+far*.004;float 
 
 // ---------- the map picture, 2 px per metre ----------
 function drawMap() {
-  const c = document.createElement('canvas');
-  c.width = 1200;
-  c.height = 1000;
+  const MW = HX * 4,
+    MH = HZ * 4,
+    c = document.createElement('canvas');
+  c.width = MW;
+  c.height = MH;
   const x = c.getContext('2d'),
-    im = x.createImageData(1200, 1000),
+    im = x.createImageData(MW, MH),
     d = im.data;
-  for (let j = 0; j < 1000; j++)
-    for (let i = 0; i < 1200; i++) {
-      const X = i / 2 - 300,
-        Z = j / 2 - 250,
+  for (let j = 0; j < MH; j++)
+    for (let i = 0; i < MW; i++) {
+      const X = i / 2 - HX,
+        Z = j / 2 - HZ,
         h = H(X, Z),
-        s = SURF[j * 1200 + i],
-        k = (j * 1200 + i) * 4;
+        s = SURF[j * SNX + i],
+        k = (j * MW + i) * 4;
       let r, g, b;
       if (s == 1 || s == 3) {
         r = g = b = 196;
@@ -1433,7 +1435,7 @@ function drawMap() {
   for (const l of LOTS) {
     if (l.type == 'park' || l.type == 'site') continue;
     x.save();
-    x.translate((l.f.x + 300) * 2, (l.f.z + 250) * 2);
+    x.translate((l.f.x + HX) * 2, (l.f.z + HZ) * 2);
     x.rotate(-l.f.a);
     x.fillStyle = SHOPDEF[l.type] ? '#c9c0ac' : '#8f9490';
     x.strokeStyle = '#2a3034';

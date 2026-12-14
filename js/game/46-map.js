@@ -406,24 +406,26 @@
   function fine() {
     if (FINE) return FINE;
     const K = 4,
+      FW = HX * 2,
+      FH = HZ * 2,
       c = document.createElement('canvas');
-    c.width = 600 * K;
-    c.height = 500 * K;
+    c.width = FW * K;
+    c.height = FH * K;
     const x = c.getContext('2d');
     x.scale(K, K);
-    x.translate(300, 250);
+    x.translate(HX, HZ);
     const im = document.createElement('canvas');
-    im.width = 600;
-    im.height = 500;
+    im.width = FW;
+    im.height = FH;
     const ix = im.getContext('2d'),
-      d = ix.createImageData(600, 500);
-    for (let j = 0; j < 500; j++)
-      for (let i = 0; i < 600; i++) {
-        const X = i - 299.5,
-          Z = j - 249.5,
+      d = ix.createImageData(FW, FH);
+    for (let j = 0; j < FH; j++)
+      for (let i = 0; i < FW; i++) {
+        const X = i - HX + 0.5,
+          Z = j - HZ + 0.5,
           l = landD(X, Z),
           h = H(X, Z),
-          k = (j * 600 + i) * 4;
+          k = (j * FW + i) * 4;
         let q;
         if (h < SEA + 0.1) q = l > -14 ? [46, 98, 108, 255] : [0, 0, 0, 0];
         else {
@@ -435,7 +437,7 @@
       }
     ix.putImageData(d, 0, 0);
     x.imageSmoothingQuality = 'high';
-    x.drawImage(im, -300, -250);
+    x.drawImage(im, -HX, -HZ);
     const road = (w, col, dash) => {
       x.strokeStyle = col;
       x.lineWidth = w;
@@ -605,8 +607,8 @@
     c.imageSmoothingQuality = 'high';
     let q = toS(X0, Z0);
     c.drawImage(sheet(), q[0], q[1], WW * M.k, HH * M.k);
-    q = toS(-300, -250);
-    c.drawImage(fine(), q[0], q[1], 600 * M.k, 500 * M.k);
+    q = toS(-HX, -HZ);
+    c.drawImage(fine(), q[0], q[1], HX * 2 * M.k, HZ * 2 * M.k);
     c.textAlign = 'center';
     for (const i of FARISLES) {
       const p = toS(i.x, i.z),

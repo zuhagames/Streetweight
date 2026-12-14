@@ -32,11 +32,25 @@ const fbm = (x, z) =>
   vnoise(x, z) * 0.6 + vnoise(x * 2.1 + 9, z * 2.1 + 4) * 0.28 + vnoise(x * 4.3 + 3, z * 4.3 + 8) * 0.12;
 // distance to the shore, positive on land
 const HARBOR = { x0: 22, x1: 92, z: 160 };
+// the east headland: a second lobe of land that the island grows into, with its own bays
+const EAST = { x: 302, z: 26, r: 156, sz: 0.96 };
+const NORTHEAST = { x: 296, z: -86, r: 104 };
 function landD(x, z) {
   const zz = z / 0.78,
     a = Math.atan2(zz, x),
     r = Math.hypot(x, zz);
   let d = 244 + 12 * Math.sin(3 * a + 1) + 9 * Math.sin(5 * a + 2.1) + 5 * Math.sin(9 * a) - r;
+  // the headland, two lobes that blend into the old shore
+  const ex = (x - EAST.x) / 1.02,
+    ez = (z - EAST.z) / EAST.sz,
+    ea = Math.atan2(ez, ex),
+    er = Math.hypot(ex, ez);
+  d = Math.max(d, EAST.r + 13 * Math.sin(3 * ea + 0.8) + 8 * Math.sin(5 * ea + 2.5) + 4 * Math.sin(8 * ea) - er);
+  const nx = x - NORTHEAST.x,
+    nz = (z - NORTHEAST.z) / 0.94,
+    nr = Math.hypot(nx, nz),
+    na = Math.atan2(nz, nx);
+  d = Math.max(d, NORTHEAST.r + 11 * Math.sin(3 * na + 2.2) + 6 * Math.sin(5 * na) - nr);
   if (z > 110) {
     const e = Math.max(HARBOR.x0 - x, x - HARBOR.x1);
     if (e < 14) d = Math.min(d, HARBOR.z - z + Math.max(0, e) * 5);
@@ -44,16 +58,25 @@ function landD(x, z) {
   return d;
 }
 const HILL = { x: -118, z: -84, h: 25, r: 78 };
+const HILL_E = { x: 372, z: -64, h: 19, r: 82 };
 function rawH(x, z) {
   const d = landD(x, z);
   if (d < 0) return SEA - 0.15 + Math.max(-7, d * (z > 150 && x > HARBOR.x0 - 8 && x < HARBOR.x1 + 8 ? 1.2 : 0.14));
   const beach = lerp(SEA - 0.15, 0.5, smooth01(0, z > 120 && x > HARBOR.x0 - 6 && x < HARBOR.x1 + 6 ? 3 : 24, d)),
     inl = smooth01(22, 60, d),
     hd = Math.hypot(x - HILL.x, z - HILL.z);
+  const ed = Math.hypot(x - HILL_E.x, z - HILL_E.z);
   return (
     beach +
     inl * (fbm(x / 58 + 20, z / 58 + 11) * 5.2 - 1.2) +
-    HILL.h * Math.pow(1 - smooth01(0, HILL.r, hd), 1.25) * smooth01(8, 45, d) * (1 + 0.12 * (fbm(x / 14, z / 14) - 0.5))
+    HILL.h *
+      Math.pow(1 - smooth01(0, HILL.r, hd), 1.25) *
+      smooth01(8, 45, d) *
+      (1 + 0.12 * (fbm(x / 14, z / 14) - 0.5)) +
+    HILL_E.h *
+      Math.pow(1 - smooth01(0, HILL_E.r, ed), 1.3) *
+      smooth01(8, 45, d) *
+      (1 + 0.14 * (fbm(x / 12 + 4, z / 12) - 0.5))
   );
 }
 
@@ -147,6 +170,17 @@ const ROADS = [
       [62, 88],
       [108, 76],
       [150, 118],
+    ],
+  },
+  {
+    id: 'head',
+    name: 'Headland Road',
+    walk: [1, 1],
+    pts: [
+      [205, 5],
+      [222, 30],
+      [232, 58],
+      [234, 74],
     ],
   },
   {
@@ -266,7 +300,7 @@ function nearRoad(x, z, max) {
 }
 
 // ---------- height field, 2 m grid ----------
-const HX = 300,
+const HX = 486,
   HZ = 250,
   HNX = HX + 1,
   HNZ = HZ + 1,
@@ -339,17 +373,17 @@ function flatten(f, hw, hd, y) {
 }
 
 // ---------- surfaces: 0.5 m grid, 1 road, 2 pavement, 3 crossing ----------
-const SNX = 1200,
-  SNZ = 1000,
+const SNX = HX * 4,
+  SNZ = HZ * 4,
   SURF = new Uint8Array(SNX * SNZ);
 const surfAt = (x, z) => {
-  const i = Math.floor((x + 300) * 2),
-    j = Math.floor((z + 250) * 2);
+  const i = Math.floor((x + HX) * 2),
+    j = Math.floor((z + HZ) * 2);
   return i < 0 || j < 0 || i >= SNX || j >= SNZ ? 0 : SURF[j * SNX + i];
 };
 const setSurf = (x, z, v, only) => {
-  const i = Math.floor((x + 300) * 2),
-    j = Math.floor((z + 250) * 2);
+  const i = Math.floor((x + HX) * 2),
+    j = Math.floor((z + HZ) * 2);
   if (i < 0 || j < 0 || i >= SNX || j >= SNZ) return;
   const k = j * SNX + i;
   if (only && SURF[k] == 1) return;
@@ -361,11 +395,11 @@ const bandSet = (sx, sz, nx, nz, lo, hi, v) => {
   for (let m = lo - 0.6; m <= hi + 0.6; m += 0.25) {
     const px = sx + nx * m,
       pz = sz + nz * m,
-      i = Math.floor((px + 300) * 2),
-      j = Math.floor((pz + 250) * 2);
+      i = Math.floor((px + HX) * 2),
+      j = Math.floor((pz + HZ) * 2);
     if (i < 0 || j < 0 || i >= SNX || j >= SNZ) continue;
-    const cx = (i + 0.5) / 2 - 300,
-      cz = (j + 0.5) / 2 - 250,
+    const cx = (i + 0.5) / 2 - HX,
+      cz = (j + 0.5) / 2 - HZ,
       q = (cx - sx) * nx + (cz - sz) * nz;
     if (q >= lo && q <= hi) SURF[j * SNX + i] = v;
   }

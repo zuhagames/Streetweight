@@ -146,11 +146,11 @@
   const CFG = {
     mx: {
       name: 'Motocross',
-      tag: 'Dirt bikes · 8 laps',
-      desc: 'Eight laps on the dirt track against five riders. Jumps, whoops and a double.',
+      tag: 'Dirt bikes · 3 laps',
+      desc: 'Three laps of the long headland circuit against five riders. Tabletops, whoops, a step-up and two doubles.',
       track: 'mx',
       cls: 'bike',
-      laps: 8,
+      laps: 3,
       half: 1.5,
       row: 2.6,
       aLat: 21,
@@ -332,6 +332,7 @@
   function mxPath() {
     const T = MOTO.track,
       raw = [];
+    if (MOTO.mxRaw && MOTO.mxRaw.length > 8) return makePath(MOTO.mxRaw.map(p => [p[0], p[1]]));
     for (let i = 0; i < 400; i++) {
       const t = Math.PI / 2 + 0.85 + (i / 400) * Math.PI * 2;
       raw.push([T.x + T.rx * Math.sin(t), T.z - T.rz * Math.cos(t)]);

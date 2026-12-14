@@ -58,7 +58,7 @@ minimap = function () {
     mc.translate(100, 70);
     mc.transform(-c * MS_, -s * MS_, s * MS_, -c * MS_, 0, 0);
     mc.scale(0.5, 0.5);
-    mc.drawImage(MAPC, -(P.p.x + 300) * 2, -(P.p.z + 250) * 2);
+    mc.drawImage(MAPC, -(P.p.x + HX) * 2, -(P.p.z + HZ) * 2);
     mc.restore();
   } else {
     mc.fillStyle = '#8d9490';
