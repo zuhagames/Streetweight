@@ -15,6 +15,8 @@ finished and tested.
 - **New mode: Supercar race.** Two laps of the Coast Road in supercars against five computer drivers.
 - **New mode: Takedown.** A race where you wreck rivals by ramming them or pushing them into walls. Takedowns,
   drifts and jumps fill a boost bar (Shift). Rivals try to take you down too.
+- **Removed the parkour props:** the floating climb tower near the spawn, the steel ledges on house walls and the
+  planks between roofs are gone.
 - Races hide the gun HUD, and on phones the Fire, Aim and Guns buttons.
 - **GitHub Pages ready:** `.nojekyll` added, so Pages serves the game as-is. See README → How to play.
 - **Automatic checks:** every push and pull request to `main` and `dev` runs `tools/check.mjs` and Prettier on

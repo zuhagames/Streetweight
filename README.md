@@ -250,7 +250,7 @@ So **the order in `index.html` matters**. Roughly:
 | `25–39` | Car damage, people, avatars, traffic, combat and aiming, police tactics, weapon and medicine models, moves, slow motion, sound    |
 | `40–46` | Jobs, contract mode, blood, cutscenes, story, map                                                                                 |
 | `47–51` | Menu scenery, island lighting, interior light, contact shadows, main menu and online play                                         |
-| `52–59` | Free mode, motorbikes, races, street life, supercars, car entry, parkour, player editor                                           |
+| `52–59` | Free mode, motorbikes, races, street life, supercars, car entry, player editor                                                    |
 | `60`    | Phone and tablet controls and layout                                                                                              |
 | `61`    | Day and night                                                                                                                     |
 | `62`    | Performance: culling, adaptive resolution, automatic preset                                                                       |
