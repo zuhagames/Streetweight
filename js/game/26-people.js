@@ -1112,7 +1112,7 @@ function popStep(dt) {
   PN.t = 0.35;
   // the weak presets keep fewer people in the streets (less AI work every frame)
   PN.civ = SET.gfx == 'potato' || SET.gfx == 'esport' ? 5 : SET.gfx == 'performance' ? 8 : 13;
-  PN.cop = GMODE == 'mx' || GMODE == 'street' ? 0 : 2; // no police in a race
+  PN.cop = window.RACE && RACE.isKind(GMODE) ? 0 : 2; // no police in a race
   for (const a of [...ACT]) {
     if (a.keep) continue;
     const d = a.p.distanceTo(P.p);

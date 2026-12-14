@@ -425,6 +425,8 @@ html body #mp .dim{color:var(--sw-mist);font-size:13px}
     raf: 0,
     t0: 0,
     k: {},
+    xesc: {}, // screens added by later modules: what Escape does on each
+    xscene: {}, // ...and which of them keep the menu scenery behind them
   };
 
   // ---------- mount ----------
@@ -485,12 +487,12 @@ html body #mp .dim{color:var(--sw-mist);font-size:13px}
     for (const k in secs) secs[k].classList.toggle('on', k === name);
     wrap.classList.add('on');
     document.body.classList.add('ui-open');
-    const sc = name === 'main' || name === 'loading';
+    const sc = name === 'main' || name === 'loading' || !!S.xscene[name];
     bgEl.classList.toggle('on', sc);
     if (sc) sceneStart();
     else sceneStop();
     if (name !== 'pause') stopMap();
-    if (name === 'main') {
+    if (name === 'main' || S.xscene[name]) {
       if (window.SCENERY) SCENERY.start();
     } else if (window.SCENERY) SCENERY.stop();
     if (name !== 'loading') stopTips();
@@ -780,6 +782,7 @@ html body #mp .dim{color:var(--sw-mist);font-size:13px}
     if (c === 'pause') resumePause();
     else if (c === 'shop') closeShop();
     else if (c === 'friends') backFriends();
+    else if (S.xesc[c]) S.xesc[c]();
   }
   addEventListener(
     'keydown',
@@ -1808,6 +1811,26 @@ html body #mp .dim{color:var(--sw-mist);font-size:13px}
     },
     close() {
       hideAll();
+    },
+    // a screen of a later module (the race modes page, the vehicle picker): build() returns its children,
+    // o.esc runs on Escape, o.scene keeps the menu scenery behind it, o.first is the selector to focus first
+    custom(name, build, o) {
+      o = o || {};
+      if (!secs[name]) {
+        secs[name] = $('section', { cls: 'scr', id: 'ui-s-' + name, 'data-s': name });
+        wrap.append(secs[name]);
+      }
+      S.xesc[name] = o.esc || null;
+      S.xscene[name] = !!o.scene;
+      show(name);
+      paint(name, build, o.first);
+    },
+    // repaint the custom screen that is open (keeps the focus by data-k)
+    repaint(name, build) {
+      if (S.cur === name) paint(name, build);
+    },
+    get screen() {
+      return S.cur;
     },
     setBackground(url) {
       S.bgUrl = url ? String(url) : '';

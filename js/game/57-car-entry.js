@@ -17,7 +17,7 @@ function carInDoor(c, from) {
 const carInBusy = () => !!(P.air || P.dive || P.roll || P.rag || P.hang || P.move || P.ladder || P.inCar || P.hid);
 enterCar = function (c) {
   if (!c || CARIN || c.bike || c.locked || c.wreck || c.mine) return carEnterBase(c);
-  if (typeof RC != 'undefined' && RC.on) return carEnterBase(c);
+  if (window.RACE && RACE.riders && RACE.riders.includes(c)) return carEnterBase(c); // race vehicles: straight in
   if (carInBusy()) {
     say('Stand or walk to get in.', 1.6);
     return true;

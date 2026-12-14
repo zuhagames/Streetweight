@@ -268,7 +268,7 @@ const ammoEl = mk('ammo', '');
 let ammoWas = '';
 function cbHud() {
   const g = P.gun,
-    show = P.loc == 'hand' && ARMS.own[g] && !P.hid && !MPX.frozen,
+    show = P.loc == 'hand' && ARMS.own[g] && !P.hid && !MPX.frozen && !(window.RACE && RACE.on), // no gun in a race
     h = show
       ? '<u>' +
         GNAME[g].toUpperCase() +

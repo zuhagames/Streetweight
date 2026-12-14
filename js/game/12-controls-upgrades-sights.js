@@ -84,6 +84,12 @@ function actList() {
     add('Gas / brake', 'W', 'S');
     add('Steer', 'A', 'D');
     add('Handbrake', 'SPACE');
+    if (window.RACE && RACE.on && RACE.me === P.inCar) {
+      if (RACE.CFG[RACE.kind].takedown) add('Boost', 'SHIFT');
+      add('Back on the track', 'R');
+      add('Menu', 'ESC');
+      return a;
+    }
     add('Glovebox', 'T');
     add('Get out', 'F');
     return a;

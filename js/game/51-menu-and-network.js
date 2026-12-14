@@ -60,7 +60,7 @@
     window.SCREEN = null;
     lockMouse();
   };
-  const ready = () => models.length > 1 && !!TPL.me && LOTS.length > 0 && (!window.AVREADY || AVREADY()),
+  const ready = () => models.length > 1 && !!CM.sedan && !!TPL.me && LOTS.length > 0 && (!window.AVREADY || AVREADY()),
     ROUTEBAD = 'Could not connect. A strict router or firewall may be blocking it.';
   function mainMenu(msg) {
     GMODE = 'menu';
@@ -96,9 +96,15 @@
           solo('free')
         ),
         it('hit', 'Contract', 'Five tasks around town while a sniper and their partners hunt you.', () => solo('hit')),
-        it('modes', 'Modes', 'Side modes: motocross and street races against computer riders.', () => modesMenu(), {
-          meta: '\u276F',
-        }),
+        it(
+          'modes',
+          'Modes',
+          'Races against computer drivers: motocross, street, supercars and Takedown.',
+          () => modesMenu(),
+          {
+            meta: '\u276F',
+          }
+        ),
         it(
           'duels',
           'Duels',
@@ -119,6 +125,7 @@
   }
   // the side modes have their own page of the menu
   function modesMenu() {
+    if (window.RACEMENU) return RACEMENU.open();
     const it = (id, label, desc, run, o) => Object.assign({ id, label, desc, run }, o);
     UI.main({
       name: myName,
@@ -146,12 +153,14 @@
       ],
     });
   }
-  function race(kind) {
+  function race(kind, opts) {
     SAVEKEY = 'sw-race1';
     enter(kind);
     freshStart();
-    RACE.start(kind);
+    RACE.start(kind, opts);
   }
+  // the modes page and the vehicle picker (64-race-menu.js) start races and go back through these
+  window.MENU = { main: () => mainMenu(), race, ready: () => ready() };
   let waiting = 0;
   function wait() {
     if (waiting) return;

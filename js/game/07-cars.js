@@ -980,10 +980,20 @@ function carGround(c, dt) {
   c.sol.h = c.out ? -99 : c.p.y + 1.3;
 }
 function carStep(c, dt, now) {
-  if (c.mine) {
+  if (c.hold) {
+    // waiting on the grid of a race (54-races.js)
+    c.stIn = c.thr = 0;
+    c.hb = 1;
+  } else if (c.mine) {
     c.stIn = (K.KeyD ? 1 : 0) - (K.KeyA ? 1 : 0);
     c.thr = (K.KeyW ? 1 : 0) - (K.KeyS ? 1 : 0);
     c.hb = K.Space ? 1 : 0;
+  } else if (c.race && c.bot) {
+    // a computer driver in a race: the same virtual keys the race bikes use, steering is analog
+    const k = c.bot.keys;
+    c.stIn = (k.KeyD || 0) - (k.KeyA || 0);
+    c.thr = (k.KeyW || 0) - (k.KeyS || 0);
+    c.hb = k.Space ? 1 : 0;
   } else if (c.ai) aiDrive(c, dt);
   else {
     c.thr = 0;
@@ -1162,8 +1172,9 @@ function carsStep(dt, now) {
           const nx = dx / d,
             nz = dz / d,
             pen = (A.bike && B_.bike ? 0.8 : 1.96) - d;
-          const ma = A.mine ? 1.2 : A.parked ? 1.6 : 1,
-            mb = B_.mine ? 1.2 : B_.parked ? 1.6 : 1,
+          // c.mass: a race sets it per vehicle (a van shoves a sedan aside); otherwise the player's car is a bit heavier
+          const ma = A.mass || (A.mine ? 1.2 : A.parked ? 1.6 : 1),
+            mb = B_.mass || (B_.mine ? 1.2 : B_.parked ? 1.6 : 1),
             ta = mb / (ma + mb),
             tb = ma / (ma + mb);
           A.p.x += nx * pen * ta;

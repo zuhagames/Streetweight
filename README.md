@@ -68,19 +68,40 @@ branch**, then **Branch: `main`**, folder **`/ (root)`**, and **Save**. A minute
 
 ## Game modes
 
-| Mode                    | What it is                                                                                                        |
-| ----------------------- | ----------------------------------------------------------------------------------------------------------------- |
-| **Story**               | Your brother is gone and both bridges are closed. Eleven chapters of a crime story, with choices that follow you. |
-| **Free mode**           | No missions, no hitmen, endless ammo. The island is yours to use as you like.                                     |
-| **Contract**            | Five tasks around town while a sniper and their partners hunt you.                                                |
-| **Modes → Motocross**   | Eight laps on the dirt track against five riders. Jumps, whoops and a double.                                     |
-| **Modes → Street race** | Two laps of the Coast Road on sport bikes against five riders.                                                    |
-| **Duels**               | Looks for another player for ten seconds. If nobody turns up, a bot takes the other side.                         |
-| **Play online**         | Joins the closest lobby with a free place.                                                                        |
-| **Private lobby**       | Share a 6-digit PIN with friends. Roam the island together or fight a duel, first to five rounds.                 |
+| Mode              | What it is                                                                                                        |
+| ----------------- | ----------------------------------------------------------------------------------------------------------------- |
+| **Story**         | Your brother is gone and both bridges are closed. Eleven chapters of a crime story, with choices that follow you. |
+| **Free mode**     | No missions, no hitmen, endless ammo. The island is yours to use as you like.                                     |
+| **Contract**      | Five tasks around town while a sniper and their partners hunt you.                                                |
+| **Modes**         | Races against five computer drivers. See [Race modes](#race-modes) below.                                         |
+| **Duels**         | Looks for another player for ten seconds. If nobody turns up, a bot takes the other side.                         |
+| **Play online**   | Joins the closest lobby with a free place.                                                                        |
+| **Private lobby** | Share a 6-digit PIN with friends. Roam the island together or fight a duel, first to five rounds.                 |
 
 The menu also has a **Player model** editor, a weapon **shop**, and **Settings** for sound, graphics, controls,
 gameplay and HUD.
+
+### Race modes
+
+**Modes** opens a page with a card for every race. Point at a card (or tap it once on a phone) to see your stats
+for that mode: races, wins, podiums, best finish, best race time, best lap, and your saved ghost. Takedown also
+shows your takedowns. Open a card to pick a vehicle before the start.
+
+| Mode              | Vehicles                                            | What it is                                                                                          |
+| ----------------- | --------------------------------------------------- | --------------------------------------------------------------------------------------------------- |
+| **Motocross**     | MX 450, Light Bee X, Ultra Bee                      | Eight laps on the dirt track. Jumps, whoops and a double.                                           |
+| **Street race**   | Sport 600, Naked 800                                | Two laps of the Coast Road on road bikes.                                                           |
+| **Supercar race** | Supercar, Brawler GT                                | Two laps of the Coast Road in supercars. A clean race: crashes only cost you time.                  |
+| **Takedown**      | Sedan, Taxi, Interceptor, Van, Supercar, Brawler GT | Two laps where contact is the point. Ram rivals into walls to wreck them, and they will try it too. |
+
+- **Vehicle picker:** each vehicle shows its top speed, acceleration, handling and weight. Pick a paint, and turn
+  your ghost on or off. The game remembers your choice for each mode.
+- **Ghost:** finish with a new best time and the run is saved. Next time a see-through copy of you rides along,
+  and the HUD shows how far ahead (green) or behind (red) of it you are.
+- **Takedown:** a rival you hit hard, or push into a wall, is wrecked and drops back. Takedowns, drifting and
+  air time fill the **boost** bar: hold **Shift** to use it. Wrecked cars come back on the track a little behind.
+- **R** puts you back on the track. After the finish you can race again, change the vehicle, or go back to the
+  modes page.
 
 ---
 
@@ -233,6 +254,7 @@ So **the order in `index.html` matters**. Roughly:
 | `60`    | Phone and tablet controls and layout                                                                                              |
 | `61`    | Day and night                                                                                                                     |
 | `62`    | Performance: culling, adaptive resolution, automatic preset                                                                       |
+| `63–64` | Race ghost (record and replay), the race modes page and the vehicle picker                                                        |
 
 ---
 

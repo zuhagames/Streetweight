@@ -5,6 +5,17 @@ finished and tested.
 
 ## Unreleased (dev)
 
+- **Race modes page:** Modes now opens a page with a card per race. Point at a card (or tap it once on a phone)
+  to see a table of your stats for it: races, wins, podiums, best finish, best race, best lap and your ghost.
+- **Vehicle picker:** before a race you pick a vehicle allowed in that mode (street → road bikes only, motocross →
+  dirt bikes, and so on), with its top speed, acceleration, handling and weight, a paint and the ghost switch.
+  After a race, **Change vehicle** opens it again without leaving the track.
+- **Race ghost:** a new best time saves your run, and the next race shows it as a see-through vehicle with a live
+  ahead/behind gap in the HUD.
+- **New mode: Supercar race.** Two laps of the Coast Road in supercars against five computer drivers.
+- **New mode: Takedown.** A race where you wreck rivals by ramming them or pushing them into walls. Takedowns,
+  drifts and jumps fill a boost bar (Shift). Rivals try to take you down too.
+- Races hide the gun HUD, and on phones the Fire, Aim and Guns buttons.
 - **GitHub Pages ready:** `.nojekyll` added, so Pages serves the game as-is. See README → How to play.
 - **Automatic checks:** every push and pull request to `main` and `dev` runs `tools/check.mjs` and Prettier on
   GitHub Actions. They check that every file in `index.html` exists with the exact case and that every game file

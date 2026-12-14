@@ -96,6 +96,7 @@ body.ui-open #mctl,body.mc-map #mctl{display:none}
 #mctl .sys .mb{position:static;width:auto;min-width:42px;height:38px;padding:0 10px;border-radius:19px;font-size:10px;flex-direction:row}
 #mctl .sys .mpb{display:none}
 body.mc-mp #mctl .sys .mpb{display:flex}
+body.mc-race #mctl .guns,body.mc-race #mctl .fire,body.mc-race #mctl .aimb{display:none!important}
 #mctl .skip{display:none;position:absolute;left:50%;bottom:calc(14px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);width:auto;height:44px;padding:0 20px;border-radius:22px;font-size:12px;pointer-events:auto}
 body.cs-hide #mctl .skip{display:flex}
 body.cs-hide #mctl>*:not(.skip){display:none!important}
@@ -238,7 +239,7 @@ body.mc-map #mmap{display:flex}
   const bRun = kb('', 'run', 'Run', 'ShiftLeft'); // a double tap dives (the game watches Shift)
   const bJump = kb('', 'jump', 'Jump', 'Space');
   const bReload = kb('', 'reload', 'Reload', 'KeyR');
-  const bAim = mkBtn('', 'aim', 'Aim', () => {
+  const bAim = mkBtn('aimb', 'aim', 'Aim', () => {
     mouseAim = !mouseAim;
     bAim.classList.toggle('lit', mouseAim);
   });
@@ -508,6 +509,7 @@ body.mc-map #mmap{display:flex}
     body.classList.toggle('mc-map', open);
     body.classList.toggle('mc-wheel', !!WH.open);
     body.classList.toggle('mc-mp', !!MPX.on);
+    body.classList.toggle('mc-race', !!(window.RACE && RACE.on)); // no guns in a race
     bShop.hidden = !(GMODE == 'duel' && DU.ph == 'buy'); // the only time the shop key does anything; elsewhere you buy in the shops
     if (open) {
       if (sid !== null || lid !== null) endStick();
@@ -519,7 +521,9 @@ body.mc-map #mmap{display:flex}
     setTxt(bGuns, WH.open ? 'Close' : 'Guns');
     if (drive) {
       setTxt(bExit, hintFor(L, 'KeyF') || 'Exit');
-      bStunt.hidden = !hintFor(L, 'ShiftLeft'); // "Superman in the air" is too long for a thumb button
+      const sh = hintFor(L, 'ShiftLeft');
+      bStunt.hidden = !sh;
+      setTxt(bStunt, sh == 'Boost' ? 'Boost' : 'Stunt'); // "Superman in the air" is too long for a thumb button
       bTrack.hidden = !hintFor(L, 'KeyR'); // "Back on the track"
       setTxt(bHand, 'Drift');
     } else {
