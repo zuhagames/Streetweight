@@ -5,6 +5,11 @@ finished and tested.
 
 ## Unreleased (dev)
 
+- **Arcade motorbike handling:** much more grip in corners and quicker steering. In the air A/D now steer the
+  bike (it turns together with its flight path, so it lands straight). Whips, tailwhips and barspins moved to
+  Shift + A / D (hold Stunt and steer on a phone). Small bumps no longer throw you off: flips only start on a real
+  jump, and only a landing on your head, sideways or from a huge drop crashes. Bumping into things throws the
+  rider only at higher speed.
 - **Online races in a private lobby:** the host picks Street race, Supercar race, Takedown or Motocross as the lobby
   mode. Every player picks a vehicle in the lobby (Change) and races it against the others; positions and results
   are shared live. Takedowns work between players. After the finish the host starts the next race.

@@ -1859,7 +1859,7 @@
       play('imp', clamp(hit * 0.035, 0.1, 0.6), c.p);
       if (c.mine) {
         trauma(clamp(hit * 0.05, 0.1, 0.7));
-        if (hit > 14) throwRider(c, hit);
+        if (hit > 18) throwRider(c, hit);
       }
     } // only a heavy hit throws the rider
   }
@@ -1887,7 +1887,7 @@
     const hop = sp.hop && key('Space') && !c.hopHeld;
     c.hopHeld = sp.hop ? key('Space') : 0;
     const st = key('KeyD') - key('KeyA');
-    c.steer += (st - c.steer) * Math.min(1, dt * 7);
+    c.steer += (st - c.steer) * Math.min(1, dt * 9);
     if (!mine && !c.bot && !c.air && Math.hypot(c.vx, c.vz) < 0.05 && Math.abs(c.u) < 0.05) {
       c.u = 0;
       c.pit *= 0.9;
@@ -1899,9 +1899,10 @@
       fz = Math.cos(c.yaw);
     if (!c.air) {
       let u = c.vx * fx + c.vz * fz;
-      const maxSt = lerp(0.55, 0.08, clamp(Math.abs(u) / 32, 0, 1)),
+      // arcade grip: tight turns at speed (the cap is the sideways acceleration the tyres hold, in m/s²)
+      const maxSt = lerp(0.62, 0.16, clamp(Math.abs(u) / 34, 0, 1)),
         lim =
-          ((c.bike == 'mx' ? 15 : 13) * (Math.abs(c.p.x - TRK.x) < 22 && Math.abs(c.p.z - TRK.z) < 31 ? 1.6 : 1)) /
+          ((c.bike == 'mx' ? 25 : 21) * (Math.abs(c.p.x - TRK.x) < 22 && Math.abs(c.p.z - TRK.z) < 31 ? 1.6 : 1)) /
           Math.max(Math.abs(u), 1);
       let yr =
         ((-c.steer * maxSt * u) / (sp.wb || 1.38)) *
@@ -1972,7 +1973,7 @@
       }
       // a gentle lean that builds up slowly: under half of the true cornering angle, at most about 20 degrees
       c.roll +=
-        ((mine || c.bot ? clamp(-Math.atan((c.u * c.yr) / 9.8) * 0.45, -0.34, 0.34) : 0) - c.roll) *
+        ((mine || c.bot ? clamp(-Math.atan((c.u * c.yr) / 9.8) * 0.45, -0.45, 0.45) : 0) - c.roll) *
         Math.min(1, dt * 3);
       c.trickT = 0;
       c.tw = c.bs = null;
@@ -2002,14 +2003,27 @@
         if (!key(k)) c.lock[k] = 0;
         return key(k) && !c.lock[k] ? 1 : 0;
       };
-      const pitchIn = air('KeyS') - air('KeyW'),
-        spinIn = 0; // in the air the bars do nothing: the bike keeps its heading
+      // flips only once the jump is a real one: a hop over a bump never tips the bike
+      const pitchIn = c.airT > 0.3 ? air('KeyS') - air('KeyW') : 0,
+        spinIn = 0;
       if (!shift) c.lock.Shift = 0;
-      c.trickT = shift && !c.lock.Shift ? c.trickT + dt : c.trickT > 0.35 ? ((c.didTrick = true), 0) : 0;
+      const trick = shift && !c.lock.Shift; // Shift held: A/D are tricks, not steering
+      // arcade air control: A/D turn the bike and its flight path together, so it lands straight
+      if (!trick) {
+        const ay = -c.steer * 2.1 * dt,
+          cs = Math.cos(ay),
+          sn = Math.sin(ay),
+          vx = c.vx;
+        c.yaw += ay;
+        c.vx = vx * cs + c.vz * sn;
+        c.vz = -vx * sn + c.vz * cs;
+      }
+      const tricking = c.tw || c.bs;
+      c.trickT = trick && !tricking ? c.trickT + dt : c.trickT > 0.35 ? ((c.didTrick = true), 0) : 0;
       if (sp.elec) {
-        // A and D: tailwhip and barspin on a scooter, whips to either side on a Sur-Ron
-        const a = air('KeyA'),
-          d = air('KeyD'),
+        // Shift + A / D: tailwhip and barspin on a scooter, whips to either side on a Sur-Ron
+        const a = trick && key('KeyA') ? 1 : 0,
+          d = trick && key('KeyD') ? 1 : 0,
           ea = a && !c.wasA,
           ed = d && !c.wasD;
         c.wasA = a;
@@ -2069,8 +2083,9 @@
     c.air = false;
     c.tp = Math.tan(gp);
     c.vy = 0;
-    const unfinished = [c.tw, c.bs].some(t => t && t.t < t.dur * 0.8); // landing in the middle of a trick
-    const bad = unfinished || Math.abs(off) > 1.3 || (spd > 10 && Math.abs(side) > 1.25) || down < -22; // a rough landing has to be really rough to throw the rider
+    const unfinished = [c.tw, c.bs].some(t => t && t.t < t.dur * 0.6); // landing in the middle of a trick
+    // arcade: only landing on the head, sideways or from a huge drop throws the rider; anything else is saved
+    const bad = unfinished || Math.abs(off) > 1.9 || (spd > 10 && Math.abs(side) > 1.6) || down < -26;
     if (bad) {
       c.pit = gp;
       if (mine) throwRider(c, Math.max(10, spd * 0.7));
@@ -2215,10 +2230,12 @@
     LOOKT = 0;
     say(
       sp.stand
-        ? sp.name + ' · Space: hop · In the air: A tailwhip, D barspin, Shift superman, W/S flip.'
+        ? sp.name +
+            ' · Space: hop · In the air: A/D steer, Shift+A tailwhip, Shift+D barspin, Shift superman, W/S flip.'
         : sp.elec
-          ? sp.name + ' · Space: hop · Shift: wheelie · In the air: A/D whip, Shift superman, W/S flip.'
-          : 'Shift: wheelie on the ground, superman in the air.  In the air: W/S flip.',
+          ? sp.name +
+            ' · Space: hop · Shift: wheelie · In the air: A/D steer, Shift+A/D whip, Shift superman, W/S flip.'
+          : 'Shift: wheelie on the ground, superman in the air.  In the air: A/D steer, W/S flip.',
       6
     );
     return true;
@@ -2320,7 +2337,7 @@
     c.cd = 0.3;
     play('imp', clamp(spd * 0.04, 0.1, 0.7), c.p);
     if (c.mine) {
-      if (spd > 13) throwRider(c, spd);
+      if (spd > 17) throwRider(c, spd);
     } else if (spd > (c.bot ? 11 : 6)) c.down = true;
   };
   const eng0 = engineUpdate;

@@ -71,7 +71,7 @@ function actList() {
     add('Steer', 'A', 'D');
     if (e) {
       add('Hop', 'SPACE');
-      add(c.bike == 'lbx' || c.bike == 'ultra' ? 'Whip in the air' : 'Tailwhip / barspin', 'A', 'D');
+      add(c.bike == 'lbx' || c.bike == 'ultra' ? 'Whip in the air' : 'Tailwhip / barspin', 'SHIFT+A', 'SHIFT+D');
     } else add('Handbrake', 'SPACE');
     add('Superman in the air', 'SHIFT');
     if (window.RACE && RACE.on) {
