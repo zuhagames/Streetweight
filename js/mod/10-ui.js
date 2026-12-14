@@ -663,7 +663,7 @@ function buildMain(o){
 }
 
 // version shown in the corner of the main menu
-const GAMEVER='Beta 2.3';
+const GAMEVER='Beta 2.4';
 // ---------- LOADING ----------
 function tipText(){return S.load&&S.load.tip!=null?S.load.tip:TIPS[S.tipI%TIPS.length]}
 function buildLoad(){

@@ -136,10 +136,12 @@ function stop(){
   document.body.classList.remove('sw-scenery');
   if(base){comp.render=base;base=null}
   if(fogSaved&&S.fog){S.fog.near=fogSaved.near;S.fog.far=fogSaved.far;S.fog.color.setHex(fogSaved.col);fogSaved=null}
-  if(fxPass&&fxPass.uniforms&&saved){fxPass.uniforms.far.value=saved.far;fxPass.uniforms.near.value=saved.near}
+  // the island keeps the long draw distance of the game, even when the tour started before the island was fully built
+  const far=Math.max(saved?saved.far:0,FAR);
+  if(fxPass&&fxPass.uniforms&&saved){fxPass.uniforms.far.value=far;fxPass.uniforms.near.value=saved.near}
   if(saved){
     C.position.copy(saved.pos);C.quaternion.copy(saved.quat);
-    C.fov=saved.fov;C.far=saved.far;C.updateProjectionMatrix();
+    C.fov=saved.fov;C.far=far;C.updateProjectionMatrix();
     sky.position.copy(saved.sky);
     sun.position.copy(saved.sun);sun.target.position.copy(saved.sunT);sun.target.updateMatrixWorld();
     R.domElement.style.opacity=saved.op;

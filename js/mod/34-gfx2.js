@@ -38,6 +38,8 @@ transformed=vec3(gb.x+q2.x+bend.x,hm.r-.045+y_*tall*(1.-.25*smoothstep(.75,.15,p
   mesh=new THREE.Mesh(g,m);mesh.frustumCulled=false;mesh.receiveShadow=true;mesh.castShadow=false;S.add(mesh);API.mesh=mesh}
  const API={setCount(n){if(n!=max||!mesh)try{make(n);max=n}catch(e){console.error('grass',e)}},step(){if(!mesh)return;mesh.visible=P.p.x<600;U.gC.value.set(C.position.x,C.position.z);U.gP.value.copy(P.inCar?new V(0,-99,0):P.p)},mesh:null};return API})();
 {const ar=aimSuns;aimSuns=function(){GRASS.step();ar()}}
+// the sky dome must stay inside the camera far plane: the short test-yard distance (900 m) would clip a 3.9 km dome and leave a black sky
+{const ar2=aimSuns;aimSuns=function(){ar2();const sk=Math.min(26,Math.max(1,C.far/170));if(Math.abs(sky.scale.x-sk)>.001)sky.scale.setScalar(sk)}}
 
 // ---- leaves move in the wind and let some sun through ----
 {const mm=makeMats;makeMats=function(){mm();for(const k of ['leaf','palm','grassc']){const m=IM[k],ob=m.onBeforeCompile;m.onBeforeCompile=q=>{ob(q);q.uniforms.gT=GFXU.t;q.vertexShader='uniform float gT;\n'+q.vertexShader.replace('#include <begin_vertex>','#include <begin_vertex>\n{float a=position.x*.6+position.z*.5;float k_='+(k=='grassc'?'.02':'.045')+';transformed.x+=(sin(gT*1.5+a)+.5*sin(gT*3.7+a*2.3+position.y*2.))*k_;transformed.z+=cos(gT*1.2+a*1.3)*k_*.7;transformed.y+=sin(gT*2.6+a*3.)*k_*.3;}');
