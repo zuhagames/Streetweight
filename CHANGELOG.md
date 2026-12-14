@@ -1,0 +1,64 @@
+# Changelog
+
+All notable changes to Streetweight. New work happens on the `dev` branch and lands on `main` when it is
+finished and tested.
+
+## Unreleased (dev)
+
+- **GitHub Pages ready:** `.nojekyll` added, so Pages serves the game as-is. See README → How to play.
+- **Automatic checks:** every push and pull request to `main` and `dev` runs `tools/check.mjs` and Prettier on
+  GitHub Actions. They check that every file in `index.html` exists with the exact case and that every game file
+  parses. They also check that the generated asset tables match `assets/` and that every asset path exists.
+  Run the same checks locally with `npm run check`.
+- **FPS counter** (Settings → Graphics → Show FPS counter): moved off the health bar. It now also shows the frame
+  time, the current preset and the render resolution the adaptive performance system is using.
+- `CHANGELOG.md` (this file).
+
+## Beta 2.5 (14 December 2026)
+
+- **Black terrain and houses fixed.** When the game is opened straight from disk (double-clicked `index.html`),
+  it now loads every texture and sound from an embedded copy (`js/data/assets-embedded.js`), because browsers
+  block local image files in WebGL. A texture that still fails to load shows neutral grey instead of black.
+- **Low-end PCs:**
+  - Weak machines start on the Performance preset only on the first run. A preset you pick yourself is kept.
+  - Performance, Potato and Esport drop normal maps.
+  - The TAA pass is skipped when TAA and AO are off.
+  - Adaptive render resolution, occlusion and frustum culling, and an automatic preset drop that only applies to
+    presets the game chose itself.
+- **Phones and tablets:**
+  - New touch controls: a floating joystick, and an arc of icon buttons around Fire (on foot) or Gas (in a
+    vehicle).
+  - Gas and brake pedals, and context buttons that appear only when they apply.
+  - HUD laid out for short landscape screens, and menus that scroll.
+  - Fixed the 3D view covering the minimap.
+- **Vehicle damage panel:** real top-down outlines of the car (with four wheels) and of the motorbike, instead of
+  boxes.
+- **Sound:** engine loops no longer throw an error after a slow frame.
+- **Code:**
+  - The project is split into `js/vendor`, `js/data` and `js/game` (62 files with descriptive names, in load
+    order), with assets in `assets/`.
+  - The game code is formatted with Prettier.
+  - `tools/build-assets.mjs` generates the asset tables.
+- Detailed README, `package.json` scripts and `.gitignore`.
+
+## Beta 2.4
+
+- Keep the sky dome inside the camera far plane, and restore the long island draw distance.
+
+## Beta 2.3
+
+- Weak-PC profile: a small machine starts on Performance, without shadows, bloom and ambient light, with fewer
+  parked cars and bikes and every 1024 texture at half size.
+- The island is built in steps, so the tab responds while it loads.
+
+## Beta 2.2
+
+- No longer one 42 MB HTML file. The page is small, the code is in `js/`, and textures, sounds and the gun preview
+  are real files.
+- Balanced is the default preset, and a very slow PC steps down one preset by itself.
+
+## Beta 2.1
+
+- Occlusion culling for cars and people, frustum culling, adaptive resolution.
+- A guard that stops bodies from staying in a T-pose.
+- The player model editor swaps the hero at once.

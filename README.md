@@ -8,6 +8,10 @@ streets, houses, shops, traffic, people and police. You can walk, sprint, take c
 motorbikes, race and play a story. It is built with plain JavaScript and [three.js](https://threejs.org/).
 There is no build step, no bundler and no server code, so you open `index.html` and play.
 
+**▶ Play in the browser: <https://zuhagames.github.io/Streetweight/>** (once GitHub Pages is on, see below)
+
+What changed between versions: [CHANGELOG.md](CHANGELOG.md).
+
 ---
 
 ## Contents
@@ -44,7 +48,14 @@ Any static file server works:
 python3 -m http.server 8080
 ```
 
-Then open <http://localhost:8080>. GitHub Pages also works as-is: point Pages at the branch and open the page.
+Then open <http://localhost:8080>.
+
+### Option 3: GitHub Pages (play from a link)
+
+The repository is ready for GitHub Pages: it is all static files, and `.nojekyll` tells Pages to serve them as they
+are. To turn it on (once), go to **Settings → Pages**. Under **Build and deployment**, pick **Source: Deploy from a
+branch**, then **Branch: `main`**, folder **`/ (root)`**, and **Save**. A minute later the game is live at
+`https://zuhagames.github.io/Streetweight/`, and every push to `main` updates it.
 
 ### Requirements
 
@@ -145,6 +156,12 @@ Shadows, bloom, ambient occlusion and motion blur can also be switched on their 
 - **Missing textures never go black.** If a texture fails to load, a neutral grey (or flat normal) stands in for
   it, and the console says why.
 
+### FPS counter
+
+**Settings → Graphics → Show FPS counter** shows the frame rate and frame time under your money. Below them are
+the preset in use and, when the adaptive system has lowered it, the render resolution (for example
+`performance · 85% res`). Include that line when you report a performance problem.
+
 ---
 
 ## Playing on a phone or tablet
@@ -223,6 +240,23 @@ So **the order in `index.html` matters**. Roughly:
 
 There is no build step for the game itself. Edit a file in `js/game/`, reload the page, and the change is live.
 
+### Branches
+
+- **`main`** is the finished, tested version. It is what GitHub Pages serves.
+- **`dev`** is where new versions are made. Work goes there first and is merged into `main` once it is ready.
+
+### Checks
+
+```bash
+npm run check
+```
+
+This runs `tools/check.mjs` and then Prettier in check mode. `tools/check.mjs` checks that every script in
+`index.html` exists with the exact letter case (GitHub Pages is case-sensitive) and that every game file parses.
+It also checks that the generated asset tables match `assets/` and that every asset path exists. GitHub Actions
+runs the same checks on every push and pull request to `main` and `dev` (`.github/workflows/check.yml`). A red
+cross next to a commit on GitHub means one of them failed.
+
 ### After changing anything in `assets/`
 
 The asset tables are generated. Run:
@@ -243,7 +277,7 @@ assets are ignored (`.prettierignore`).
 npx prettier --write js/game tools
 ```
 
-A `package.json` has the same commands as scripts: `npm run assets` and `npm run format`.
+A `package.json` has the same commands as scripts: `npm run assets`, `npm run format` and `npm run check`.
 
 ### Debugging tips
 

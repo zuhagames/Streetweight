@@ -641,11 +641,20 @@ function swCapture(code) {
 // ---------- FPS counter ----------
 let swFr = 0,
   swT0 = 0;
+// frames per second and the average frame time, then the preset and the render scale the adaptive
+// performance module is using right now (62-performance.js): what a player reports when the game stutters
 function swFpsLoop(t) {
   swFr++;
   if (t - swT0 >= 500) {
     const el = document.getElementById('sw-fps');
-    if (el && SWC.gfx.fps) el.textContent = Math.round((swFr * 1000) / (t - swT0)) + ' FPS';
+    if (el && SWC.gfx.fps) {
+      const fps = (swFr * 1000) / (t - swT0),
+        preset = typeof GQ != 'undefined' && GQ[SET.gfx] ? SET.gfx : '',
+        res = Math.round((window.renderScaleK || 1) * 100);
+      el.innerHTML =
+        `${Math.round(fps)} FPS <span>${(1000 / fps).toFixed(1)} ms</span>` +
+        `<small>${preset}${res < 100 ? ' · ' + res + '% res' : ''}</small>`;
+    }
     swFr = 0;
     swT0 = t;
   }
@@ -682,7 +691,9 @@ const SWCSS = `
 #ui-s-pause .swnote{color:#ffd27a}
 #ui-s-pause .swrow2{display:flex;justify-content:center;margin-top:10px}
 #ui-s-pause .swrow2 .btn{min-height:44px}
-#sw-fps{position:fixed;left:14px;top:12px;z-index:44;display:none;font:700 14px var(--sw-hd,sans-serif);letter-spacing:.6px;color:#f3eee2;text-shadow:0 1px 3px #000;pointer-events:none;font-variant-numeric:tabular-nums}
+#sw-fps{position:fixed;right:16px;top:calc(84px + env(safe-area-inset-top,0px));z-index:44;display:none;text-align:right;font:700 14px/1.25 var(--sw-hd,sans-serif);letter-spacing:.6px;color:#f3eee2;text-shadow:0 1px 3px #000;pointer-events:none;font-variant-numeric:tabular-nums}
+#sw-fps span{font-weight:400;opacity:.75}#sw-fps small{display:block;font:400 11px/1.3 var(--sw-tx,sans-serif);opacity:.7}
+body.is-mobile #sw-fps{right:auto;left:calc(12px + env(safe-area-inset-left,0px));top:calc(172px + env(safe-area-inset-top,0px));text-align:left;font-size:12px}
 body.sw-fps #sw-fps{display:block}
 body.sw-nomap #map{display:none!important}
 body.sw-nocross #cross{display:none!important}

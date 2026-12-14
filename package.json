@@ -7,9 +7,10 @@
     "assets": "node tools/build-assets.mjs",
     "format": "prettier --write js/game tools",
     "format:check": "prettier --check js/game tools",
-    "start": "python3 -m http.server 8080"
+    "start": "python3 -m http.server 8080",
+    "check": "node tools/check.mjs && prettier --check js/game tools"
   },
   "devDependencies": {
-    "prettier": "^3.8.1"
+    "prettier": "3.8.1"
   }
 }
