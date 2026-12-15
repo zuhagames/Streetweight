@@ -5,6 +5,9 @@ finished and tested.
 
 ## Unreleased (dev)
 
+- **Achievements and daily challenges:** 23 achievements and 3 daily challenges (new every local midnight) with
+  money and XP rewards, a corner toast, and a screen on the main menu or the J key. Graphics switch moved to
+  Shift+J. New file `js/game/71-achievements.js` and a shared event bus, `window.SWEV`.
 - **Mod shop and garages in the open world:** Island Customs on the Coast Road repaints vehicles (16 colours,
   gloss, metallic, matte or chrome), fits engine, brakes, tyres and armour upgrades in three stages each, and
   repairs damaged cars. Two garages (by the harbour and on the headland) keep up to six vehicles with their paint
