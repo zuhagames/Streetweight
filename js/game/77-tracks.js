@@ -261,7 +261,7 @@
   }
   // Bridge Sprint is held back until a real drive proves the finish across the deck (lead review): with it off the
   // closed west bridge is never touched
-  const BRIDGE = false;
+  const BRIDGE = /[?&]bridge=1/.test(location.search); // test on a real PC with ?bridge=1
   if (BRIDGE) RC.hooks.start.push(kind => bridgeOpen(kind == 'bridge'));
   // anywhere else (the story, free mode after a reload-less return) the bridge is closed again
   if (BRIDGE)
