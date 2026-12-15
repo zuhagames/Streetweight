@@ -2155,6 +2155,7 @@
     pop.style.display = 'block';
     popT = 3;
     MT.last = { cash, text };
+    if (MT.onStunt) MT.onStunt(cash, text); // later modules (a stunt run) score landed jumps here
     if (cash && typeof econ == 'function' && econ()) {
       MONEY += cash;
       saveGame();
