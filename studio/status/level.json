@@ -3,8 +3,8 @@
   "name": "Level Design Department",
   "who": "Atlas",
   "role": "Level designer",
-  "task": "New tracks: a hill circuit and a bridge time trial with best times",
-  "state": "working",
+  "task": "Hill Circuit merged. Bridge Sprint built, held back until proven",
+  "state": "done",
   "progress": 0,
   "items": [
     {
@@ -31,7 +31,13 @@
   "log": [],
   "order": 2,
   "branch": "studio/level",
-  "updated": "2026-12-15T08:54:13.976Z",
+  "updated": "2026-12-15T09:41:18.700Z",
   "agent": "Atlas",
-  "model": "sonnet"
+  "model": "sonnet",
+  "shipped": [
+    {
+      "t": "Hill Circuit",
+      "at": "2026-12-15T09:41:18.640Z"
+    }
+  ]
 }

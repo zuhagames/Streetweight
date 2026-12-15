@@ -1,5 +1,5 @@
 {
- "at": "2026-12-15T09:31:50.284Z",
+ "at": "2026-12-15T09:41:18.809Z",
  "founded": "2026-12-15T08:40:00Z",
  "prices": {
   "opus": [
@@ -27,21 +27,21 @@
  "people": {
   "lead": {
    "all": {
-    "input": 1736,
-    "output": 614824,
-    "cacheRead": 187472856,
-    "cacheWrite": 1825422,
-    "calls": 832,
-    "cost": 64.4,
+    "input": 1762,
+    "output": 621914,
+    "cacheRead": 192032800,
+    "cacheWrite": 1837269,
+    "calls": 843,
+    "cost": 65.55,
     "model": "opus"
    },
    "studio": {
-    "input": 394,
-    "output": 146153,
-    "cacheRead": 49708807,
-    "cacheWrite": 386346,
-    "calls": 184,
-    "cost": 15.96,
+    "input": 420,
+    "output": 153243,
+    "cacheRead": 54268751,
+    "cacheWrite": 398193,
+    "calls": 195,
+    "cost": 17.11,
     "model": "opus"
    }
   },
@@ -98,21 +98,21 @@
   },
   "level": {
    "all": {
-    "input": 132,
-    "output": 73108,
-    "cacheRead": 10031547,
-    "cacheWrite": 211162,
-    "calls": 66,
-    "cost": 2.26,
+    "input": 154,
+    "output": 85650,
+    "cacheRead": 12436661,
+    "cacheWrite": 227420,
+    "calls": 77,
+    "cost": 2.67,
     "model": "sonnet"
    },
    "studio": {
-    "input": 132,
-    "output": 73108,
-    "cacheRead": 10031547,
-    "cacheWrite": 211162,
-    "calls": 66,
-    "cost": 2.26,
+    "input": 154,
+    "output": 85650,
+    "cacheRead": 12436661,
+    "cacheWrite": 227420,
+    "calls": 77,
+    "cost": 2.67,
     "model": "sonnet"
    }
   },
@@ -160,21 +160,21 @@
  "models": {
   "opus": {
    "all": {
-    "input": 1736,
-    "output": 614824,
-    "cacheRead": 187472856,
-    "cacheWrite": 1825422,
-    "calls": 832,
-    "cost": 64.4,
+    "input": 1762,
+    "output": 621914,
+    "cacheRead": 192032800,
+    "cacheWrite": 1837269,
+    "calls": 843,
+    "cost": 65.55,
     "model": "opus"
    },
    "studio": {
-    "input": 394,
-    "output": 146153,
-    "cacheRead": 49708807,
-    "cacheWrite": 386346,
-    "calls": 184,
-    "cost": 15.96,
+    "input": 420,
+    "output": 153243,
+    "cacheRead": 54268751,
+    "cacheWrite": 398193,
+    "calls": 195,
+    "cost": 17.11,
     "model": "opus"
    }
   },
@@ -191,21 +191,21 @@
   },
   "sonnet": {
    "all": {
-    "input": 510,
-    "output": 208770,
-    "cacheRead": 29643916,
-    "cacheWrite": 811216,
-    "calls": 254,
-    "cost": 7.08,
+    "input": 532,
+    "output": 221312,
+    "cacheRead": 32049030,
+    "cacheWrite": 827474,
+    "calls": 265,
+    "cost": 7.49,
     "model": "sonnet"
    },
    "studio": {
-    "input": 510,
-    "output": 208770,
-    "cacheRead": 29643916,
-    "cacheWrite": 811216,
-    "calls": 254,
-    "cost": 7.08,
+    "input": 532,
+    "output": 221312,
+    "cacheRead": 32049030,
+    "cacheWrite": 827474,
+    "calls": 265,
+    "cost": 7.49,
     "model": "sonnet"
    }
   }
@@ -563,12 +563,48 @@
    "tokens": 41702067
   },
   {
-   "h": "",
-   "t": "2026-12-15T09:31:01.232Z",
-   "s": "Work in progress",
+   "h": "dcc17a1",
+   "t": "2026-12-15T09:31:51.000Z",
+   "s": "Studio board: Gameplay shipped Stunt Run",
+   "merge": false,
    "dept": "lead",
    "cost": 0.3,
-   "tokens": 1224251,
+   "tokens": 1224251
+  },
+  {
+   "h": "17625e6",
+   "t": "2026-12-15T09:32:23.000Z",
+   "s": "Studio plan: Freebuff as a department",
+   "merge": false,
+   "dept": "lead",
+   "cost": 0.1,
+   "tokens": 410000
+  },
+  {
+   "h": "6040419",
+   "t": "2026-12-15T09:39:30.000Z",
+   "s": "Add Hill Circuit and Bridge Sprint race modes",
+   "merge": false,
+   "dept": "level",
+   "cost": 2.63,
+   "tokens": 12520986
+  },
+  {
+   "h": "1817fa6",
+   "t": "2026-12-15T09:41:18.000Z",
+   "s": "Merge Level Design department: Hill Circuit (Bridge Sprint held back)",
+   "merge": true,
+   "dept": "lead",
+   "cost": 0.94,
+   "tokens": 3745491
+  },
+  {
+   "h": "",
+   "t": "2026-12-15T09:41:18.425Z",
+   "s": "Work in progress",
+   "dept": "lead",
+   "cost": 0.11,
+   "tokens": 423416,
    "open": true
   },
   {
@@ -591,11 +627,11 @@
   },
   {
    "h": "",
-   "t": "2026-12-15T08:46:56.964Z",
+   "t": "2026-12-15T09:39:41.614Z",
    "s": "Work in progress",
    "dept": "level",
-   "cost": 2.26,
-   "tokens": 10315949,
+   "cost": 0.04,
+   "tokens": 228899,
    "open": true
   },
   {
