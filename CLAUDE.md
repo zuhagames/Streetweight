@@ -6,6 +6,19 @@ the same team, departments, advisor briefs, board and spending reports. The
 owner and manager is the repository owner. Treat this as serious, professional
 studio work: Zuha Games aims to be the next big studio.
 
+## Budget for every update (strict)
+
+- Before any work on a new update starts, the lead asks the CEO what budget in
+  dollars the update gets. No work starts without an answer.
+- The lead picks the features so the whole update fits the budget (estimate
+  from past costs on the board's "What each piece of work cost"), shows the CEO
+  the list with an estimate per feature, and starts only after the CEO agrees.
+- Record it: `node tools/studio.mjs budget <usd> <update name>`. Check with
+  `node tools/studio.mjs budget` after every larger step. At 80% wrap up; at
+  100% stop, commit what works and report to the CEO. Never go over budget.
+- Save tokens to fit: cheaper departments for routine work, short precise
+  briefs, no needless exploring or re-testing.
+
 ## Team
 
 - **CEO:** the repository owner. Gives the orders; the lead passes them on to

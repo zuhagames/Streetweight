@@ -1,5 +1,5 @@
 {
- "at": "2026-12-15T10:11:54.493Z",
+ "at": "2026-12-15T10:15:08.601Z",
  "founded": "2026-12-15T08:40:00Z",
  "prices": {
   "opus": [
@@ -27,32 +27,41 @@
  "people": {
   "lead": {
    "all": {
-    "input": 1810,
-    "output": 634921,
-    "cacheRead": 198629354,
-    "cacheWrite": 1904434,
-    "calls": 860,
-    "cost": 67.67,
+    "input": 1840,
+    "output": 643165,
+    "cacheRead": 200058395,
+    "cacheWrite": 1922451,
+    "calls": 872,
+    "cost": 68.26,
     "model": "opus"
    },
    "studio": {
-    "input": 468,
-    "output": 166250,
-    "cacheRead": 60865305,
-    "cacheWrite": 465358,
-    "calls": 212,
-    "cost": 19.22,
+    "input": 498,
+    "output": 174494,
+    "cacheRead": 62294346,
+    "cacheWrite": 483375,
+    "calls": 224,
+    "cost": 19.82,
     "model": "opus"
    }
   },
   "helpers": {
    "all": {
-    "input": 632,
-    "output": 317412,
-    "cacheRead": 39100617,
-    "cacheWrite": 2750793,
-    "calls": 316,
+    "input": 636,
+    "output": 317894,
+    "cacheRead": 39104916,
+    "cacheWrite": 2757207,
+    "calls": 318,
     "cost": 0.89,
+    "model": "haiku"
+   },
+   "studio": {
+    "input": 4,
+    "output": 482,
+    "cacheRead": 4299,
+    "cacheWrite": 6414,
+    "calls": 2,
+    "cost": 0,
     "model": "haiku"
    }
   },
@@ -160,32 +169,41 @@
  "models": {
   "opus": {
    "all": {
-    "input": 1810,
-    "output": 634921,
-    "cacheRead": 198629354,
-    "cacheWrite": 1904434,
-    "calls": 860,
-    "cost": 67.67,
+    "input": 1840,
+    "output": 643165,
+    "cacheRead": 200058395,
+    "cacheWrite": 1922451,
+    "calls": 872,
+    "cost": 68.26,
     "model": "opus"
    },
    "studio": {
-    "input": 468,
-    "output": 166250,
-    "cacheRead": 60865305,
-    "cacheWrite": 465358,
-    "calls": 212,
-    "cost": 19.22,
+    "input": 498,
+    "output": 174494,
+    "cacheRead": 62294346,
+    "cacheWrite": 483375,
+    "calls": 224,
+    "cost": 19.82,
     "model": "opus"
    }
   },
   "haiku": {
    "all": {
-    "input": 632,
-    "output": 317412,
-    "cacheRead": 39100617,
-    "cacheWrite": 2750793,
-    "calls": 316,
+    "input": 636,
+    "output": 317894,
+    "cacheRead": 39104916,
+    "cacheWrite": 2757207,
+    "calls": 318,
     "cost": 0.89,
+    "model": "haiku"
+   },
+   "studio": {
+    "input": 4,
+    "output": 482,
+    "cacheRead": 4299,
+    "cacheWrite": 6414,
+    "calls": 2,
+    "cost": 0,
     "model": "haiku"
    }
   },
@@ -617,12 +635,30 @@
    "tokens": 1717802
   },
   {
+   "h": "6d78578",
+   "t": "2026-12-15T10:12:14.000Z",
+   "s": "Studio: one spending ledger per chat, Every chat table, Stop hook",
+   "merge": false,
+   "dept": "lead",
+   "cost": 1.44,
+   "tokens": 3599968
+  },
+  {
+   "h": "f14c6cc",
+   "t": "2026-12-15T10:12:56.000Z",
+   "s": "Studio: first letter to Freebuff",
+   "merge": false,
+   "dept": "lead",
+   "cost": 0.13,
+   "tokens": 369000
+  },
+  {
    "h": "",
-   "t": "2026-12-15T10:03:42.270Z",
+   "t": "2026-12-15T10:12:56.065Z",
    "s": "Work in progress",
    "dept": "lead",
-   "cost": 1.3,
-   "tokens": 3256535,
+   "cost": 0.32,
+   "tokens": 754098,
    "open": true
   },
   {

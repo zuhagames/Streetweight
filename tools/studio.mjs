@@ -421,6 +421,22 @@ if (cmd === 'set') {
   o.log.unshift({ t: now(), m: rest.join(' ') });
   o.log = o.log.slice(0, 40);
   save(o);
+} else if (cmd === 'budget') {
+  // budget <usd> <update name>: start an update with a hard dollar limit; budget: show what is left
+  const B = join(ROOT, 'studio', 'budget.json'),
+    spent = () => ledgers().total.cost;
+  if (dept) {
+    const b = { update: rest.join(' ') || 'update', limit: +dept, startCost: spent(), at: now() };
+    writeFileSync(B, JSON.stringify(b, null, 1) + '\n');
+    console.log('budget $' + b.limit + ' for ' + b.update);
+  } else if (existsSync(B)) {
+    const b = JSON.parse(readFileSync(B, 'utf8')),
+      used = Math.round((spent() - b.startCost) * 100) / 100,
+      warn = used >= b.limit ? ' - OVER BUDGET, stop' : used >= b.limit * 0.8 ? ' - 80% used, wrap up' : '';
+    console.log(
+      b.update + ': $' + used + ' of $' + b.limit + ' used, $' + (b.limit - used).toFixed(2) + ' left' + warn
+    );
+  } else console.log('no budget set');
 } else if (cmd === 'usage') {
   // which chat: the Stop hook passes its transcript on stdin; by hand it is this session (or --session <id>)
   const opt = k => {
