@@ -374,3 +374,7 @@ node tools/studio.mjs snapshot
 - The code was vibecoded with AI assistants, for fun.
 
 If you own an asset in this repository and want it credited differently or removed, please open an issue.
+
+## Gamepad and install
+
+Plug in an Xbox or PlayStation pad: left stick moves, right stick looks, RT shoots or accelerates, LT aims or brakes, A jumps (handbrake in a car), B crouches (leaves the car), X interacts, Y enters or exits a car, LB holds the weapon wheel, RB cycles weapons, D-pad picks slots 1-4, Start pauses. In menus use the D-pad or left stick, A to click and B to go back. On https the game can be installed as an app and then works offline; add `?nosw` to the address to turn the service worker off while developing.
