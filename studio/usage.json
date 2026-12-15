@@ -1,0 +1,213 @@
+{
+ "at": "2026-12-15T08:58:28.663Z",
+ "founded": "2026-12-15T08:40:00Z",
+ "prices": {
+  "opus": [
+   4,
+   20,
+   0.2,
+   5,
+   8
+  ],
+  "sonnet": [
+   2,
+   10,
+   0.1,
+   2.5,
+   4
+  ],
+  "haiku": [
+   0.1,
+   0.5,
+   0.01,
+   0.125,
+   0.2
+  ]
+ },
+ "people": {
+  "lead": {
+   "all": {
+    "input": 1534,
+    "output": 564641,
+    "cacheRead": 156035023,
+    "cacheWrite": 1699701,
+    "calls": 740,
+    "cost": 56.1,
+    "model": "opus"
+   },
+   "studio": {
+    "input": 192,
+    "output": 95970,
+    "cacheRead": 18270974,
+    "cacheWrite": 260625,
+    "calls": 92,
+    "cost": 7.66,
+    "model": "opus"
+   }
+  },
+  "helpers": {
+   "all": {
+    "input": 632,
+    "output": 317412,
+    "cacheRead": 39100617,
+    "cacheWrite": 2750793,
+    "calls": 316,
+    "cost": 0.89,
+    "model": "haiku"
+   }
+  },
+  "platform": {
+   "all": {
+    "input": 50,
+    "output": 20146,
+    "cacheRead": 1981700,
+    "cacheWrite": 100333,
+    "calls": 25,
+    "cost": 0.65,
+    "model": "sonnet"
+   },
+   "studio": {
+    "input": 50,
+    "output": 20146,
+    "cacheRead": 1981700,
+    "cacheWrite": 100333,
+    "calls": 25,
+    "cost": 0.65,
+    "model": "sonnet"
+   }
+  },
+  "graphics": {
+   "all": {
+    "input": 50,
+    "output": 23264,
+    "cacheRead": 2098228,
+    "cacheWrite": 113416,
+    "calls": 24,
+    "cost": 0.73,
+    "model": "sonnet"
+   },
+   "studio": {
+    "input": 50,
+    "output": 23264,
+    "cacheRead": 2098228,
+    "cacheWrite": 113416,
+    "calls": 24,
+    "cost": 0.73,
+    "model": "sonnet"
+   }
+  },
+  "level": {
+   "all": {
+    "input": 74,
+    "output": 52385,
+    "cacheRead": 4459857,
+    "cacheWrite": 168176,
+    "calls": 37,
+    "cost": 1.39,
+    "model": "sonnet"
+   },
+   "studio": {
+    "input": 74,
+    "output": 52385,
+    "cacheRead": 4459857,
+    "cacheWrite": 168176,
+    "calls": 37,
+    "cost": 1.39,
+    "model": "sonnet"
+   }
+  },
+  "gameplay": {
+   "all": {
+    "input": 62,
+    "output": 30000,
+    "cacheRead": 2685326,
+    "cacheWrite": 113733,
+    "calls": 31,
+    "cost": 0.85,
+    "model": "sonnet"
+   },
+   "studio": {
+    "input": 62,
+    "output": 30000,
+    "cacheRead": 2685326,
+    "cacheWrite": 113733,
+    "calls": 31,
+    "cost": 0.85,
+    "model": "sonnet"
+   }
+  },
+  "ui": {
+   "all": {
+    "input": 74,
+    "output": 12877,
+    "cacheRead": 3317984,
+    "cacheWrite": 122585,
+    "calls": 37,
+    "cost": 0.77,
+    "model": "sonnet"
+   },
+   "studio": {
+    "input": 74,
+    "output": 12877,
+    "cacheRead": 3317984,
+    "cacheWrite": 122585,
+    "calls": 37,
+    "cost": 0.77,
+    "model": "sonnet"
+   }
+  }
+ },
+ "models": {
+  "opus": {
+   "all": {
+    "input": 1534,
+    "output": 564641,
+    "cacheRead": 156035023,
+    "cacheWrite": 1699701,
+    "calls": 740,
+    "cost": 56.1,
+    "model": "opus"
+   },
+   "studio": {
+    "input": 192,
+    "output": 95970,
+    "cacheRead": 18270974,
+    "cacheWrite": 260625,
+    "calls": 92,
+    "cost": 7.66,
+    "model": "opus"
+   }
+  },
+  "haiku": {
+   "all": {
+    "input": 632,
+    "output": 317412,
+    "cacheRead": 39100617,
+    "cacheWrite": 2750793,
+    "calls": 316,
+    "cost": 0.89,
+    "model": "haiku"
+   }
+  },
+  "sonnet": {
+   "all": {
+    "input": 310,
+    "output": 138672,
+    "cacheRead": 14543095,
+    "cacheWrite": 618243,
+    "calls": 154,
+    "cost": 4.39,
+    "model": "sonnet"
+   },
+   "studio": {
+    "input": 310,
+    "output": 138672,
+    "cacheRead": 14543095,
+    "cacheWrite": 618243,
+    "calls": 154,
+    "cost": 4.39,
+    "model": "sonnet"
+   }
+  }
+ }
+}

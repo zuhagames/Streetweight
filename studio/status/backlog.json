@@ -1,7 +1,7 @@
 {
   "dept": "backlog",
   "name": "Production backlog",
-  "who": "next wave",
+  "who": "Next wave",
   "role": "planned after this wave",
   "task": "Modes and features waiting for a free department",
   "state": "planned",
@@ -42,5 +42,6 @@
   ],
   "log": [],
   "order": 9,
-  "updated": "2026-12-15T08:44:12.267Z"
+  "updated": "2026-12-15T08:54:16.458Z",
+  "agent": ""
 }

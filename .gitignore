@@ -3,3 +3,5 @@ node_modules/
 Thumbs.db
 *.log
 studio/board.html
+studio/owner.json
+studio/agents.json

@@ -1,8 +1,8 @@
 {
   "dept": "graphics",
   "name": "Graphics Department",
-  "who": "Pixel · sonnet agent",
-  "role": "graphics programmer",
+  "who": "Pixel",
+  "role": "Graphics programmer",
   "task": "Photo mode: free camera, hidden HUD, filters, save a screenshot",
   "state": "working",
   "progress": 0,
@@ -20,8 +20,15 @@
       "done": false
     }
   ],
-  "log": [],
+  "log": [
+    {
+      "t": "2026-12-15T08:48:51.808Z",
+      "m": "Wrote 70-photo-mode.js, wired into index.html, starting tests"
+    }
+  ],
   "order": 1,
   "branch": "studio/graphics",
-  "updated": "2026-12-15T08:46:59.034Z"
+  "updated": "2026-12-15T08:54:13.838Z",
+  "agent": "Pixel",
+  "model": "sonnet"
 }

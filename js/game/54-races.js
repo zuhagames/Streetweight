@@ -8,7 +8,11 @@
 //   RACE.hooks.start / tick / finish   the ghost of your best race (63-race-ghost.js)
 //   RACE.CFG, RACE.RIDES, RACE.stats   the modes screen and the vehicle picker (64-race-menu.js)
 (() => {
-  const RC = (window.RACE = { on: false, kind: null, hooks: { start: [], tick: [], finish: [], wrecked: [] } });
+  const RC = (window.RACE = {
+    on: false,
+    kind: null,
+    hooks: { start: [], tick: [], finish: [], wrecked: [], leave: [] },
+  });
   const fire = (h, ...a) => {
     for (const f of RC.hooks[h])
       try {
@@ -358,6 +362,7 @@
   }
   const paths = {};
   const pathOf = track => paths[track] || (paths[track] = track == 'mx' ? mxPath() : streetPath());
+  RC.pathOf = pathOf; // the world hub (68-world-races.js) puts its start points beside these lines
 
   // ---------- screen ----------
   let hud_ = null,
@@ -798,6 +803,8 @@
       };
     // online the lobby decides what comes next (65-race-online.js)
     if (RC.net && RC.net.buttons) RC.net.buttons(btn);
+    else if (RC.world)
+      RC.world.buttons(btn); // started on the island: back to the city (68-world-races.js)
     else {
       const again = btn('Race again', 'go', () => RC.start(RC.kind));
       if (window.RACEMENU) btn('Change vehicle', '', () => RACEMENU.picker(RC.kind, { inRace: true }));
@@ -832,6 +839,18 @@
       })
     );
   }
+  // leave a race for good: the end screen, the HUD and every race vehicle go (the world hub uses it)
+  RC.leave = () => {
+    if (end) {
+      end.remove();
+      end = null;
+    }
+    if (hud_) hud_.style.display = 'none';
+    if (big) big.textContent = '';
+    for (const c of RC.riders || []) dropRide(c);
+    Object.assign(RC, { on: false, over: false, riders: null, made: null, cleared: false, me: null });
+    fire('leave');
+  };
   RC.refreshEnd = () => {
     if (RC.over && end) fillList(order());
   };

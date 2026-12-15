@@ -1,23 +1,23 @@
 {
   "dept": "lead",
   "name": "Lead · Technical direction",
-  "who": "Claude · opus (lead programmer)",
-  "role": "does the hardest work itself, assigns, reviews, merges",
+  "who": "Claude",
+  "role": "Lead programmer",
   "task": "World hub: activities start where they are on the island, one profile for all modes",
   "state": "working",
-  "progress": 0,
+  "progress": 75,
   "items": [
     {
       "t": "Race starts on the island (drive in, press F)",
-      "done": false
+      "done": true
     },
     {
       "t": "Activity markers on the map",
-      "done": false
+      "done": true
     },
     {
       "t": "Player profile: one level and XP for every mode",
-      "done": false
+      "done": true
     },
     {
       "t": "Review and merge the departments' branches",
@@ -26,11 +26,35 @@
   ],
   "log": [
     {
+      "t": "2026-12-15T09:00:33.219Z",
+      "m": "World races and player level done and tested: start point, picker, race, Back to the city, $1500 prize, LV 2."
+    },
+    {
+      "t": "2026-12-15T08:48:14.681Z",
+      "m": "Board published for the owner. Starting the hub core: races start on the island."
+    },
+    {
       "t": "2026-12-15T08:46:07.023Z",
       "m": "Studio founded. 5 departments set up, each in its own worktree on branch studio/<dept>."
     }
   ],
   "order": 0,
   "branch": "dev",
-  "updated": "2026-12-15T08:46:07.023Z"
+  "updated": "2026-12-15T09:00:33.664Z",
+  "agent": "Claude",
+  "model": "opus",
+  "shipped": [
+    {
+      "t": "Studio office board with spending",
+      "at": "2026-12-15T09:00:33.659Z"
+    },
+    {
+      "t": "Player level and XP",
+      "at": "2026-12-15T09:00:33.494Z"
+    },
+    {
+      "t": "Races start on the island",
+      "at": "2026-12-15T09:00:33.399Z"
+    }
+  ]
 }

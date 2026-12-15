@@ -1,8 +1,8 @@
 {
   "dept": "level",
   "name": "Level Design Department",
-  "who": "Atlas · sonnet agent",
-  "role": "level designer",
+  "who": "Atlas",
+  "role": "Level designer",
   "task": "New tracks: a hill circuit and a bridge time trial with best times",
   "state": "working",
   "progress": 0,
@@ -31,5 +31,7 @@
   "log": [],
   "order": 2,
   "branch": "studio/level",
-  "updated": "2026-12-15T08:46:59.713Z"
+  "updated": "2026-12-15T08:54:13.976Z",
+  "agent": "Atlas",
+  "model": "sonnet"
 }

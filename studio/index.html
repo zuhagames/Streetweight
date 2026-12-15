@@ -4,94 +4,273 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Zuha Games · Studio board</title>
-<meta name="claude:search" content="A studio board for the Zuha Games game studio making Streetweight. One card per department shows its current task, checklist, progress bar, diary and commits waiting for review. Dark theme, like a production tracker or kanban overview.">
+<meta name="claude:search" content="The digital office of the Zuha Games game studio making Streetweight. A floor plan shows every department room with its people at their desks, what each one works on and whether they are busy, followed by studio statistics, token spending and its dollar cost per person and model, a leaderboard of the best performers with awards, the team roster and each department's checklist and diary. Dark night-office look, like a live studio or kanban overview.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,500..900&display=swap" rel="stylesheet">
 <style>
-:root{--ink:#0e1418;--panel:#151d23;--line:#25313a;--bone:#f1ece0;--mist:#93a1ab;--ochre:#f2b84b;--green:#6fcf97;--blue:#6fc2e8;--coral:#ff8a75;--violet:#b79cff}
-*{box-sizing:border-box}
-body{margin:0;background:var(--ink);color:var(--bone);font:15px/1.45 system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
-header{display:flex;align-items:flex-end;justify-content:space-between;gap:24px;flex-wrap:wrap;padding:28px clamp(16px,4vw,48px) 18px;border-bottom:1px solid var(--line)}
-.brand{display:flex;align-items:center;gap:16px}
-.logo{width:52px;height:52px;display:grid;place-items:center;background:var(--ochre);color:var(--ink);font:900 30px/1 system-ui;letter-spacing:-1px}
-h1{margin:0;font:800 30px/1.05 system-ui;letter-spacing:.5px;text-transform:uppercase}
-h1 small{display:block;font:600 13px system-ui;letter-spacing:.12em;color:var(--mist);margin-top:4px}
-.owner{text-align:right;color:var(--mist);font-size:13px}
-.owner b{display:block;color:var(--bone);font-size:15px}
-main{padding:22px clamp(16px,4vw,48px) 48px}
-.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin-bottom:22px}
-.kpi{background:var(--panel);border:1px solid var(--line);padding:14px 16px}
-.kpi b{display:block;font:800 30px/1 system-ui;font-variant-numeric:tabular-nums}
+:root{color-scheme:dark;--bg:#0c1115;--floor:#141b21;--panel:#161e25;--line:#26323c;--bone:#f1ece0;--mist:#8fa0ab;--ochre:#f2b84b;--ok:#6fcf97;--bad:#ff6b5e;--hd:'Archivo',system-ui,sans-serif}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--bone);font:15px/1.5 system-ui,-apple-system,'Segoe UI',sans-serif;overflow-x:clip}
+header{display:flex;flex-wrap:wrap;gap:16px;align-items:center;justify-content:space-between;padding:20px clamp(16px,4vw,44px);border-bottom:1px solid var(--line);background:#0f161b}
+.brand{display:flex;gap:14px;align-items:center}
+.logo{width:50px;height:50px;display:grid;place-items:center;background:var(--ochre);color:#14181a;font:900 22px/1 var(--hd);font-stretch:112%}
+h1{margin:0;font:900 30px/1.05 var(--hd);font-stretch:118%;letter-spacing:.5px}
+h1 small{display:block;font:600 13px/1.4 system-ui;color:var(--mist);letter-spacing:0;margin-top:3px}
+.owner{text-align:right;font-size:13px;color:var(--mist)}
+.owner b{display:block;color:var(--bone);font:800 17px/1.3 var(--hd)}
+.live{display:inline-flex;align-items:center;gap:6px}.live i{width:8px;height:8px;border-radius:50%;background:var(--ok);animation:pulse 2s infinite}
+main{padding:22px clamp(16px,4vw,44px) 10px;max-width:1500px;margin:0 auto}
+h2{font:800 20px/1.1 var(--hd);font-stretch:112%;margin:30px 0 12px;display:flex;align-items:baseline;gap:12px;flex-wrap:wrap}
+h2 span{font:500 13px system-ui;color:var(--mist)}
+.floor{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border:6px solid #2b3842;background:#2b3842;border-radius:4px}
+.room{position:relative;min-height:236px;padding:12px 12px 14px;background-color:var(--floor);background-image:linear-gradient(rgba(255,255,255,.025) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.025) 1px,transparent 1px);background-size:28px 28px;border:3px solid #2b3842;display:flex;flex-direction:column}
+.room .rn{display:flex;justify-content:space-between;gap:8px;align-items:center;font:800 12px/1.2 var(--hd);font-stretch:110%;letter-spacing:.06em;text-transform:uppercase;color:var(--c)}
+.room .rn em{font:600 11px system-ui;letter-spacing:0;text-transform:none;color:var(--mist);font-style:normal;text-align:right}
+.room.wide{grid-column:1/-1;min-height:0}
+.room.own{background-color:#1a1813}
+.room.meet{background-color:#121a1f}
+.desks{flex:1;display:flex;flex-wrap:wrap;gap:12px;align-items:flex-end;justify-content:center;padding-top:8px}
+.desk{position:relative;width:150px;display:flex;flex-direction:column;align-items:center}
+.bub{position:relative;margin-bottom:10px;max-width:190px;background:var(--bone);color:#14181a;font:600 12px/1.35 system-ui;padding:6px 9px;border-radius:9px;text-align:center}
+.bub::after{content:'';position:absolute;left:50%;bottom:-6px;transform:translateX(-50%);border:6px solid transparent;border-bottom:0;border-top-color:var(--bone)}
+.idle .bub,.planned .bub{background:#2a353e;color:var(--mist)}.idle .bub::after,.planned .bub::after{border-top-color:#2a353e}
+.av{width:46px;height:46px;border-radius:50%;display:grid;place-items:center;font:900 16px/1 var(--hd);background:var(--c);color:#14181a;border:3px solid var(--bg);box-shadow:0 0 0 3px var(--ring,#3a4752);z-index:1}
+.working .av,.testing .av{--ring:var(--ok);animation:bob 1.6s ease-in-out infinite}
+.review .av{--ring:var(--ochre)}.done .av{--ring:var(--ok)}.blocked .av{--ring:var(--bad)}
+.idle .av,.planned .av{filter:saturate(.25) brightness(.7)}
+.tbl{position:relative;margin-top:-8px;width:120px;height:42px;background:#5a4636;border-radius:3px;box-shadow:inset 0 -6px 0 #4a3a2d}
+.mon{position:absolute;left:50%;top:-20px;transform:translateX(-50%);width:54px;height:30px;background:#0a0f12;border:3px solid #3c4852;border-radius:3px;overflow:hidden}
+.working .mon i,.testing .mon i{position:absolute;left:4px;right:10px;height:2px;background:var(--c);animation:code 2.4s linear infinite}
+.mon i:nth-child(2){animation-delay:-.6s!important;right:20px!important}.mon i:nth-child(3){animation-delay:-1.2s!important;right:6px!important}.mon i:nth-child(4){animation-delay:-1.8s!important;right:26px!important}
+.review .mon{background:#2c2410}.done .mon{background:#10261b}
+.nt{margin-top:7px;text-align:center;font:800 13px/1.2 var(--hd)}
+.nt small{display:block;font:600 11px system-ui;color:var(--mist)}
+.chip{display:inline-block;margin-top:3px;padding:1px 6px;border:1px solid var(--line);font:700 10px/1.5 system-ui;letter-spacing:.04em;color:var(--mist);text-transform:uppercase}
+.chip.opus{color:#ffd27a;border-color:#6b5320}.chip.sonnet{color:#b9d8ff;border-color:#2e4a6b}.chip.haiku{color:#a8e7c2;border-color:#2d5a41}.chip.human{color:#f1ece0;border-color:#6b5f4d}
+.st{font:800 10px/1 system-ui;letter-spacing:.08em;text-transform:uppercase;padding:4px 6px;border:1px solid currentColor;white-space:nowrap}
+.st.working,.st.testing{color:var(--ok)}.st.review{color:var(--ochre)}.st.done{color:var(--ok);background:rgba(111,207,151,.12)}.st.blocked{color:var(--bad)}.st.planned,.st.idle{color:var(--mist)}
+.board{flex:1;margin-top:8px;background:#e9e6dc;color:#1c2226;padding:10px 12px;border:4px solid #8d949a;font:600 12px/1.5 system-ui}
+.board b{display:block;font:800 13px var(--hd);margin-bottom:4px}
+.board div{display:flex;gap:6px}.board div::before{content:'';flex:none;width:7px;height:7px;margin-top:5px;border:1.5px solid #1c2226}
+.board .ok::before{background:#1c2226}
+.qa .desk{width:112px}.qa .tbl{width:92px;height:34px}.qa .bub{font-size:11px;max-width:120px}
+.plant{position:absolute;right:12px;bottom:12px;width:22px;height:22px;border-radius:50%;background:#2f6b45;box-shadow:6px -6px 0 -2px #3c8456,-6px -4px 0 -3px #2a5c3b}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px}
+.kpi{background:var(--panel);border:1px solid var(--line);padding:12px 14px}
+.kpi b{display:block;font:900 30px/1 var(--hd);font-stretch:105%;font-variant-numeric:tabular-nums}
 .kpi span{color:var(--mist);font-size:13px}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(340px,1fr));gap:16px}
-.dept{background:var(--panel);border:1px solid var(--line);border-top:3px solid var(--c,var(--ochre));display:flex;flex-direction:column}
-.dh{padding:14px 16px 10px;display:flex;justify-content:space-between;gap:10px;align-items:flex-start}
-.dn{font:800 17px/1.15 system-ui;text-transform:uppercase;letter-spacing:.04em}
-.who{color:var(--mist);font-size:13px;margin-top:3px}
-.st{font:700 11px/1 system-ui;letter-spacing:.08em;text-transform:uppercase;padding:6px 8px;white-space:nowrap;border:1px solid currentColor}
-.st.working{color:var(--blue)}.st.testing{color:var(--violet)}.st.review{color:var(--ochre)}.st.done{color:var(--green)}.st.blocked{color:var(--coral)}.st.planned{color:var(--mist)}
-.task{padding:0 16px 10px;font-weight:600}
-.pr{display:flex;align-items:center;gap:10px;margin:0 16px 12px}.pr span{color:var(--mist);font-size:12px;min-width:40px;text-align:right}
-.bar{flex:1;height:8px;background:#0b1013;border:1px solid var(--line)}
-.bar i{display:block;height:100%;background:var(--c,var(--ochre));transition:width .4s}
-ul{list-style:none;margin:0;padding:0 16px 8px}
-li{display:flex;gap:8px;padding:3px 0;font-size:14px}
-li::before{content:'';flex:0 0 14px;height:14px;margin-top:3px;border:1.5px solid var(--mist)}
-li.ok{color:var(--mist);text-decoration:line-through}
-li.ok::before{background:var(--green);border-color:var(--green)}
-.sec{padding:8px 16px 4px;font:700 11px system-ui;letter-spacing:.1em;text-transform:uppercase;color:var(--mist);border-top:1px solid var(--line);margin-top:6px}
-.log,.cm{padding:0 16px 12px;font-size:13px;color:#c9c4b8;max-height:150px;overflow:auto}
+.kpi.money b{color:var(--ochre)}
+.two{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:16px}
+.card{background:var(--panel);border:1px solid var(--line);padding:14px 16px}
+.card h2{margin-top:0}
+.lb{display:grid;gap:8px}
+.lr{display:grid;grid-template-columns:28px 34px minmax(0,1fr) 72px;gap:10px;align-items:center}
+.lr .rk{font:900 18px var(--hd);color:var(--mist);text-align:center}
+.lr:first-child .rk{color:var(--ochre)}
+.lr .av{width:34px;height:34px;font-size:13px;border-width:2px;box-shadow:none;animation:none;filter:none}
+.lr .nm{font-weight:700}.lr .nm small{color:var(--mist);font-weight:500;margin-left:6px}
+.bar{height:8px;background:#0b1013;border:1px solid var(--line);margin-top:4px}.bar i{display:block;height:100%;background:var(--c)}
+.lr .pt{text-align:right;font:800 18px var(--hd);font-variant-numeric:tabular-nums}.lr .pt small{display:block;font:500 11px system-ui;color:var(--mist)}
+.awards{display:grid;gap:10px}
+.aw{display:flex;gap:12px;align-items:center;padding:10px 12px;border:1px solid var(--line);background:#121a20}
+.aw .md{flex:none;width:38px;height:38px;display:grid;place-items:center;border-radius:50%;background:var(--ochre);color:#14181a;font:900 15px var(--hd)}
+.aw b{display:block;font:800 15px var(--hd)}.aw span{font-size:13px;color:var(--mist)}
+.note{font-size:12px;color:var(--mist);margin-top:10px}
+.spend{display:grid;gap:9px}
+.sr{display:grid;grid-template-columns:minmax(0,170px) minmax(0,1fr) 84px;gap:12px;align-items:center}
+.sr b{font:800 14px var(--hd)}.sr b small{display:block;font:500 11px system-ui;color:var(--mist)}
+.sr .bar{height:14px;margin:0}.sr em{font-style:normal;text-align:right;font:800 16px var(--hd);font-variant-numeric:tabular-nums}
+.seg{display:inline-flex;border:1px solid var(--line);margin-left:auto}
+.seg button{font:700 12px system-ui;color:var(--mist);background:none;border:0;padding:8px 12px;min-height:36px;cursor:pointer}
+.seg button[aria-pressed=true]{background:var(--ochre);color:#14181a}
+.seg button:focus-visible{outline:2px solid var(--ochre);outline-offset:2px}
+.scroll{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th{text-align:left;font:700 11px system-ui;letter-spacing:.08em;text-transform:uppercase;color:var(--mist);padding:8px 10px;border-bottom:1px solid var(--line)}
+td{padding:8px 10px;border-bottom:1px solid #1d2730;white-space:nowrap;font-variant-numeric:tabular-nums}
+td.num,th.num{text-align:right}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:14px}
+.dept{background:var(--panel);border:1px solid var(--line);border-top:3px solid var(--c);display:flex;flex-direction:column}
+.dh{display:flex;justify-content:space-between;gap:10px;padding:12px 14px 6px}
+.dn{font:800 16px/1.2 var(--hd);font-stretch:110%}
+.who{color:var(--mist);font-size:13px}
+.task{padding:0 14px 8px;font-weight:600}
+.pr{display:flex;align-items:center;gap:10px;margin:0 14px 10px}.pr span{color:var(--mist);font-size:12px;min-width:40px;text-align:right}
+.pr .bar{flex:1;height:7px;margin:0}
+ul{list-style:none;margin:0;padding:0 14px 10px}
+li{display:flex;gap:9px;padding:3px 0;font-size:14px}
+li::before{content:'';flex:none;width:12px;height:12px;margin-top:4px;border:1.5px solid var(--mist)}
+li.ok{color:var(--mist)}li.ok::before{background:var(--ok);border-color:var(--ok)}
+.sec{padding:8px 14px 4px;font:700 11px system-ui;letter-spacing:.08em;text-transform:uppercase;color:var(--mist);border-top:1px solid var(--line)}
+.log,.cm{padding:0 14px 10px;font-size:13px;color:#c9c4b8;max-height:140px;overflow:auto}
 .log div,.cm div{padding:2px 0}
-.log time,.cm code{color:var(--mist);font-variant-numeric:tabular-nums;margin-right:8px}
-.cm code{color:var(--ochre)}
-.upd{margin-top:auto;padding:8px 16px;border-top:1px solid var(--line);font-size:12px;color:var(--mist)}
-footer{padding:0 clamp(16px,4vw,48px) 30px;color:var(--mist);font-size:12px}
-.empty{color:var(--mist);padding:40px 0}
+.log time,.cm code{color:var(--mist);margin-right:8px;font-variant-numeric:tabular-nums}.cm code{color:var(--ochre)}
+.upd{margin-top:auto;padding:8px 14px;border-top:1px solid var(--line);font-size:12px;color:var(--mist)}
+footer{padding:20px clamp(16px,4vw,44px) 30px;color:var(--mist);font-size:12px;max-width:1500px;margin:0 auto}
+@keyframes code{0%{top:30px;opacity:0}15%{opacity:.85}100%{top:-4px;opacity:.85}}
+@keyframes bob{50%{transform:translateY(-3px)}}
+@keyframes pulse{50%{opacity:.35}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important}}
+@media(max-width:1150px){.floor{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:900px){.two{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){.floor{grid-template-columns:minmax(0,1fr)}.room{min-height:0}h1{font-size:24px}.owner{text-align:left}.qa .desk{width:96px}.sr{grid-template-columns:minmax(0,110px) minmax(0,1fr) 70px}}
 </style>
 </head>
 <body>
 <header>
-  <div class="brand"><div class="logo">ZG</div><h1>Zuha Games<small>Studio board · Streetweight</small></h1></div>
-  <div class="owner">Manager &amp; owner view<b id="clock">–</b></div>
+  <div class="brand"><div class="logo">ZG</div><h1>Zuha Games<small>Digital office · Streetweight</small></h1></div>
+  <div class="owner"><b id="owner">Owner</b>CEO · <span class="live"><i></i><span id="live">live</span></span> · <span id="clock">–</span></div>
 </header>
 <main>
+  <h2>The office <span id="floorSub"></span></h2>
+  <div class="floor" id="floor"></div>
+
+  <h2>Studio statistics <span>since the studio was founded</span></h2>
   <div class="kpis" id="kpis"></div>
-  <div class="grid" id="grid"><div class="empty">Loading the studio…</div></div>
+
+  <section class="card" style="margin-top:16px">
+    <h2>Spending <span id="spendSub"></span>
+      <span class="seg" role="group" aria-label="Period"><button type="button" id="spanStudio" aria-pressed="true">Since the studio</button><button type="button" id="spanAll" aria-pressed="false">Whole project session</button></span></h2>
+    <div class="kpis" id="spendKpis"></div>
+    <div class="two" style="margin-top:14px">
+      <div><h2 style="font-size:15px;margin:4px 0 10px">By person</h2><div class="spend" id="spendPeople"></div></div>
+      <div><h2 style="font-size:15px;margin:4px 0 10px">By model</h2><div class="spend" id="spendModels"></div></div>
+    </div>
+    <div class="note" id="priceNote"></div>
+  </section>
+
+  <div class="two" style="margin-top:16px">
+    <section class="card"><h2>Leaderboard <span>who did the most</span></h2><div class="lb" id="lb"></div>
+      <div class="note">Points: finished task 10 · commit 5 · 40 lines of code 1 · feature merged into dev 30 · bug found 8.</div></section>
+    <section class="card"><h2>Awards</h2><div class="awards" id="awards"></div></section>
+  </div>
+
+  <h2>Team and roles</h2>
+  <div class="card scroll"><table><thead><tr><th>Name</th><th>Department</th><th>Role</th><th>Model</th><th>Status</th><th class="num">Tasks</th><th class="num">Commits</th><th class="num">Lines</th><th class="num">Points</th><th class="num">Tokens</th><th class="num">Cost</th></tr></thead><tbody id="roster"></tbody></table></div>
+
+  <h2>Departments <span>checklists, diaries and commits</span></h2>
+  <div class="grid" id="grid"></div>
 </main>
 <footer id="foot"></footer>
 <script id="snap" type="application/json"></script>
 <script>
-const COL = { lead: '#f2b84b', graphics: '#b79cff', level: '#6fcf97', gameplay: '#ff8a75', ui: '#6fc2e8', platform: '#e8c86f', qa: '#9fb3c8' };
-const esc = s => String(s == null ? '' : s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
-const ago = t => {
-  const s = Math.max(0, (Date.now() - new Date(t)) / 1000);
-  return s < 60 ? Math.round(s) + ' s ago' : s < 3600 ? Math.round(s / 60) + ' min ago' : Math.round(s / 3600) + ' h ago';
-};
+{
+const COL = { lead: '#f2b84b', graphics: '#b79cff', level: '#6fcf97', gameplay: '#ff8a75', ui: '#6fc2e8', platform: '#e8c86f', qa: '#9fd3c0', backlog: '#c9c4b8', owner: '#f1ece0', helpers: '#7d8b95' };
+const MCOL = { opus: '#f2b84b', sonnet: '#7fb3f0', haiku: '#7fd6a3' };
+const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
+const ago = t => { const s = Math.max(0, (Date.now() - new Date(t)) / 1000); return s < 60 ? Math.round(s) + ' s ago' : s < 3600 ? Math.round(s / 60) + ' min ago' : Math.round(s / 3600) + ' h ago'; };
 const hm = t => new Date(t).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+const ini = n => String(n || '?').split(/\s+/).map(w => w[0]).join('').slice(0, 2).toUpperCase();
+const cut = (t, n) => (t = String(t || '')).length > n ? t.slice(0, n - 1) + '…' : t;
+const fmt = n => Number(n || 0).toLocaleString();
+const tok = n => n >= 1e9 ? (n / 1e9).toFixed(2) + ' B' : n >= 1e6 ? (n / 1e6).toFixed(1) + ' M' : n >= 1e3 ? Math.round(n / 1e3) + ' k' : String(n | 0);
+const usd = n => '$' + Number(n || 0).toFixed(2);
+const busy = s => s === 'working' || s === 'testing';
+const doneOf = x => (x.items || []).filter(i => i.done).length;
+let span = 'studio', last = null;
+
+function desk(p) {
+  return `<div class="desk ${esc(p.state || 'idle')}" style="--c:${p.c}">
+    <div class="bub">${esc(cut(p.say, p.small ? 46 : 70))}</div>
+    <div class="av">${esc(ini(p.name))}</div>
+    <div class="tbl"><div class="mon"><i></i><i></i><i></i><i></i></div></div>
+    <div class="nt">${esc(p.name)}<small>${esc(p.role || '')}</small>${p.model ? `<span class="chip ${esc(p.model)}">${esc(p.model)}</span>` : ''}</div>
+  </div>`;
+}
+const sayOf = x => x.state === 'review' ? 'Done, waiting for review: ' + x.task : x.state === 'done' ? 'Finished: ' + x.task : x.state === 'blocked' ? 'Blocked: ' + x.task : busy(x.state) ? x.task : x.task ? 'Up next: ' + x.task : 'Free for a task';
+const useOf = (d, k) => { const u = d.usage && d.usage.people && d.usage.people[k]; return (u && u[span]) || null; };
+const tokens = u => u ? u.input + u.output + u.cacheRead + u.cacheWrite : 0;
+
 function draw(d) {
-  const L = d.depts || [];
-  const items = L.flatMap(x => x.items || []);
+  last = d;
+  const L = d.depts || [], by = k => L.find(x => x.dept === k);
+  document.getElementById('owner').textContent = d.owner || 'Owner';
+  document.getElementById('clock').textContent = new Date(d.at).toLocaleString();
+  const people = [];
+  for (const x of L) {
+    if (x.dept !== 'backlog' && x.agent) { const u = useOf(d, x.dept); people.push({ name: x.agent, dept: x.name, dk: x.dept, role: x.role, model: x.model, state: x.state, tasks: doneOf(x), commits: x.work ? x.work.total : 0, lines: x.work ? x.work.added : 0, points: x.score || 0, cost: u ? u.cost : 0, tokens: tokens(u), c: COL[x.dept] }); }
+    for (const s of x.staff || []) people.push({ name: s.name, dept: x.name, dk: x.dept, role: s.role, model: s.model, state: s.state, tasks: s.done || 0, commits: 0, lines: 0, bugs: s.bugs || 0, points: s.score || 0, cost: s.cost || 0, tokens: s.tokens || 0, c: COL[x.dept] });
+  }
+  // ---------- floor plan ----------
+  const room = x => x ? `<section class="room" style="--c:${COL[x.dept] || '#ccc'}"><div class="rn">${esc(x.name)} <span class="st ${esc(x.state)}">${esc(x.state)}</span></div><div class="desks">${x.agent ? desk({ name: x.agent, role: x.role, model: x.model, state: x.state, c: COL[x.dept], say: sayOf(x) }) : ''}</div><div class="plant"></div></section>` : '';
+  const own = `<section class="room own" style="--c:${COL.owner}"><div class="rn">CEO's office <em>gives the orders</em></div><div class="desks">${desk({ name: d.owner || 'Owner', role: 'CEO, owner', model: 'human', state: 'working', c: '#f1ece0', say: 'Watching the studio' })}</div></section>`;
+  const bl = by('backlog');
+  const meet = `<section class="room meet" style="--c:${COL.backlog}"><div class="rn">Meeting room <em>next wave</em></div><div class="board"><b>Planned next</b>${(bl && bl.items || []).slice(0, 8).map(i => `<div class="${i.done ? 'ok' : ''}">${esc(i.t)}</div>`).join('')}</div></section>`;
+  const qa = by('qa');
+  const lab = qa ? `<section class="room wide qa" style="--c:${COL.qa}"><div class="rn">${esc(qa.name)} <em>${(qa.staff || []).filter(s => busy(s.state)).length} of ${(qa.staff || []).length} testing · ${esc(qa.task || '')}</em></div><div class="desks">${(qa.staff || []).map(s => desk({ name: s.name, role: s.role, model: s.model, state: s.state, c: COL.qa, small: 1, say: s.task || (busy(s.state) ? 'Testing' : 'Free for a test') })).join('')}</div></section>` : '';
+  document.getElementById('floor').innerHTML = own + ['lead', 'graphics', 'level', 'gameplay', 'ui', 'platform'].map(k => room(by(k))).join('') + meet + lab;
+  document.getElementById('floorSub').textContent = people.filter(p => busy(p.state)).length + ' of ' + people.length + ' people busy right now';
+  // ---------- numbers ----------
+  const items = L.flatMap(x => x.items || []), shipped = L.reduce((n, x) => n + (x.shipped || []).length, 0);
+  const sum = f => L.reduce((n, x) => n + (x.work ? x.work[f] : 0), 0);
   const k = [
-    [L.length, 'departments'],
-    [L.filter(x => x.state === 'working' || x.state === 'testing').length, 'working now'],
+    [people.length + 1, 'people in the studio'],
+    [people.filter(p => busy(p.state)).length, 'working right now'],
     [items.filter(i => i.done).length + ' / ' + items.length, 'tasks done'],
-    [L.filter(x => x.base === 'dev').reduce((n, x) => n + (x.ahead || 0), 0), 'commits waiting for review'],
-    [L.filter(x => x.base === 'main').reduce((n, x) => n + (x.ahead || 0), 0), 'commits in dev, not in main'],
-    [L.filter(x => x.state === 'done').length, 'departments finished'],
+    [fmt(sum('total')), 'commits'],
+    [fmt(sum('added')), 'lines of code written'],
+    [shipped, 'features merged into dev'],
+    [L.filter(x => x.base === 'main').reduce((n, x) => n + (x.ahead || 0), 0), 'commits waiting for main'],
+    [people.reduce((n, p) => n + (p.bugs || 0), 0), 'bugs found by testers'],
   ];
   document.getElementById('kpis').innerHTML = k.map(([v, l]) => `<div class="kpi"><b>${esc(v)}</b><span>${l}</span></div>`).join('');
-  document.getElementById('grid').innerHTML = L.length
-    ? L.map(x => `<section class="dept" style="--c:${COL[x.dept] || x.color || '#f2b84b'}">
-  <div class="dh"><div><div class="dn">${esc(x.name)}</div><div class="who">${esc(x.who)}${x.role ? ' · ' + esc(x.role) : ''}</div></div><span class="st ${esc(x.state)}">${esc(x.state)}</span></div>
+  // ---------- spending ----------
+  const U = d.usage;
+  const names = { lead: 'Claude · lead', helpers: 'Earlier helper agents' };
+  for (const x of L) if (x.agent) names[x.dept] = x.agent + ' · ' + x.name.replace(/ Department$/, '');
+  if (U) {
+    const rows = Object.entries(U.people).map(([kk, v]) => ({ k: kk, u: v[span] })).filter(r => r.u).sort((a, b) => b.u.cost - a.u.cost);
+    const models = Object.entries(U.models).map(([kk, v]) => ({ k: kk, u: v[span] })).filter(r => r.u).sort((a, b) => b.u.cost - a.u.cost);
+    const tot = rows.reduce((a, r) => ({ cost: a.cost + r.u.cost, t: a.t + tokens(r.u), out: a.out + r.u.output, calls: a.calls + r.u.calls }), { cost: 0, t: 0, out: 0, calls: 0 });
+    const pts = people.reduce((n, p) => n + p.points, 0);
+    document.getElementById('spendKpis').innerHTML = [
+      [usd(tot.cost), 'spent at API prices', 'money'],
+      [tok(tot.t), 'tokens in total'],
+      [tok(tot.out), 'tokens written by the team'],
+      [fmt(tot.calls), 'model calls'],
+      [pts && tot.cost ? usd(tot.cost / pts) : '–', 'cost per point'],
+    ].map(([v, l, c]) => `<div class="kpi ${c || ''}"><b>${esc(v)}</b><span>${l}</span></div>`).join('');
+    const top = Math.max(0.01, ...rows.map(r => r.u.cost)), topM = Math.max(0.01, ...models.map(r => r.u.cost));
+    document.getElementById('spendPeople').innerHTML = rows.length ? rows.map(r => `<div class="sr" style="--c:${COL[r.k] || '#888'}"><b>${esc(names[r.k] || r.k)}<small>${tok(tokens(r.u))} tokens · ${r.u.model}</small></b><div class="bar"><i style="width:${Math.max(1, r.u.cost / top * 100)}%"></i></div><em>${usd(r.u.cost)}</em></div>`).join('') : '<div class="note">Nothing spent in this period yet.</div>';
+    document.getElementById('spendModels').innerHTML = models.map(r => `<div class="sr" style="--c:${MCOL[r.k] || '#888'}"><b>${esc(r.k)}<small>${tok(tokens(r.u))} tokens · ${tok(r.u.output)} written</small></b><div class="bar"><i style="width:${Math.max(1, r.u.cost / topM * 100)}%"></i></div><em>${usd(r.u.cost)}</em></div>`).join('');
+    document.getElementById('spendSub').textContent = 'counted ' + ago(U.at);
+    const P = U.prices || {};
+    document.getElementById('priceNote').textContent = 'API list prices per million tokens (input / output / cache read): ' + Object.entries(P).map(([m, p]) => m + ' $' + p[0] + ' / $' + p[1] + ' / $' + p[2]).join(' · ') + '. Cache writes cost 1.25× input (2× for the one-hour cache). A Claude subscription is billed differently; this is what the same work costs on the API. "Whole project session" also counts the work before the studio was founded.';
+  } else {
+    document.getElementById('spendKpis').innerHTML = '<div class="note">No token data yet. Run "node tools/studio.mjs usage" where the agents run.</div>';
+  }
+  // ---------- leaderboard and awards ----------
+  const ranked = people.filter(p => p.points > 0 || p.model !== 'haiku').sort((a, b) => b.points - a.points).slice(0, 8);
+  const top = Math.max(1, ...ranked.map(p => p.points));
+  document.getElementById('lb').innerHTML = ranked.map((p, i) => `<div class="lr" style="--c:${p.c}"><div class="rk">${i + 1}</div><div class="av">${esc(ini(p.name))}</div><div><div class="nm">${esc(p.name)}<small>${esc(p.dept)}</small></div><div class="bar"><i style="width:${Math.round(p.points / top * 100)}%"></i></div></div><div class="pt">${fmt(p.points)}<small>points</small></div></div>`).join('');
+  const best = (f, min) => { const p = [...people].sort((a, b) => (b[f] || 0) - (a[f] || 0))[0]; return p && (p[f] || 0) >= (min || 1) ? p : null; };
+  for (const p of people) p.value = p.cost > 0.05 ? p.points / p.cost : 0;
+  const aw = [
+    ['1', 'Employee of the week', best('points'), p => fmt(p.points) + ' points'],
+    ['T', 'Most tasks finished', best('tasks'), p => p.tasks + ' tasks'],
+    ['C', 'Most code', best('lines'), p => fmt(p.lines) + ' lines in ' + p.commits + ' commits'],
+    ['$', 'Best value', best('value', 0.01), p => Math.round(p.value) + ' points per dollar'],
+    ['B', 'Bug hunter', best('bugs'), p => p.bugs + ' bugs found'],
+  ];
+  document.getElementById('awards').innerHTML = aw.map(([m, t, p, f]) => `<div class="aw"><div class="md">${m}</div><div><b>${esc(t)}</b><span>${p ? esc(p.name) + ' · ' + esc(p.dept) + ' · ' + esc(f(p)) : 'Nobody yet'}</span></div></div>`).join('');
+  document.getElementById('roster').innerHTML = [{ name: d.owner, dept: 'Management', role: 'CEO, owner', model: 'human', state: 'working' }, ...people].map(p => `<tr><td><b>${esc(p.name)}</b></td><td>${esc(p.dept)}</td><td>${esc(p.role || '')}</td><td>${p.model ? `<span class="chip ${esc(p.model)}">${esc(p.model)}</span>` : ''}</td><td><span class="st ${esc(p.state || 'idle')}">${esc(p.state || 'idle')}</span></td><td class="num">${p.tasks ?? ''}</td><td class="num">${p.commits ?? ''}</td><td class="num">${p.lines != null ? fmt(p.lines) : ''}</td><td class="num">${p.points != null ? fmt(p.points) : ''}</td><td class="num">${p.tokens ? tok(p.tokens) : ''}</td><td class="num">${p.cost ? usd(p.cost) : ''}</td></tr>`).join('');
+  // ---------- department cards ----------
+  document.getElementById('grid').innerHTML = L.map(x => `<section class="dept" style="--c:${COL[x.dept] || '#f2b84b'}">
+  <div class="dh"><div><div class="dn">${esc(x.name)}</div><div class="who">${esc(x.agent || x.who || '')}${x.role ? ' · ' + esc(x.role) : ''}${x.model ? ' · ' + esc(x.model) : ''}</div></div><span class="st ${esc(x.state)}">${esc(x.state)}</span></div>
   <div class="task">${esc(x.task)}</div>
   <div class="pr"><div class="bar"><i style="width:${x.progress | 0}%"></i></div><span>${x.progress | 0} %</span></div>
   ${(x.items || []).length ? `<ul>${x.items.map(i => `<li class="${i.done ? 'ok' : ''}">${esc(i.t)}</li>`).join('')}</ul>` : ''}
+  ${(x.shipped || []).length ? `<div class="sec">Merged into dev</div><div class="log">${x.shipped.map(s => `<div><time>${hm(s.at)}</time>${esc(s.t)}</div>`).join('')}</div>` : ''}
   ${(x.log || []).length ? `<div class="sec">Diary</div><div class="log">${x.log.slice(0, 8).map(l => `<div><time>${hm(l.t)}</time>${esc(l.m)}</div>`).join('')}</div>` : ''}
-  ${(x.commits || []).length ? `<div class="sec">${x.base === 'main' ? 'In dev, waiting for main' : 'New on ' + esc(x.branch) + ', waiting for review'} (${x.ahead || 0})</div><div class="cm">${x.commits.map(c => `<div><code>${esc(c.h)}</code>${esc(c.s)}</div>`).join('')}</div>` : ''}
+  ${(x.commits || []).length ? `<div class="sec">${x.base === 'main' ? 'In dev, waiting for main' : 'Waiting for review'} (${x.ahead || 0})</div><div class="cm">${x.commits.map(c => `<div><code>${esc(c.h)}</code>${esc(c.s)}</div>`).join('')}</div>` : ''}
   <div class="upd">Updated ${x.updated ? ago(x.updated) : '–'}${x.branch ? ' · branch ' + esc(x.branch) : ''}</div>
-</section>`).join('')
-    : '<div class="empty">No department has reported yet.</div>';
-  document.getElementById('clock').textContent = new Date(d.at).toLocaleString();
-  document.getElementById('foot').textContent = snap ? 'Snapshot taken ' + new Date(d.at).toLocaleString() + '. Run "npm run studio" for the live board.' : 'Live · refreshes every 5 seconds';
+</section>`).join('');
+  document.getElementById('foot').textContent = snap ? 'Snapshot taken ' + new Date(d.at).toLocaleString() + '. Run "npm run studio" for the live board.' : 'Live from the studio · refreshes every 5 seconds.';
+  document.getElementById('live').textContent = snap ? 'snapshot' : 'live';
 }
+const setSpan = s => { span = s; document.getElementById('spanStudio').setAttribute('aria-pressed', s === 'studio'); document.getElementById('spanAll').setAttribute('aria-pressed', s === 'all'); if (last) draw(last); };
+document.getElementById('spanStudio').addEventListener('click', () => setSpan('studio'));
+document.getElementById('spanAll').addEventListener('click', () => setSpan('all'));
 const raw = document.getElementById('snap').textContent.trim();
 const snap = raw ? JSON.parse(raw) : null;
 if (snap) draw(snap);
@@ -99,6 +278,7 @@ else {
   const tick = () => fetch('/api/status', { cache: 'no-store' }).then(r => r.json()).then(draw).catch(() => {});
   tick();
   setInterval(tick, 5000);
+}
 }
 </script>
 </body>

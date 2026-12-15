@@ -1,35 +1,58 @@
 {
   "dept": "gameplay",
   "name": "Gameplay Department",
-  "who": "Rook · sonnet agent",
-  "role": "gameplay programmer",
-  "task": "Achievements and daily challenges",
-  "state": "working",
-  "progress": 0,
+  "who": "Rook",
+  "role": "Gameplay programmer",
+  "task": "Next: Heat Run, survive the police chase (after achievements)",
+  "state": "review",
+  "progress": 100,
   "items": [
     {
       "t": "Event bus + hooks",
-      "done": false
+      "done": true
     },
     {
       "t": "20 achievements + toast",
-      "done": false
+      "done": true
     },
     {
       "t": "Daily challenges",
-      "done": false
+      "done": true
     },
     {
       "t": "Screen (menu + J key + mobile)",
-      "done": false
+      "done": true
     },
     {
       "t": "Test + commit",
+      "done": true
+    },
+    {
+      "t": "Heat Run: survive 3-5 stars with a timer and best times",
       "done": false
+    },
+    {
+      "t": "Toasts below profile badge",
+      "done": true
+    },
+    {
+      "t": "Heat Run mode (75-heat-run.js)",
+      "done": true
+    },
+    {
+      "t": "Heat Run entry, best times, achievements",
+      "done": true
     }
   ],
-  "log": [],
+  "log": [
+    {
+      "t": "2026-12-15T08:49:03.661Z",
+      "m": "Wrote 71-achievements.js (bus, 23 achievements, 3 daily, screen, J key, menu item); testing next"
+    }
+  ],
   "order": 3,
   "branch": "studio/gameplay",
-  "updated": "2026-12-15T08:47:00.039Z"
+  "updated": "2026-12-15T08:55:31.277Z",
+  "agent": "Rook",
+  "model": "sonnet"
 }

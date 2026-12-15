@@ -251,7 +251,7 @@
       cf = CFG[kind],
       paints = RACE.paints(kind),
       gh = window.RACEGHOST && RACEGHOST.info(kind),
-      ready = pick.inRace || pick.lobby || !window.MENU || MENU.ready();
+      ready = pick.inRace || pick.lobby || pick.go || !window.MENU || MENU.ready();
     const rides = h(
       'div',
       { cls: 'rides', role: 'radiogroup', 'aria-label': 'Vehicle' },
@@ -334,7 +334,10 @@
     const start = () => {
       RACE.saveChoice(kind, ch);
       if (keepOnly()) back();
-      else if (pick.inRace) {
+      else if (pick.go) {
+        UI.close();
+        pick.go(ch);
+      } else if (pick.inRace) {
         UI.close();
         RACE.start(kind, ch);
       } else MENU.race(kind, ch);
@@ -368,7 +371,7 @@
     ];
   }
   function back() {
-    if (pick && pick.lobby) {
+    if (pick && (pick.lobby || pick.go)) {
       UI.close();
       if (pick.back) pick.back();
     } else if (pick && pick.inRace) {
@@ -385,17 +388,24 @@
       UI.custom('race-modes', buildModes, { esc: () => MENU.main(), scene: true, first: '.card.sel' });
     },
     picker(kind, o) {
-      pick = { kind, ch: RACE.choice(kind), inRace: !!(o && o.inRace), lobby: !!(o && o.lobby), back: o && o.back };
+      pick = {
+        kind,
+        ch: RACE.choice(kind),
+        inRace: !!(o && o.inRace),
+        lobby: !!(o && o.lobby),
+        back: o && o.back,
+        go: o && o.go, // started on the island: the world hub starts the race itself (68-world-races.js)
+      };
       selKind = kind;
       if (pick.inRace) RACE.endShown(false);
       UI.custom('race-ride', buildPicker, {
         esc: back,
-        scene: !pick.inRace,
+        scene: !pick.inRace && !pick.go,
         first: '[data-k="go"]:not([disabled])',
       });
       // the island may still be building: enable Start once it is ready
       clearInterval(waitT);
-      if (!pick.inRace && window.MENU && !MENU.ready())
+      if (!pick.inRace && !pick.go && window.MENU && !MENU.ready())
         waitT = setInterval(() => {
           if (UI.screen !== 'race-ride') return clearInterval(waitT);
           if (MENU.ready()) {

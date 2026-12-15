@@ -103,6 +103,14 @@ shows your takedowns. Open a card to pick a vehicle before the start.
 - **R** puts you back on the track. After the finish you can race again, change the vehicle, or go back to the
   modes page.
 
+### Races on the island
+
+In Free mode the races start where they are. A gold beam by the Coast Road start line (R on the map) offers the
+street race, the supercar race and Takedown, and one at the motocross park offers motocross. Press F there, pick
+an event and a vehicle, and race. After the finish, **Back to the city** returns you to Free mode beside the
+vehicle you came in, with the prize money in your wallet. Your level (under the money) grows with every race and
+every dollar you earn.
+
 ### Mod shop and garages
 
 In Story, Free mode and online, the island has a mod shop and two garages, all marked on the map.

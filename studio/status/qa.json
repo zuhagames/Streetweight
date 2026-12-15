@@ -1,13 +1,94 @@
 {
   "dept": "qa",
-  "name": "QA Department",
-  "who": "Beta tester",
-  "role": "plays the dev build and reports bugs",
-  "task": "Testing the current build",
-  "state": "working",
+  "name": "QA Lab",
+  "who": "10 playtesters",
+  "role": "Playtesting",
+  "task": "Waiting for test tasks from the owner",
+  "state": "planned",
   "progress": 0,
   "items": [],
   "log": [],
   "order": 6,
-  "updated": "2026-12-15T08:44:11.796Z"
+  "updated": "2026-12-15T08:54:16.219Z",
+  "model": "haiku",
+  "staff": [
+    {
+      "name": "Ash",
+      "state": "idle",
+      "model": "haiku",
+      "role": "Playtester",
+      "bugs": 0
+    },
+    {
+      "name": "Bea",
+      "state": "idle",
+      "model": "haiku",
+      "role": "Playtester",
+      "bugs": 0
+    },
+    {
+      "name": "Cole",
+      "state": "idle",
+      "model": "haiku",
+      "role": "Playtester",
+      "bugs": 0
+    },
+    {
+      "name": "Dee",
+      "state": "idle",
+      "model": "haiku",
+      "role": "Playtester",
+      "bugs": 0
+    },
+    {
+      "name": "Eli",
+      "state": "idle",
+      "model": "haiku",
+      "role": "Playtester",
+      "bugs": 0
+    },
+    {
+      "name": "Fay",
+      "state": "idle",
+      "model": "haiku",
+      "role": "Playtester",
+      "bugs": 0
+    },
+    {
+      "name": "Gus",
+      "state": "idle",
+      "model": "haiku",
+      "role": "Playtester",
+      "bugs": 0
+    },
+    {
+      "name": "Ivy",
+      "state": "idle",
+      "model": "haiku",
+      "role": "Playtester",
+      "bugs": 0
+    },
+    {
+      "name": "Jun",
+      "state": "idle",
+      "model": "haiku",
+      "role": "Playtester",
+      "bugs": 0
+    },
+    {
+      "name": "Kit",
+      "state": "idle",
+      "model": "haiku",
+      "role": "Playtester",
+      "bugs": 0
+    },
+    {
+      "name": "Beta tester",
+      "state": "testing",
+      "model": "human",
+      "role": "Beta tester",
+      "task": "Testing the current build",
+      "bugs": 19
+    }
+  ]
 }

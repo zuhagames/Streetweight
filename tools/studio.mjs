@@ -6,9 +6,13 @@
 //   node tools/studio.mjs set <dept> key=value ...     task=, state=, progress=, who=, branch=, role=
 //   node tools/studio.mjs item <dept> "text" [done]    adds a checklist item, or ticks it off with "done"
 //   node tools/studio.mjs log <dept> "message"         a line in the department's diary
+//   node tools/studio.mjs ship <dept> "feature"        a feature of the department was merged into dev
+//   node tools/studio.mjs staff <dept> <name> key=value  a person on the team (model=, role=, state=, task=, bugs=+1)
+//   node tools/studio.mjs usage                        counts tokens and their API price into studio/usage.json
 //
 // state: planned | working | testing | review | done | blocked. Each department is one file in studio/status/.
-import { readFileSync, writeFileSync, readdirSync, existsSync, mkdirSync } from 'node:fs';
+import { readFileSync, writeFileSync, readdirSync, existsSync, mkdirSync, statSync } from 'node:fs';
+import { homedir } from 'node:os';
 import { createServer } from 'node:http';
 import { execSync } from 'node:child_process';
 import { join, dirname } from 'node:path';
@@ -65,6 +69,41 @@ function commits(branch) {
     return [];
   }
 }
+// the studio's own settings (studio/studio.json, committed) and the owner (studio/owner.json, kept local)
+const readJson = (f, def) => {
+  try {
+    return JSON.parse(readFileSync(join(ROOT, 'studio', f), 'utf8'));
+  } catch {
+    return def;
+  }
+};
+const git = cmd => {
+  try {
+    return execSync('git ' + cmd, { cwd: ROOT, stdio: ['ignore', 'pipe', 'ignore'] }).toString();
+  } catch {
+    return '';
+  }
+};
+// everything a department wrote since the studio was founded: commits and lines (merges and other branches left out)
+function work(branch, not) {
+  const cfg = readJson('studio.json', {});
+  if (!branch || !cfg.founded) return { total: 0, added: 0, removed: 0 };
+  const range = [branch, '^' + cfg.founded, ...not.map(b => '^' + b)].join(' ');
+  const total = +git(`rev-list --count --no-merges ${range} --`).trim() || 0;
+  let added = 0,
+    removed = 0;
+  for (const l of git(`log --no-merges --numstat --format= ${range} --`).split('\n')) {
+    const [a, r] = l.split('\t');
+    if (/^\d+$/.test(a)) added += +a;
+    if (/^\d+$/.test(r)) removed += +r;
+  }
+  return { total, added, removed };
+}
+// points: a finished task 10, a commit 5, 40 lines 1, a feature merged into dev 30, a bug found 8
+const score = x =>
+  (x.items || []).filter(i => i.done).length * 10 +
+  (x.work ? x.work.total * 5 + Math.round(x.work.added / 40) : 0) +
+  (x.shipped || []).length * 30;
 function all() {
   const depts = readdirSync(DIR)
     .filter(f => f.endsWith('.json'))
@@ -77,13 +116,126 @@ function all() {
     })
     .filter(Boolean)
     .sort((a, b) => (a.order ?? 50) - (b.order ?? 50));
+  const deptBranches = depts.map(d => d.branch).filter(b => b && b !== 'dev' && b !== 'main');
   for (const d of depts) {
+    d.work = work(d.branch, d.branch === 'dev' ? deptBranches.filter(b => git(`rev-parse --verify -q ${b}`)) : []);
+    d.score = score(d);
+    for (const p of d.staff || []) p.score = (p.bugs || 0) * 8 + (p.done || 0) * 10;
     d.commits = commits(d.branch);
     d.ahead = ahead(d.branch);
     d.base = d.branch ? base(d.branch).replace('origin/', '') : '';
   }
-  return { studio: 'Zuha Games', project: 'Streetweight', at: now(), depts };
+  return {
+    studio: 'Zuha Games',
+    project: 'Streetweight',
+    owner: readJson('owner.json', {}).name || 'Owner',
+    founded: readJson('studio.json', {}).foundedAt || null,
+    usage: usageCached(),
+    at: now(),
+    depts,
+  };
 }
+
+// ---------- tokens and what they cost ----------
+// API list prices in $ per million tokens: input, output, cache read, cache write (5 min), cache write (1 h).
+// A Claude subscription bills differently: this is what the same work would cost on the API.
+const PRICE = {
+  opus: [4, 20, 0.2, 5, 8],
+  sonnet: [2, 10, 0.1, 2.5, 4],
+  haiku: [0.1, 0.5, 0.01, 0.125, 0.2],
+};
+const family = m => (/opus/.test(m) ? 'opus' : /sonnet/.test(m) ? 'sonnet' : /haiku/.test(m) ? 'haiku' : null);
+// studio/agents.json (kept local): { "sessions": ["<session id>"], "agents": { "<agent id>": "<dept>" } }
+// The lead's own session counts for the lead, every listed agent for its department, other helpers for 'helpers'.
+const parsed = new Map();
+function readTranscript(f) {
+  let st;
+  try {
+    st = statSync(f);
+  } catch {
+    return [];
+  }
+  const c = parsed.get(f);
+  if (c && c.m === st.mtimeMs) return c.rows;
+  const seen = new Map();
+  for (const l of readFileSync(f, 'utf8').split('\n')) {
+    if (!l.includes('"usage"')) continue;
+    let d;
+    try {
+      d = JSON.parse(l);
+    } catch {
+      continue;
+    }
+    const m = d.message;
+    if (d.type !== 'assistant' || !m || !m.usage || !family(m.model || '')) continue;
+    seen.set(m.id || d.uuid, { t: d.timestamp, model: m.model, u: m.usage }); // one message can span several lines
+  }
+  const rows = [...seen.values()];
+  parsed.set(f, { m: st.mtimeMs, rows });
+  return rows;
+}
+function usage() {
+  const cfg = readJson('agents.json', null);
+  if (!cfg) return readJson('usage.json', null);
+  const founded = readJson('studio.json', {}).foundedAt || '';
+  const out = { at: now(), founded, prices: PRICE, people: {}, models: {} };
+  const add = (dept, model, u, t) => {
+    const f = family(model),
+      [pi, po, pr, pw5, pw1] = PRICE[f],
+      w1 = (u.cache_creation && u.cache_creation.ephemeral_1h_input_tokens) || 0,
+      w5 = (u.cache_creation_input_tokens || 0) - w1,
+      cost =
+        ((u.input_tokens || 0) * pi +
+          (u.output_tokens || 0) * po +
+          (u.cache_read_input_tokens || 0) * pr +
+          w5 * pw5 +
+          w1 * pw1) /
+        1e6;
+    for (const [key, bag] of [
+      [dept, out.people],
+      [f, out.models],
+    ])
+      for (const span of ['all', 'studio']) {
+        if (span === 'studio' && !(t >= founded)) continue;
+        const r = ((bag[key] = bag[key] || {})[span] = bag[key][span] || {
+          input: 0,
+          output: 0,
+          cacheRead: 0,
+          cacheWrite: 0,
+          calls: 0,
+          cost: 0,
+          model: f,
+        });
+        r.input += u.input_tokens || 0;
+        r.output += u.output_tokens || 0;
+        r.cacheRead += u.cache_read_input_tokens || 0;
+        r.cacheWrite += u.cache_creation_input_tokens || 0;
+        r.calls++;
+        r.cost += cost;
+      }
+  };
+  const base = join(homedir(), '.claude', 'projects');
+  for (const proj of existsSync(base) ? readdirSync(base) : [])
+    for (const sid of cfg.sessions || []) {
+      const main = join(base, proj, sid + '.jsonl');
+      if (!existsSync(main)) continue;
+      for (const r of readTranscript(main)) add('lead', r.model, r.u, r.t);
+      const sub = join(base, proj, sid, 'subagents');
+      for (const f of existsSync(sub) ? readdirSync(sub) : []) {
+        const m = /^agent-(\w+)\.jsonl$/.exec(f);
+        if (!m) continue;
+        const dept = (cfg.agents || {})[m[1]] || 'helpers';
+        for (const r of readTranscript(join(sub, f))) add(dept, r.model, r.u, r.t);
+      }
+    }
+  for (const bag of [out.people, out.models])
+    for (const k in bag) for (const s in bag[k]) bag[k][s].cost = Math.round(bag[k][s].cost * 100) / 100;
+  writeFileSync(join(ROOT, 'studio', 'usage.json'), JSON.stringify(out, null, 1) + '\n');
+  return out;
+}
+let usageAt = 0,
+  usageVal = null;
+const usageCached = () => (Date.now() - usageAt > 30000 ? ((usageAt = Date.now()), (usageVal = usage())) : usageVal);
 
 const [cmd, dept, ...rest] = process.argv.slice(2);
 if (cmd === 'set') {
@@ -109,6 +261,28 @@ if (cmd === 'set') {
   const o = load(dept);
   o.log.unshift({ t: now(), m: rest.join(' ') });
   o.log = o.log.slice(0, 40);
+  save(o);
+} else if (cmd === 'usage') {
+  const u = usage();
+  if (!u) console.log('no studio/agents.json and no studio/usage.json');
+  else for (const [k, v] of Object.entries(u.people)) console.log(k.padEnd(10), '$' + v.all.cost.toFixed(2));
+} else if (cmd === 'ship') {
+  const o = load(dept);
+  (o.shipped = o.shipped || []).unshift({ t: rest.join(' '), at: now() });
+  save(o);
+} else if (cmd === 'staff') {
+  const o = load(dept),
+    [name, ...kvs] = rest,
+    list = (o.staff = o.staff || []);
+  let p = list.find(q => q.name === name);
+  if (!p) list.push((p = { name, state: 'idle' }));
+  for (const kv of kvs) {
+    const i = kv.indexOf('=');
+    if (i < 0) continue;
+    const k = kv.slice(0, i),
+      v = kv.slice(i + 1);
+    p[k] = /^[+-]\d+$/.test(v) ? (+p[k] || 0) + +v : /^\d+$/.test(v) ? +v : v;
+  }
   save(o);
 } else if (cmd === 'snapshot') {
   const html = readFileSync(PAGE, 'utf8').replace(

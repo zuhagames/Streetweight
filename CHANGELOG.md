@@ -5,6 +5,12 @@ finished and tested.
 
 ## Unreleased (dev)
 
+- **Races start on the island:** in Free mode two start points (gold beams, R on the map) stand by the Coast Road
+  start line and at the motocross park. Walk or drive in, press F, pick an event and a vehicle, and the race runs
+  right there. "Back to the city" after the finish puts you next to the vehicle you came in, and the prize
+  ($120 to $2100 by place and event) goes into your wallet.
+- **Player level:** one level and XP bar for the whole game, shown under the money. XP comes from races in any mode
+  (more for a better place, a win or a record) and from money earned in Free, Story and Online.
 - **Mod shop and garages in the open world:** Island Customs on the Coast Road repaints vehicles (16 colours,
   gloss, metallic, matte or chrome), fits engine, brakes, tyres and armour upgrades in three stages each, and
   repairs damaged cars. Two garages (by the harbour and on the headland) keep up to six vehicles with their paint
