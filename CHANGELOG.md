@@ -11,6 +11,12 @@ finished and tested.
   ($120 to $2100 by place and event) goes into your wallet.
 - **Player level:** one level and XP bar for the whole game, shown under the money. XP comes from races in any mode
   (more for a better place, a win or a record) and from money earned in Free, Story and Online.
+- **Heat Run (Free mode):** start a 3, 4 or 5 star police chase from the Achievements screen and survive as long as
+  you can; milestones pay money and XP, best times are saved. `js/game/75-heat-run.js`, `window.HEATRUN`. Two new
+  achievements. Achievement toasts moved below the money and level badge.
+- **Achievements and daily challenges:** 23 achievements and 3 daily challenges (new every local midnight) with
+  money and XP rewards, a corner toast, and a screen on the main menu or the J key. Graphics switch moved to
+  Shift+J. New file `js/game/71-achievements.js` and a shared event bus, `window.SWEV`.
 - **Mod shop and garages in the open world:** Island Customs on the Coast Road repaints vehicles (16 colours,
   gloss, metallic, matte or chrome), fits engine, brakes, tyres and armour upgrades in three stages each, and
   repairs damaged cars. Two garages (by the harbour and on the headland) keep up to six vehicles with their paint

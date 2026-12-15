@@ -135,7 +135,7 @@
       if (typeof exitCar == 'function') exitCar();
       came.parked = true;
     }
-    WR.active = { spot: s, came, money: MONEY, kind };
+    WR.active = { spot: s, came, money: MONEY, wallet: bank(), kind };
     window.SCREEN = null;
     GMODE = kind; // the race runs in its own mode; Free mode's save stays as it was
     RC.world = { buttons };
@@ -172,8 +172,13 @@
     // on foot beside the vehicle you came in, or at the start point
     const c = a.came && CARS.includes(a.came) ? a.came : null,
       s = a.spot;
-    let x = s.x,
-      z = s.z;
+    // a few metres beside the start point, not inside its beam
+    let x = s.x + Math.cos(s.yaw) * 5,
+      z = s.z - Math.sin(s.yaw) * 5;
+    {
+      const q = nearestFree(x, z);
+      if (q) ({ x, z } = q);
+    }
     if (c) {
       const q = nearestFree(c.p.x + Math.cos(c.yaw) * 2.2, c.p.z - Math.sin(c.yaw) * 2.2);
       if (q) ({ x, z } = q);
@@ -184,7 +189,8 @@
     rig.visible = true;
     if (c) c.keep = false;
     say('', 0.01); // the race's start line message
-    MONEY = a.money + (a.won || 0);
+    // rewards paid into the wallet during the race (achievements, challenges) are kept too
+    MONEY = a.money + (a.won || 0) + Math.max(0, bank() - a.wallet);
     if (a.won) feed('Race winnings: $' + a.won, 'money');
     saveGame();
     try {
@@ -196,7 +202,12 @@
   // ---------- start points on the island and on the map ----------
   TICK.push(() => {
     if (!hub() || RC.on || !ready()) return;
-    for (const s of WR.spots) if (Math.hypot(P.p.x - s.x, P.p.z - s.z) < 140) mark(s.x, s.z, 2.4, 0xf2b84b, 9);
+    for (const s of WR.spots) {
+      const d = Math.hypot(P.p.x - s.x, P.p.z - s.z),
+        dc = Math.hypot(C.position.x - s.x, C.position.z - s.z);
+      // a tall beam seen from far away; none while you (or the camera) stand in it
+      if (d < 140 && d > 3.2 && dc > 3.2) mark(s.x, s.z, 2.4, 0xf2b84b, 9);
+    }
   });
   MAPDOTS.push(() =>
     hub() && ready()
