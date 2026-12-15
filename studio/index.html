@@ -224,7 +224,8 @@ function draw(d) {
   }
   // ---------- floor plan ----------
   const room = x => x ? `<section class="room" style="--c:${COL[x.dept] || '#ccc'}"><div class="rn">${esc(x.name)} <span class="st ${esc(x.state)}">${esc(x.state)}</span></div><div class="desks">${x.agent ? desk({ name: x.agent, role: x.role, model: x.model, state: x.state, c: COL[x.dept], say: sayOf(x) }) : ''}</div><div class="plant"></div></section>` : '';
-  const own = `<section class="room own" style="--c:${COL.owner}"><div class="rn">CEO's office <em>gives the orders</em></div><div class="desks">${desk({ name: d.owner || 'Owner', role: 'CEO, owner', model: 'human', state: 'working', c: '#f1ece0', say: 'Watching the studio' })}</div></section>`;
+  const ceoHere = !d.ceo || d.ceo.here !== false;
+  const own = `<section class="room own" style="--c:${COL.owner}"><div class="rn">CEO's office <em>${ceoHere ? 'gives the orders' : 'away · the lead is in charge'}</em></div><div class="desks">${desk({ name: d.owner || 'Owner', role: 'CEO, owner', model: 'human', state: ceoHere ? 'working' : 'idle', c: '#f1ece0', say: ceoHere ? 'Watching the studio' : 'Away' + (d.ceo && d.ceo.note ? ': ' + d.ceo.note : '') + ' · the lead runs the studio' })}</div></section>`;
   const bl = by('backlog');
   const meet = `<section class="room meet" style="--c:${COL.backlog}"><div class="rn">Meeting room <em>next wave</em></div><div class="board"><b>Planned next</b>${(bl && bl.items || []).slice(0, 8).map(i => `<div class="${i.done ? 'ok' : ''}">${esc(i.t)}</div>`).join('')}</div></section>`;
   const qa = by('qa');

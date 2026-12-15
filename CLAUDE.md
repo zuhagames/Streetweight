@@ -42,6 +42,13 @@ studio work: Zuha Games aims to be the next big studio.
 - **Departments (sonnet or haiku agents):** smaller and simpler tasks. Sonnet
   for real features, haiku for light work such as docs, smoke tests and small
   fixes. More opus agents only once the studio earns its first money.
+- **When the CEO is away** (out of the office or on a break): mark it with
+  `node tools/studio.mjs ceo away <note>`; the board shows the CEO inactive and
+  the lead in charge. The lead keeps running the studio: finishes the current
+  work, gives the departments their next tasks from the agreed plan and within
+  the agreed budget, and reports everything when the CEO is back
+  (`node tools/studio.mjs ceo here`). New updates, new budgets, merging to
+  `main` and adding people still wait for the CEO.
 - **One person per department for now.** When a department cannot keep up, the
   lead tells the CEO and asks to add a person to it; only the CEO allows it.
 - Departments: Graphics, Level Design, Gameplay, UI & Mobile, Platform, QA (the

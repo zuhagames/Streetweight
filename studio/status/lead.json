@@ -3,7 +3,7 @@
   "name": "Lead · Technical direction",
   "who": "Claude",
   "role": "Lead programmer and advisor to the departments",
-  "task": "Board: projects and the cost of every piece of work",
+  "task": "In charge while the CEO is away; preparing the 14:00 meeting",
   "state": "working",
   "progress": 75,
   "items": [
@@ -25,6 +25,10 @@
     }
   ],
   "log": [
+    {
+      "t": "2026-12-15T12:36:32.364Z",
+      "m": "CEO away until 14:00: the lead runs the studio"
+    },
     {
       "t": "2026-12-15T09:41:18.756Z",
       "m": "Merged Hill Circuit. Bridge Sprint switched off: unproven finish and it opens the story's closed bridge."
@@ -68,7 +72,7 @@
   ],
   "order": 0,
   "branch": "dev",
-  "updated": "2026-12-15T09:41:18.756Z",
+  "updated": "2026-12-15T12:36:32.364Z",
   "agent": "Claude",
   "model": "opus",
   "shipped": [

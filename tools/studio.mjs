@@ -129,6 +129,7 @@ function all() {
     studio: 'Zuha Games',
     project: 'Streetweight',
     owner: readJson('owner.json', {}).name || 'Owner',
+    ceo: readJson('ceo.json', { here: true }),
     founded: readJson('studio.json', {}).foundedAt || null,
     projects: readJson('projects.json', null),
     usage: usageCached(),
@@ -430,6 +431,11 @@ if (cmd === 'set') {
   o.log.unshift({ t: now(), m: rest.join(' ') });
   o.log = o.log.slice(0, 40);
   save(o);
+} else if (cmd === 'ceo') {
+  // ceo here | ceo away [note]: while the CEO is away the lead runs the studio (CLAUDE.md)
+  const c = { here: dept !== 'away', note: rest.join(' '), at: now() };
+  writeFileSync(join(ROOT, 'studio', 'ceo.json'), JSON.stringify(c, null, 1) + '\n');
+  console.log(c.here ? 'CEO is in the office' : 'CEO away: the lead runs the studio');
 } else if (cmd === 'budget') {
   // budget <usd> <update name>: start an update with a hard dollar limit; budget: show what is left
   const B = join(ROOT, 'studio', 'budget.json'),

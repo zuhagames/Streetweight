@@ -1,5 +1,5 @@
 {
- "at": "2026-12-15T12:28:20.164Z",
+ "at": "2026-12-15T12:36:43.534Z",
  "founded": "2026-12-15T08:40:00Z",
  "prices": {
   "opus": [
@@ -27,21 +27,21 @@
  "people": {
   "lead": {
    "all": {
-    "input": 1954,
-    "output": 663507,
-    "cacheRead": 207630404,
-    "cacheWrite": 2065370,
-    "calls": 923,
-    "cost": 71.33,
+    "input": 1970,
+    "output": 668946,
+    "cacheRead": 208857736,
+    "cacheWrite": 2071566,
+    "calls": 930,
+    "cost": 71.73,
     "model": "opus"
    },
    "studio": {
-    "input": 612,
-    "output": 194836,
-    "cacheRead": 69866355,
-    "cacheWrite": 626294,
-    "calls": 275,
-    "cost": 22.88,
+    "input": 628,
+    "output": 200275,
+    "cacheRead": 71093687,
+    "cacheWrite": 632490,
+    "calls": 282,
+    "cost": 23.29,
     "model": "opus"
    }
   },
@@ -169,21 +169,21 @@
  "models": {
   "opus": {
    "all": {
-    "input": 1954,
-    "output": 663507,
-    "cacheRead": 207630404,
-    "cacheWrite": 2065370,
-    "calls": 923,
-    "cost": 71.33,
+    "input": 1970,
+    "output": 668946,
+    "cacheRead": 208857736,
+    "cacheWrite": 2071566,
+    "calls": 930,
+    "cost": 71.73,
     "model": "opus"
    },
    "studio": {
-    "input": 612,
-    "output": 194836,
-    "cacheRead": 69866355,
-    "cacheWrite": 626294,
-    "calls": 275,
-    "cost": 22.88,
+    "input": 628,
+    "output": 200275,
+    "cacheRead": 71093687,
+    "cacheWrite": 632490,
+    "calls": 282,
+    "cost": 23.29,
     "model": "opus"
    }
   },
@@ -671,12 +671,21 @@
    "tokens": 1058190
   },
   {
-   "h": "",
-   "t": "2026-12-15T10:31:47.024Z",
-   "s": "Work in progress",
+   "h": "b3e5616",
+   "t": "2026-12-15T12:28:21.000Z",
+   "s": "Integrated GPU: weak preset and a reload rescue; board: Updates and Kč; Freebuff rules",
+   "merge": false,
    "dept": "lead",
    "cost": 2.73,
-   "tokens": 6677194,
+   "tokens": 6677194
+  },
+  {
+   "h": "",
+   "t": "2026-12-15T12:28:28.117Z",
+   "s": "Work in progress",
+   "dept": "lead",
+   "cost": 0.4,
+   "tokens": 1238983,
    "open": true
   },
   {
