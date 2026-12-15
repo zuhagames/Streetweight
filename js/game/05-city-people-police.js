@@ -1524,6 +1524,10 @@ function actorsStep(dt, now) {
   if (W.busted > 0) {
     W.busted -= dt;
     if (W.busted <= 0) endBust();
+  } else {
+    // safety net: something else ended the arrest (a cutscene, a reset), so the dark BUSTED slab must go
+    const be = document.getElementById('busted');
+    if (be.style.opacity === '1') be.style.opacity = 0;
   }
   for (const a of ACT) {
     if (a.gone) continue;

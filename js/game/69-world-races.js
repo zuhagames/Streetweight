@@ -198,6 +198,11 @@
     } catch (_) {}
   }
   WR.back = back;
+  // a race left any other way (the pause menu's Main menu) is no longer a race from the island
+  RC.hooks.leave.push(() => {
+    RC.world = null;
+    WR.active = null;
+  });
 
   // ---------- start points on the island and on the map ----------
   TICK.push(() => {

@@ -228,6 +228,8 @@ The game detects touch devices and switches to a dedicated layout:
 - **HUD for small screens:** health and the minimap sit top left, money and ammo top right. Tap the minimap for the
   big map (pinch to zoom). Tap the ammo panel for the weapon wheel.
 - **Menus** scroll on short landscape screens and the buttons are large enough to hit with a thumb.
+- **Touch settings:** Settings has a **Touch** tab on phones: button size (S, M, L), opacity, a left-handed layout
+  (stick on the right, buttons on the left) and camera sensitivity. They apply at once and are kept in the browser.
 - **Pixel budget:** phones render at a capped resolution that follows the adaptive scale. Shadows update every
   other frame.
 

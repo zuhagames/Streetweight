@@ -809,7 +809,8 @@
       const again = btn('Race again', 'go', () => RC.start(RC.kind));
       if (window.RACEMENU) btn('Change vehicle', '', () => RACEMENU.picker(RC.kind, { inRace: true }));
       btn('Modes', '', () => {
-        // a fresh page is the clean way out of a race; the menu opens the modes page again
+        // back to the menu in place (no page reload); a reload stays as the fallback
+        if (window.MENU && MENU.toMenu) return MENU.toMenu('modes');
         try {
           sessionStorage.setItem('sw-open', 'modes');
         } catch (_) {}
@@ -839,8 +840,12 @@
       })
     );
   }
-  // leave a race for good: the end screen, the HUD and every race vehicle go (the world hub uses it)
+  // leave a race for good: the end screen, the HUD, every race vehicle and the race state go. Used to go back to
+  // the main menu without a page reload, and by the world hub to go back to the city (68-world-races.js)
   RC.leave = () => {
+    RC.on = false; // first, so the race does not refuse to let the player out of its vehicle
+    RC.over = false;
+    RC.net = null;
     if (end) {
       end.remove();
       end = null;
@@ -848,7 +853,9 @@
     if (hud_) hud_.style.display = 'none';
     if (big) big.textContent = '';
     for (const c of RC.riders || []) dropRide(c);
-    Object.assign(RC, { on: false, over: false, riders: null, made: null, cleared: false, me: null });
+    RC.riders = RC.me = RC.made = null;
+    RC.cleared = false;
+    window.SCREEN = null;
     fire('leave');
   };
   RC.refreshEnd = () => {

@@ -75,10 +75,16 @@ body.is-mobile #ui-screens button{min-height:44px}
 body.ui-open #mctl,body.mc-map #mctl{display:none}
 #mctl{--bs:54px;--ss:44px;--fs:92px;position:fixed;inset:0;z-index:70;pointer-events:none;touch-action:none;font:700 9px/1 system-ui,sans-serif;letter-spacing:.3px;text-transform:uppercase;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
 #mctl .mb{position:absolute;left:0;top:0;pointer-events:auto;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;text-align:center;padding:3px;box-sizing:border-box;width:var(--bs);height:var(--bs);border-radius:50%;border:2px solid rgba(243,238,226,.3);background:rgba(11,22,28,.5);color:#f3eee2;font:inherit;letter-spacing:inherit;touch-action:none;-webkit-tap-highlight-color:transparent;transition:background .08s,border-color .08s;overflow:hidden;cursor:pointer}
+body.is-mobile #sw-speedo{bottom:auto!important;top:calc(8px + ${SAFE_T});font-size:20px!important}
+body.is-mobile.mc-race #sw-speedo{top:calc(70px + ${SAFE_T})}
 #mctl .mb svg{width:22px;height:22px;flex:none;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
-#mctl .mb span{display:block;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#mctl .mb span{display:block;max-width:100%;overflow:hidden;white-space:normal;overflow-wrap:anywhere;line-height:1.05;max-height:2.15em;opacity:1}
+#mctl .mb{opacity:var(--sw-mo,1)}
 #mctl .mb.s{width:var(--ss);height:var(--ss);font-size:8px;border-width:1.5px}
 #mctl .mb.long span{font-size:7px;letter-spacing:0}
+#mctl .mb.xl span{font-size:6.5px;letter-spacing:0}
+#mctl .mb.xl svg{display:none}
+#mctl .ctx .mb span,#mctl .sys .mb span{white-space:nowrap;max-height:none}
 #mctl .mb.s svg{width:17px;height:17px}
 #mctl .mb.on{background:rgba(242,184,75,.9);border-color:#ffd27a;color:#0b161c}
 #mctl .mb.lit{background:rgba(242,184,75,.45);border-color:#ffd27a}
@@ -89,6 +95,8 @@ body.ui-open #mctl,body.mc-map #mctl{display:none}
 #mctl .gas{border-color:rgba(127,192,160,.85);background:rgba(18,64,44,.55)}
 #mctl .gas.on{background:rgba(127,192,160,.95);border-color:#bff0d6;color:#0b161c}
 #mctl .mb[hidden]{display:none}
+#mctl.lefty .sys{left:auto;right:calc(10px + ${SAFE_R})}
+#mctl.lefty .ctx{right:auto;left:calc(10px + ${SAFE_L});justify-content:flex-start}
 #mctl .ctx{position:absolute;right:calc(10px + ${SAFE_R});display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end;max-width:56vw;pointer-events:none}
 #mctl .ctx:empty{display:none}
 #mctl .ctx .mb{position:static;width:auto;height:36px;padding:0 13px;border-radius:999px;font-size:10px;flex-direction:row}
@@ -232,7 +240,8 @@ body.mc-map #mmap{display:flex}
     if (b._label.textContent !== t) {
       b._label.textContent = t;
       b.setAttribute('aria-label', t);
-      b.classList.toggle('long', t.length > 7); // the game's own words can be long ("Hide in the dumpster")
+      b.classList.toggle('long', t.length > 5); // the game's own words can be long ("Hide in the dumpster"): smaller, and they wrap
+      b.classList.toggle('xl', t.length > 10);
     }
   };
 
@@ -425,7 +434,10 @@ body.mc-map #mmap{display:flex}
     };
   };
   const SZ = { bs: 54, ss: 44, fs: 92 };
-  const place = (b, x, y, d) => (b.style.transform = 'translate(' + (x - d / 2) + 'px,' + (y - d / 2) + 'px)');
+  // touch settings (72-touch-settings.js): button size, opacity, left-handed, look speed
+  const TS = () => window.TOUCHSET || { scale: 1, left: false, sens: 1 };
+  const flip = x => (TS().left ? innerWidth - x : x);
+  const place = (b, x, y, d) => (b.style.transform = 'translate(' + (flip(x) - d / 2) + 'px,' + (y - d / 2) + 'px)');
   // buttons spread evenly over a quarter circle (a little more) left of and above (cx, cy); returns the radius
   // used, which grows when the buttons would otherwise touch
   const A0 = (176 / 180) * Math.PI,
@@ -433,7 +445,7 @@ body.mc-map #mmap{display:flex}
   function arc(list, cx, cy, rMin, d) {
     const vis = list.filter(b => !b.hidden),
       n = vis.length;
-    const r = Math.max(rMin, n > 1 ? ((d + 8) * (n - 1)) / (A1 - A0) : 0);
+    const r = Math.max(rMin, n > 1 ? ((d + 14) * (n - 1)) / (A1 - A0) : 0);
     vis.forEach((b, i) => {
       const a = n > 1 ? A0 + ((A1 - A0) * i) / (n - 1) : (A0 + A1) / 2;
       place(b, cx + Math.cos(a) * r, cy + Math.sin(a) * r, d);
@@ -447,9 +459,10 @@ body.mc-map #mmap{display:flex}
       H = innerHeight,
       s = inset(),
       m = Math.min(W, H);
-    SZ.bs = Math.round(Math.max(46, Math.min(60, m * 0.13)));
+    const k = TS().scale || 1;
+    SZ.bs = Math.round(Math.max(46, Math.min(60, m * 0.13)) * k);
     SZ.ss = Math.round(SZ.bs * 0.8);
-    SZ.fs = Math.round(Math.max(78, Math.min(104, m * 0.22)));
+    SZ.fs = Math.round(Math.max(78, Math.min(104, m * 0.22)) * k);
     ctl.style.setProperty('--bs', SZ.bs + 'px');
     ctl.style.setProperty('--ss', SZ.ss + 'px');
     ctl.style.setProperty('--fs', SZ.fs + 'px');
@@ -464,13 +477,19 @@ body.mc-map #mmap{display:flex}
     const cx = W - s.r - 12 - SZ.fs / 2,
       cy = H - s.b - 12 - SZ.fs / 2;
     place(set.big, cx, cy, SZ.fs);
-    const r1 = arc(set.main, cx, cy, SZ.fs / 2 + SZ.bs / 2 + 10, SZ.bs),
-      r2 = arc(set.small, cx, cy, r1 + SZ.bs / 2 + SZ.ss / 2 + 6, SZ.ss);
+    const r1 = arc(set.main, cx, cy, SZ.fs / 2 + SZ.bs / 2 + 12, SZ.bs),
+      r2 = arc(set.small, cx, cy, r1 + SZ.bs / 2 + SZ.ss / 2 + 12, SZ.ss);
     ctx.style.bottom = Math.round(H - cy + r2 + SZ.ss / 2 + 8) + 'px';
     // the stick rests in the opposite corner
-    idle = { x: s.l + 26 + 66, y: H - s.b - 22 - 66 };
+    idle = { x: flip(s.l + 26 + 66), y: H - s.b - 22 - 66 };
+    ctl.classList.toggle('lefty', !!TS().left);
     if (sid === null) restStick();
   }
+
+  window.touchRelayout = () => {
+    lastMode = '';
+    layout();
+  };
 
   // ---------- labels and context buttons, from the game's own hints ----------
   const KC = {
@@ -628,7 +647,7 @@ body.mc-map #mmap{display:flex}
       }
       return;
     }
-    if (e.clientX < innerWidth * 0.45 && sid === null && !WH.open) {
+    if ((TS().left ? e.clientX > innerWidth * 0.55 : e.clientX < innerWidth * 0.45) && sid === null && !WH.open) {
       sid = e.pointerId;
       ox = e.clientX;
       oy = e.clientY;
@@ -657,7 +676,7 @@ body.mc-map #mmap{display:flex}
         dy = e.clientY - ly;
       lx = e.clientX;
       ly = e.clientY;
-      look(dx * 1.6, dy * 1.6);
+      look(dx * 1.6 * (TS().sens || 1), dy * 1.6 * (TS().sens || 1));
       e.preventDefault();
     }
   }

@@ -531,6 +531,8 @@
 #xmap .tip b{display:block;font:700 20px/1.1 var(--sw-hd,Bahnschrift,sans-serif);font-stretch:80%;margin-bottom:4px}#xmap .tip div{display:flex;justify-content:space-between;gap:18px;font-size:13.5px;line-height:1.55}#xmap .tip div i{font-style:normal;color:var(--sw-ochre,#f2b84b);white-space:nowrap}
 #xmap .bar{position:absolute;right:18px;bottom:16px;display:flex;gap:18px;font-size:13px;background:rgba(11,22,28,.86);padding:8px 14px;pointer-events:none}#xmap .bar kbd{font:700 12px var(--sw-tx,sans-serif);background:#f3eee2;color:#0b161c;padding:1px 6px;margin-right:5px}
 #xmap .way{margin-top:16px;padding:10px 8px;border-top:1px solid rgba(243,238,226,.2);font-size:13.5px;min-height:60px}#xmap .way b{display:block;font:700 24px/1.1 var(--sw-hd,Bahnschrift,sans-serif);color:#c99af0}
+body.xmap-on #ui-hud{visibility:hidden}
+body.is-mobile #xmap .leg{padding-right:72px}
 @media(max-width:640px){#xmap .leg{width:100%;bottom:auto;height:auto;max-height:34%;padding:12px}#xmap .bar{display:none}}`;
   document.head.appendChild(css);
   const root = document.createElement('div');
@@ -741,6 +743,7 @@
     for (const k in K) K[k] = 0;
     mouseAim = fireHeld = false;
     root.style.display = 'block';
+    document.body.classList.add('xmap-on');
     M.x = M.tx = P.p.x;
     M.z = M.tz = P.p.z;
     M.k = 1;
@@ -756,6 +759,7 @@
     M.open = false;
     clearTimeout(raf);
     root.style.display = 'none';
+    document.body.classList.remove('xmap-on');
     window.SCREEN = null;
     try {
       const q = R.domElement.requestPointerLock();

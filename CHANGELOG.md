@@ -22,6 +22,13 @@ finished and tested.
 
 - **Photo mode:** P (or the Photo button on a phone) pauses the game, hides the HUD and opens a free camera within
   40 m of the player, with field of view, brightness and filter controls. Space or the shutter saves a PNG.
+- **Beta bug fixes (UI and phones):** the bike speedometer sits at the top on phones, clear of the touch buttons;
+  touch button labels wrap or shrink and the buttons keep a wider gap; "Main menu" and "Modes" after a solo race go
+  back to the menu without reloading the page; the open map hides the HUD hints that overlapped its Close hint;
+  old centre texts no longer show behind the weapon wheel; story subtitles have a darker backing and shadow; the
+  BUSTED slab can no longer stay on screen if an arrest is cut short.
+- **Touch settings:** on phones, Settings has a Touch tab: button size (S, M, L), opacity, left-handed layout and
+  camera sensitivity. They are saved in the browser and apply at once.
 - **Mod shop and garages in the open world:** Island Customs on the Coast Road repaints vehicles (16 colours,
   gloss, metallic, matte or chrome), fits engine, brakes, tyres and armour upgrades in three stages each, and
   repairs damaged cars. Two garages (by the harbour and on the headland) keep up to six vehicles with their paint

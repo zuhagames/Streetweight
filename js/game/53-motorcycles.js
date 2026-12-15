@@ -2932,6 +2932,7 @@
     if (txt !== spdT) {
       if (!spd_) {
         spd_ = document.createElement('div');
+        spd_.id = 'sw-speedo'; // 60-mobile.js moves it clear of the touch buttons
         spd_.style.cssText =
           'position:fixed;left:50%;transform:translateX(-50%);bottom:16px;pointer-events:none;z-index:5;font:800 24px system-ui,sans-serif;color:#fff;text-shadow:0 2px 6px rgba(0,0,0,.9)';
         document.body.appendChild(spd_);

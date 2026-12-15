@@ -160,7 +160,7 @@
     RACE.start(kind, opts);
   }
   // the modes page and the vehicle picker (64-race-menu.js) start races and go back through these
-  window.MENU = { main: () => mainMenu(), race, ready: () => ready() };
+  window.MENU = { main: () => mainMenu(), race, ready: () => ready(), toMenu };
   // the network for later modules: who is here, and sending to them. h: handlers by message type
   const NET = (window.NET = {
     h: {},
@@ -356,7 +356,28 @@
     inGame = false;
     location.reload();
   };
+  // a finished or abandoned solo race goes back to the main menu in place. The race module can undo what it made
+  // (end screen, vehicles, state). The other solo modes still reload: story, jobs and contracts leave state all over the world.
+  function toMenu(page) {
+    releaseKeys();
+    saveGame();
+    RACE.leave();
+    const sp = document.getElementById('sw-speedo'),
+      sb = document.getElementById('sub');
+    if (sp) sp.textContent = ''; // the bike's speed and the last message must not hang over the menu
+    if (sb) sb.style.opacity = 0;
+    inGame = false;
+    GMODE = 'menu';
+    window.SCREEN = null;
+    MPX.frozen = true;
+    UI.close();
+    mainMenu();
+    if (page == 'modes') modesMenu();
+  }
   function leave() {
+    // a race started on the island (69-world-races.js) leaves Free mode's world behind it: that one still reloads
+    const fromIsland = window.WORLDRACE && WORLDRACE.active;
+    if (!MPX.on && window.RACE && RACE.leave && GMODE == RACE.kind && !started && !fromIsland) return toMenu();
     tellAll({ t: 'bye' });
     saveGame();
     setTimeout(() => location.reload(), 150);
