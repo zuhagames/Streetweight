@@ -2,7 +2,7 @@
   "dept": "lead",
   "name": "Lead · Technical direction",
   "who": "Claude",
-  "role": "Lead programmer",
+  "role": "Lead programmer and advisor to the departments",
   "task": "Board: projects and the cost of every piece of work",
   "state": "working",
   "progress": 75,
@@ -25,6 +25,10 @@
     }
   ],
   "log": [
+    {
+      "t": "2026-12-15T09:21:42.702Z",
+      "m": "CEO order: the lead advises the sonnet/haiku departments (precise briefs, questions instead of exploring) to save tokens."
+    },
     {
       "t": "2026-12-15T09:20:45.355Z",
       "m": "Merged UI & Mobile after review and tests: race end Modes returns in place, Free mode starts after it, world races still work."
@@ -56,7 +60,7 @@
   ],
   "order": 0,
   "branch": "dev",
-  "updated": "2026-12-15T09:20:45.407Z",
+  "updated": "2026-12-15T09:21:42.703Z",
   "agent": "Claude",
   "model": "opus",
   "shipped": [

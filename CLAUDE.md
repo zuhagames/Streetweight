@@ -12,6 +12,14 @@ aims to be the next big studio.
   does the hardest work itself (core systems, world hub, networking, tricky
   bugs), assigns work to the departments, reviews their branches and merges them
   into `dev`. It does not only give orders.
+- **Lead as advisor:** before a sonnet or haiku department starts, the lead writes
+  a precise brief from what it already knows: the files, functions and globals to
+  use, the approach, and how to test it. The department does not explore the
+  whole codebase. When it is stuck it stops and asks the lead (one short
+  question) instead of trying things. The lead answers, reviews the diff and
+  merges. Most of the studio's tokens go to the lead, so routine work moves to
+  the departments and the lead keeps to briefs, advice, review and the hardest
+  code.
 - **Only the departments a task needs:** a graphics task goes to Graphics, a UI
   task to UI & Mobile, and so on. No department is started just to keep it busy.
 - **QA Lab:** 10 haiku playtesters for test tasks the CEO gives, plus the human
