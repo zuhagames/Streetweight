@@ -89,6 +89,8 @@ window.SWEV =
     ['cash10k', 'Big Earner', 'Earn $10,000 in total.', 2, () => num('earned') >= 10000],
     ['heat4', 'Cold Nerves', 'Survive 2 minutes at 4 stars in a Heat Run.', 3, () => num('heat4') >= 120],
     ['heat5', 'Untouchable', 'Survive 5 minutes at 5 stars in a Heat Run.', 3, () => num('heat5') >= 300],
+    ['air5k', 'Air Show', 'Score 5000 in a Stunt Run.', 3, () => num('stuntBest') >= 5000],
+    ['combo8', 'Combo King', 'Reach a x8 combo in a Stunt Run.', 3, () => num('combo8') >= 1],
     ['daily1', 'Daily Grind', 'Complete a daily challenge.', 1, () => num('dailies') >= 1],
     ['daily10', 'Creature of Habit', 'Complete 10 daily challenges.', 3, () => num('dailies') >= 10],
   ].map(([id, name, desc, tier, ok]) => ({ id, name, desc, tier, ok }));
@@ -264,6 +266,16 @@ body.is-mobile #ach-toasts{top:calc(64px + env(safe-area-inset-top,0px))}
       count('wins');
       count(e.bike ? 'bikeWins' : 'carWins');
     }
+  });
+  EV.on('stunt:end', e => {
+    if (e.score > num('stuntBest')) C.stuntBest = e.score;
+    check();
+    save();
+  });
+  EV.on('stunt:combo8', () => {
+    bump('combo8');
+    check();
+    save();
   });
   EV.on('heat:end', e => {
     if (e.time > num('heat' + e.stars)) C['heat' + e.stars] = Math.floor(e.time);
@@ -503,6 +515,44 @@ body.is-mobile #ach-toasts{top:calc(64px + env(safe-area-inset-top,0px))}
         hr.append(d);
       }
       inn.append(hr);
+    }
+    const SR = window.STUNTRUN;
+    if (SR) {
+      inn.append(el('h2', '', 'Stunt Run'));
+      inn.append(
+        el(
+          'div',
+          'sub',
+          'Free mode, on a bike. 2 minutes: land jumps in a row for a combo up to x8. A crash loses the chain.'
+        )
+      );
+      const sr = el('div', 'row'),
+        d = el('div', 'c'),
+        b = el('button', '', SR.on ? 'Stop the run' : 'Stunt Run: start'),
+        bike = typeof P != 'undefined' && P.inCar && P.inCar.bike;
+      b.disabled = !SR.on && !bike;
+      if (b.disabled) b.style.opacity = '.4';
+      b.onclick = () => {
+        if (SR.on) {
+          SR.stop();
+          paint();
+        } else if (SR.start()) A.close();
+        else toast('Stunt Run', 'Cannot start', SR.why || 'Not available right now.');
+      };
+      d.append(el('b', '', 'Stunt Run'), el('span', '', bike ? 'Ready.' : 'Get on a bike first.'), el('div'), b);
+      sr.append(d);
+      const top = SR.best();
+      const t = el('div', 'c');
+      t.append(el('b', '', 'Best scores'));
+      t.append(
+        el(
+          'span',
+          '',
+          top.length ? top.map((x, i) => i + 1 + '. ' + x.score + ' (' + x.date + ')').join('   ') : 'none yet'
+        )
+      );
+      sr.append(t);
+      inn.append(sr);
     }
     screen.append(inn);
     screen.scrollTop = keepY;

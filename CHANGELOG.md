@@ -5,6 +5,8 @@ finished and tested.
 
 ## Unreleased (dev)
 
+- **Stunt Run (Free mode, on a bike):** 2 minutes of scored jumps with a x1 to x8 combo; top 5 scores saved, money and
+  XP reward. Start it from the Achievements screen. `js/game/76-stunts.js`, `window.STUNTRUN`. Two new achievements.
 - **Races start on the island:** in Free mode two start points (gold beams, R on the map) stand by the Coast Road
   start line and at the motocross park. Walk or drive in, press F, pick an event and a vehicle, and the race runs
   right there. "Back to the city" after the finish puts you next to the vehicle you came in, and the prize
