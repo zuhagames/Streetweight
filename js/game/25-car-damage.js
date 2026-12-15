@@ -400,7 +400,7 @@
       dz = hz - c.p.z,
       lf = dx * fw.x + dz * fw.z,
       ll = dx * L_.x + dz * L_.z;
-    const sev = Math.pow(cl((spd - 6) / 12, 0, 1.5), 1.15) * (other ? 0.8 : 1) * (0.85 + rnd() * 0.3);
+    const sev = Math.pow(cl((spd - 6) / 12, 0, 1.5), 1.15) * (other ? 0.8 : 1) * (0.85 + rnd() * 0.3) * (c.mArm || 1); // mArm: armour
     if (sev <= 0.01) return;
     D.touched = true;
     const fz = lf / (c.len * 0.5),
@@ -632,7 +632,7 @@
   // ---------- bullets ----------
   function carBulletHit(c, pt, dir, dmg, byP) {
     if (!c) return;
-    dmg = dmg || 1;
+    dmg = (dmg || 1) * (c.mArm || 1);
     const D = dmgOf(c),
       fw = carFw(c),
       L_ = carL(c),

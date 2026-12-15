@@ -5,6 +5,10 @@ finished and tested.
 
 ## Unreleased (dev)
 
+- **Mod shop and garages in the open world:** Island Customs on the Coast Road repaints vehicles (16 colours,
+  gloss, metallic, matte or chrome), fits engine, brakes, tyres and armour upgrades in three stages each, and
+  repairs damaged cars. Two garages (by the harbour and on the headland) keep up to six vehicles with their paint
+  and upgrades, saved in the browser. All three are on the map.
 - **Faster top presets:** High, Ultra and Maximum keep drawing above screen resolution, but within a pixel budget
   (Maximum at most about 6.6 megapixels). Before, Maximum on a 4K screen with 150 % scaling drew about
   5000 x 2800 pixels with every effect on. Grass blades use a cheap 4-tap sun shadow instead of the full soft

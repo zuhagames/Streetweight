@@ -1418,7 +1418,7 @@ html body #mp .dim{color:var(--sw-mist);font-size:13px}
     const owned = !!it.owned,
       eq = !!it.equipped;
     const short = !owned && !eq && typeof it.price === 'number' && typeof cash === 'number' && it.price > cash;
-    const label = eq ? 'Equipped' : owned ? 'Equip' : 'Buy for ' + money(it.price);
+    const label = it.act || (eq ? 'Equipped' : owned ? 'Equip' : 'Buy for ' + money(it.price)); // act: own button text
     return $(
       'div',
       { cls: 'buy' },
@@ -1484,7 +1484,7 @@ html body #mp .dim{color:var(--sw-mist);font-size:13px}
             'div',
             { cls: 'sh-items', 'data-keep': 'items' },
             ...items.map(i => {
-              const txt = i.equipped ? 'Equipped' : i.owned ? 'Owned' : money(i.price);
+              const txt = i.tag || (i.equipped ? 'Equipped' : i.owned ? 'Owned' : money(i.price)); // tag: own price text
               return $(
                 'button',
                 {
@@ -1509,7 +1509,10 @@ html body #mp .dim{color:var(--sw-mist);font-size:13px}
                 $('h3', { cls: 'dn', text: it.name }),
                 it.desc ? $('p', { cls: 'dd', text: it.desc }) : null,
                 bars(it.bars),
-                $('div', { cls: 'dprice', text: it.equipped ? 'Equipped' : it.owned ? 'Owned' : money(it.price) }),
+                $('div', {
+                  cls: 'dprice',
+                  text: it.tag || (it.equipped ? 'Equipped' : it.owned ? 'Owned' : money(it.price)),
+                }),
                 buyBtn(it, o.cash)
               )
             : $('div', { cls: 'sh-det' }, $('p', { cls: 'dim', text: 'Nothing in this category.' }))

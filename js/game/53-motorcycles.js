@@ -1902,7 +1902,8 @@
       // arcade grip: tight turns at speed (the cap is the sideways acceleration the tyres hold, in m/s²)
       const maxSt = lerp(0.62, 0.16, clamp(Math.abs(u) / 34, 0, 1)),
         lim =
-          ((c.bike == 'mx' ? 25 : 21) * (Math.abs(c.p.x - TRK.x) < 22 && Math.abs(c.p.z - TRK.z) < 31 ? 1.6 : 1)) /
+          ((c.mGrip || 1) *
+            ((c.bike == 'mx' ? 25 : 21) * (Math.abs(c.p.x - TRK.x) < 22 && Math.abs(c.p.z - TRK.z) < 31 ? 1.6 : 1))) /
           Math.max(Math.abs(u), 1);
       let yr =
         ((-c.steer * maxSt * u) / (sp.wb || 1.38)) *
@@ -1918,8 +1919,10 @@
       u = c.vx * fx + c.vz * fz;
       let w = c.vx * lx + c.vz * lz;
       let a = 0;
-      if (c.thr > 0) a = u < -0.5 ? 18 : sp.acc * (1 - Math.pow(clamp(u / sp.max, 0, 1), 2));
-      else if (c.thr < 0) a = u > 0.5 ? -16 : -4 * (1 - clamp(-u / 6, 0, 1));
+      // c.m*: mod shop upgrades (67-mod-shop.js)
+      if (c.thr > 0)
+        a = u < -0.5 ? 18 : sp.acc * (c.mAcc || 1) * (1 - Math.pow(clamp(u / (sp.max * (c.mMax || 1)), 0, 1), 2));
+      else if (c.thr < 0) a = u > 0.5 ? -16 * (c.mBrk || 1) : -4 * (1 - clamp(-u / 6, 0, 1));
       if (c.hb && Math.abs(u) > 0.3) a -= Math.sign(u) * 9;
       a -= u * 0.025 + Math.sign(u) * 0.35;
       if (!c.thr && !c.hb) a -= Math.sign(u) * 0.8;
@@ -2915,6 +2918,7 @@
           makeCar('sedan', x, -146, 0, { parked: true, paint: c });
   };
   MT.make = makeBike;
+  MT.paint = paint; // the shared paint material of one colour (67-mod-shop.js repaints bikes)
   MT.draw = draw; // pose a bike that another player rides (65-race-online.js)
   MT.throw = throwRider;
 

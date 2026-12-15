@@ -495,7 +495,7 @@ function crash(c, spd, hx, hz, nx, nz, other) {
   const first = c.cd <= 0;
   c.cd = 0.14;
   if (!first && spd < 6) return;
-  c.dmg += spd * spd * 0.0013 * (other ? 0.75 : 1);
+  c.dmg += spd * spd * 0.0013 * (other ? 0.75 : 1) * (c.mArm || 1);
   const fw = carFw(c),
     L_ = carL(c),
     lf = (hx - c.p.x) * fw.x + (hz - c.p.z) * fw.z,
@@ -1017,17 +1017,18 @@ function carStep(c, dt, now) {
     lz = -Math.sin(c.yaw);
   u = c.vx * fx + c.vz * fz;
   let w = c.vx * lx + c.vz * lz;
-  const MAXV = c.max;
+  const MAXV = c.max * (c.mMax || 1); // c.m*: mod shop upgrades (67-mod-shop.js)
   let a = 0;
-  if (c.thr > 0) a = (u < -0.5 ? 20 : 10.5 * (c.acc || 1) * (1 - cl(u / MAXV, 0, 1))) * c.thr;
-  else if (c.thr < 0) a = (u > 0.5 ? -20 : -5 * (1 - cl(-u / 9, 0, 1))) * -c.thr;
+  if (c.thr > 0)
+    a = (u < -0.5 ? 20 * (c.mBrk || 1) : 10.5 * (c.acc || 1) * (c.mAcc || 1) * (1 - cl(u / MAXV, 0, 1))) * c.thr;
+  else if (c.thr < 0) a = (u > 0.5 ? -20 * (c.mBrk || 1) : -5 * (1 - cl(-u / 9, 0, 1))) * -c.thr;
   if (c.hb) a -= Math.sign(u) * Math.min((Math.abs(u) / dt) * 0.5, c.parked ? 30 : 11);
   a -= u * 0.045 + Math.sign(u) * 0.4;
   if (!c.thr && !c.hb) a -= Math.sign(u) * 1.4;
   u += a * dt;
   if (!c.thr && Math.abs(u) < 0.25) u = 0;
   const grip = c.hb ? (c.parked ? 14 : 1.3) : Math.abs(w) > 4.5 ? 4.2 : 10;
-  w *= Math.exp(-grip * (c.gripK || 1) * dt);
+  w *= Math.exp(-grip * (c.gripK || 1) * (c.mGrip || 1) * dt);
   c.vx = fx * u + lx * w;
   c.vz = fz * u + lz * w;
   c.u = u;

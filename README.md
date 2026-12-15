@@ -103,6 +103,17 @@ shows your takedowns. Open a card to pick a vehicle before the start.
 - **R** puts you back on the track. After the finish you can race again, change the vehicle, or go back to the
   modes page.
 
+### Mod shop and garages
+
+In Story, Free mode and online, the island has a mod shop and two garages, all marked on the map.
+
+- **Island Customs** (orange **C**, east of town on the Coast Road): drive in, stop and press **F**. Repaint the
+  vehicle in 16 colours, pick a finish (gloss, metallic, matte or chrome), and fit engine, brakes, tyres and
+  armour upgrades in three stages each. A damaged car can be repaired here. Bikes get paint, engine, brakes and
+  tyres. Not while the police are after you.
+- **Garages** (blue **GR**, by the harbour and on the headland): drive in and press **F** to park the vehicle. It is
+  kept with its paint and upgrades, up to six vehicles. On foot, press **F** in any garage to take one out.
+
 ---
 
 ## Controls
