@@ -1,5 +1,5 @@
 {
- "at": "2026-12-15T12:57:41.395Z",
+ "at": "2026-12-15T12:58:46.706Z",
  "founded": "2026-12-15T08:40:00Z",
  "prices": {
   "opus": [
@@ -27,21 +27,21 @@
  "people": {
   "lead": {
    "all": {
-    "input": 1984,
-    "output": 672982,
-    "cacheRead": 209961179,
-    "cacheWrite": 2085784,
-    "calls": 936,
-    "cost": 72.15,
+    "input": 1992,
+    "output": 673853,
+    "cacheRead": 210548198,
+    "cacheWrite": 2089083,
+    "calls": 939,
+    "cost": 72.31,
     "model": "opus"
    },
    "studio": {
-    "input": 642,
-    "output": 204311,
-    "cacheRead": 72197130,
-    "cacheWrite": 646708,
-    "calls": 288,
-    "cost": 23.7,
+    "input": 650,
+    "output": 205182,
+    "cacheRead": 72784149,
+    "cacheWrite": 650007,
+    "calls": 291,
+    "cost": 23.86,
     "model": "opus"
    }
   },
@@ -169,21 +169,21 @@
  "models": {
   "opus": {
    "all": {
-    "input": 1984,
-    "output": 672982,
-    "cacheRead": 209961179,
-    "cacheWrite": 2085784,
-    "calls": 936,
-    "cost": 72.15,
+    "input": 1992,
+    "output": 673853,
+    "cacheRead": 210548198,
+    "cacheWrite": 2089083,
+    "calls": 939,
+    "cost": 72.31,
     "model": "opus"
    },
    "studio": {
-    "input": 642,
-    "output": 204311,
-    "cacheRead": 72197130,
-    "cacheWrite": 646708,
-    "calls": 288,
-    "cost": 23.7,
+    "input": 650,
+    "output": 205182,
+    "cacheRead": 72784149,
+    "cacheWrite": 650007,
+    "calls": 291,
+    "cost": 23.86,
     "model": "opus"
    }
   },
@@ -689,12 +689,21 @@
    "tokens": 1238983
   },
   {
-   "h": "",
-   "t": "2026-12-15T12:36:48.385Z",
-   "s": "Work in progress",
+   "h": "5cfb11f",
+   "t": "2026-12-15T12:57:42.000Z",
+   "s": "Studio: department meeting before the CEO meeting",
+   "merge": false,
    "dept": "lead",
    "cost": 1.16,
-   "tokens": 1413982,
+   "tokens": 1413982
+  },
+  {
+   "h": "",
+   "t": "2026-12-15T12:57:47.382Z",
+   "s": "Work in progress",
+   "dept": "lead",
+   "cost": 0.16,
+   "tokens": 591197,
    "open": true
   },
   {

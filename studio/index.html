@@ -57,6 +57,7 @@ h2 span{font:500 13px system-ui;color:var(--mist)}
 .plant{position:absolute;right:12px;bottom:12px;width:22px;height:22px;border-radius:50%;background:#2f6b45;box-shadow:6px -6px 0 -2px #3c8456,-6px -4px 0 -3px #2a5c3b}
 .kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px}
 .kpi{background:var(--panel);border:1px solid var(--line);padding:12px 14px}
+.kpi b .czk{font:600 13px/1.4 Archivo,sans-serif!important;opacity:.7;margin-top:4px;letter-spacing:0}
 .kpi b{display:block;font:900 30px/1 var(--hd);font-stretch:105%;font-variant-numeric:tabular-nums}
 .kpi span{color:var(--mist);font-size:13px}
 .kpi.money b{color:var(--ochre)}
@@ -261,7 +262,7 @@ function draw(d) {
       [tok(tot.out), 'tokens written by the team'],
       [fmt(tot.calls), 'model calls'],
       [pts && tot.cost ? usd(tot.cost / pts) : '–', 'cost per point'],
-    ].map(([v, l, c]) => `<div class="kpi ${c || ''}"><b>${esc(v)}</b><span>${l}</span></div>`).join('');
+    ].map(([v, l, c]) => `<div class="kpi ${c || ''}"><b>${String(v).includes("czk") ? v : esc(v)}</b><span>${l}</span></div>`).join('');
     const top = Math.max(0.01, ...rows.map(r => r.u.cost)), topM = Math.max(0.01, ...models.map(r => r.u.cost));
     document.getElementById('spendPeople').innerHTML = rows.length ? rows.map(r => `<div class="sr" style="--c:${COL[r.k] || '#888'}"><b>${esc(names[r.k] || r.k)}<small>${tok(tokens(r.u))} tokens · ${r.u.model}</small></b><div class="bar"><i style="width:${Math.max(1, r.u.cost / top * 100)}%"></i></div><em>${usd(r.u.cost)}</em></div>`).join('') : '<div class="note">Nothing spent in this period yet.</div>';
     document.getElementById('spendModels').innerHTML = models.map(r => `<div class="sr" style="--c:${MCOL[r.k] || '#888'}"><b>${esc(r.k)}<small>${tok(tokens(r.u))} tokens · ${tok(r.u.output)} written</small></b><div class="bar"><i style="width:${Math.max(1, r.u.cost / topM * 100)}%"></i></div><em>${usd(r.u.cost)}</em></div>`).join('');
