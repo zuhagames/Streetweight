@@ -133,6 +133,15 @@ function all() {
     projects: readJson('projects.json', null),
     usage: usageCached(),
     ledger: ledgers(),
+    updates: (() => {
+      // each update costs what all chats spent from its start until the next update started
+      const U = readJson('updates.json', []),
+        cur = ledgers().total.cost;
+      return U.map((u, i) => {
+        const end = i + 1 < U.length ? U[i + 1].startCost : cur;
+        return Object.assign({}, u, { cost: Math.round((end - u.startCost) * 100) / 100, open: i + 1 == U.length });
+      });
+    })(),
     at: now(),
     depts,
   };
@@ -428,6 +437,9 @@ if (cmd === 'set') {
   if (dept) {
     const b = { update: rest.join(' ') || 'update', limit: +dept, startCost: spent(), at: now() };
     writeFileSync(B, JSON.stringify(b, null, 1) + '\n');
+    const U = readJson('updates.json', []);
+    U.push(b);
+    writeFileSync(join(ROOT, 'studio', 'updates.json'), JSON.stringify(U, null, 1) + '\n');
     console.log('budget $' + b.limit + ' for ' + b.update);
   } else if (existsSync(B)) {
     const b = JSON.parse(readFileSync(B, 'utf8')),

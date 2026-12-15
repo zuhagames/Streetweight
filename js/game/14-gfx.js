@@ -668,14 +668,46 @@ function gfxApply(first) {
 }
 // a small, slow machine (a Celeron with 4 GB, for example) starts on Performance: the world is the same,
 // only the picture is smaller and the shadows, bloom and ambient light are off. The player can raise it in Settings.
+// Integrated graphics (Intel UHD/Iris, AMD Radeon Graphics/Vega in APUs) count as a weak PC whatever the RAM.
+const IGPU = (() => {
+  try {
+    const gl = R.getContext(),
+      ext = gl.getExtension('WEBGL_debug_renderer_info'),
+      name = ext ? gl.getParameter(ext.UNMASKED_RENDERER_WEBGL) : '';
+    window.GPUNAME = name;
+    return /intel|iris|uhd|\bvega\b|radeon\(tm\) graphics|radeon graphics|swiftshader|llvmpipe|microsoft basic/i.test(
+      name
+    );
+  } catch {
+    return false;
+  }
+})();
 const WEAKPC =
   !!(
     (navigator.deviceMemory && navigator.deviceMemory <= 4) ||
     (navigator.hardwareConcurrency && navigator.hardwareConcurrency <= 4)
-  ) || /[?&]weak=1/.test(location.search);
+  ) ||
+  /[?&]weak=1/.test(location.search) ||
+  IGPU;
 window.WEAKPC = WEAKPC;
+// Safety net: if a shader fails to compile or the GPU drops the context (integrated graphics run out of
+// texture units or memory), save the lightest settings and reload once instead of leaving a black screen.
+function gfxRescue(why) {
+  if (sessionStorage.getItem('sw-rescued')) return;
+  sessionStorage.setItem('sw-rescued', why);
+  try {
+    const s = JSON.parse(localStorage.getItem('sw-set') || '{}');
+    Object.assign(s, { gfx: 'potato', gfxAuto: true, shadows: false, bloom: false, ao: false, blur: false });
+    localStorage.setItem('sw-set', JSON.stringify(s));
+  } catch {}
+  location.reload();
+}
+R.debug.onShaderError = () => gfxRescue('shader');
+R.domElement.addEventListener('webglcontextlost', e => (e.preventDefault(), gfxRescue('context')));
 // Only the first start picks a preset for the player. A preset the player chose in Settings is kept on every
 // later start, even on a weak machine (gfxAuto marks a preset the game picked, which it may still lower).
+// a game-picked Balanced from before this check is lowered on integrated graphics too
+if (IGPU && SET.gfxAuto && SET.gfx == 'balanced') SET.gfx = '';
 if (!GQ[SET.gfx]) {
   SET.gfx = WEAKPC ? 'performance' : 'balanced';
   SET.gfxAuto = true;

@@ -1,5 +1,5 @@
 {
- "at": "2026-12-15T10:15:08.601Z",
+ "at": "2026-12-15T12:28:20.164Z",
  "founded": "2026-12-15T08:40:00Z",
  "prices": {
   "opus": [
@@ -27,21 +27,21 @@
  "people": {
   "lead": {
    "all": {
-    "input": 1840,
-    "output": 643165,
-    "cacheRead": 200058395,
-    "cacheWrite": 1922451,
-    "calls": 872,
-    "cost": 68.26,
+    "input": 1954,
+    "output": 663507,
+    "cacheRead": 207630404,
+    "cacheWrite": 2065370,
+    "calls": 923,
+    "cost": 71.33,
     "model": "opus"
    },
    "studio": {
-    "input": 498,
-    "output": 174494,
-    "cacheRead": 62294346,
-    "cacheWrite": 483375,
-    "calls": 224,
-    "cost": 19.82,
+    "input": 612,
+    "output": 194836,
+    "cacheRead": 69866355,
+    "cacheWrite": 626294,
+    "calls": 275,
+    "cost": 22.88,
     "model": "opus"
    }
   },
@@ -169,21 +169,21 @@
  "models": {
   "opus": {
    "all": {
-    "input": 1840,
-    "output": 643165,
-    "cacheRead": 200058395,
-    "cacheWrite": 1922451,
-    "calls": 872,
-    "cost": 68.26,
+    "input": 1954,
+    "output": 663507,
+    "cacheRead": 207630404,
+    "cacheWrite": 2065370,
+    "calls": 923,
+    "cost": 71.33,
     "model": "opus"
    },
    "studio": {
-    "input": 498,
-    "output": 174494,
-    "cacheRead": 62294346,
-    "cacheWrite": 483375,
-    "calls": 224,
-    "cost": 19.82,
+    "input": 612,
+    "output": 194836,
+    "cacheRead": 69866355,
+    "cacheWrite": 626294,
+    "calls": 275,
+    "cost": 22.88,
     "model": "opus"
    }
   },
@@ -653,12 +653,30 @@
    "tokens": 369000
   },
   {
-   "h": "",
-   "t": "2026-12-15T10:12:56.065Z",
-   "s": "Work in progress",
+   "h": "1e18fb4",
+   "t": "2026-12-15T10:15:08.000Z",
+   "s": "Studio: strict budget per update (budget command and rules)",
+   "merge": false,
    "dept": "lead",
    "cost": 0.32,
-   "tokens": 754098,
+   "tokens": 754098
+  },
+  {
+   "h": "cf841c6",
+   "t": "2026-12-15T10:31:47.000Z",
+   "s": "Studio: only dev and main on GitHub",
+   "merge": false,
+   "dept": "lead",
+   "cost": 0.33,
+   "tokens": 1058190
+  },
+  {
+   "h": "",
+   "t": "2026-12-15T10:31:47.024Z",
+   "s": "Work in progress",
+   "dept": "lead",
+   "cost": 2.73,
+   "tokens": 6677194,
    "open": true
   },
   {

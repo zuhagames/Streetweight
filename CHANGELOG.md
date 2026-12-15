@@ -5,6 +5,9 @@ finished and tested.
 
 ## Unreleased (dev)
 
+- Integrated graphics (Intel UHD/Iris, AMD APUs) start on the Performance preset with shadows and effects off. If a shader fails or the GPU drops the context, the game saves the lightest settings and reloads once instead of a black screen.
+- Studio board: Updates table (budget vs cost of each update), costs also in Kč, every chat's ledger.
+
 - **Stunt Run (Free mode, on a bike):** 2 minutes of scored jumps with a x1 to x8 combo; top 5 scores saved, money and
   XP reward. Start it from the Achievements screen. `js/game/76-stunts.js`, `window.STUNTRUN`. Two new achievements.
 - **Races start on the island:** in Free mode two start points (gold beams, R on the map) stand by the Coast Road

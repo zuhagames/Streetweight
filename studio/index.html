@@ -126,6 +126,7 @@ footer{padding:20px clamp(16px,4vw,44px) 30px;color:var(--mist);font-size:12px;m
 @media(max-width:1150px){.floor{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:900px){.two{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:600px){.floor{grid-template-columns:minmax(0,1fr)}.room{min-height:0}h1{font-size:24px}.owner{text-align:left}.qa .desk{width:96px}.sr{grid-template-columns:minmax(0,110px) minmax(0,1fr) 70px}}
+.czk{display:block;font-size:.68em;opacity:.6;font-weight:400;letter-spacing:0}
 </style>
 </head>
 <body>
@@ -151,6 +152,10 @@ footer{padding:20px clamp(16px,4vw,44px) 30px;color:var(--mist);font-size:12px;m
     <div class="note" id="priceNote"></div>
   </section>
 
+  <section class="card" style="margin-top:16px" id="updatesCard">
+    <h2>Updates <span>what each update cost against its budget</span></h2>
+    <div class="scroll"><table><thead><tr><th>Started</th><th>Update</th><th class="num">Budget</th><th class="num">Spent</th><th style="width:26%"></th></tr></thead><tbody id="updates"></tbody></table></div>
+  </section>
   <section class="card" style="margin-top:16px">
     <h2>Every chat <span id="chatSub">all Claude sessions of all Zuha Games projects, from studio/ledger</span></h2>
     <div class="scroll"><table><thead><tr><th>Last active</th><th>Project</th><th>Chat</th><th>Who worked</th><th class="num">Tokens</th><th class="num">Cost</th></tr></thead><tbody id="chats"></tbody></table></div>
@@ -188,7 +193,9 @@ const ini = n => String(n || '?').split(/\s+/).map(w => w[0]).join('').slice(0, 
 const cut = (t, n) => (t = String(t || '')).length > n ? t.slice(0, n - 1) + '…' : t;
 const fmt = n => Number(n || 0).toLocaleString();
 const tok = n => n >= 1e9 ? (n / 1e9).toFixed(2) + ' B' : n >= 1e6 ? (n / 1e6).toFixed(1) + ' M' : n >= 1e3 ? Math.round(n / 1e3) + ' k' : String(n | 0);
-const usd = n => '$' + Number(n || 0).toFixed(2);
+const CZK = 23; // approximate exchange rate, Kč per US dollar
+const usdOnly = n => '$' + Number(n || 0).toFixed(2);
+const usd = n => usdOnly(n) + '<small class="czk">' + Math.round(Number(n || 0) * CZK).toLocaleString('cs-CZ') + ' Kč</small>';
 const busy = s => s === 'working' || s === 'testing';
 const doneOf = x => (x.items || []).filter(i => i.done).length;
 let span = 'studio', last = null;
@@ -275,8 +282,9 @@ function draw(d) {
     ${r.here ? `<div class="big"><div>${usd(allCost)}<small>spent at API prices</small></div><div>${tok(allTok)}<small>tokens</small></div><div>${W.filter(w => !w.open).length}<small>pieces of work</small></div><div>${people.length + 1}<small>people</small></div></div>` : '<p>Not measured: built outside this studio\'s sessions.</p>'}
   </div>`).join('');
   const topW = Math.max(0.01, ...W.map(w => w.cost));
+  document.getElementById('updates').innerHTML = (d.updates || []).slice().reverse().map(u => `<tr><td>${esc(new Date(u.at).toLocaleString([], { day: 'numeric', month: 'numeric', hour: '2-digit', minute: '2-digit' }))}</td><td><b>${esc(u.update)}</b>${u.open ? ' <span class="st working">in progress</span>' : ''}</td><td class="num">${usd(u.limit)}</td><td class="num" style="color:${u.cost > u.limit ? '#e5533d' : 'inherit'}">${usd(u.cost)}</td><td><div class="bar" style="margin:0"><i style="width:${Math.min(100, Math.max(1, u.cost / u.limit * 100))}%;${u.cost > u.limit * 0.8 ? 'background:#e5533d' : ''}"></i></div></td></tr>`).join('') || '<tr><td colspan="5">No update has a budget yet.</td></tr>';
   const LG = d.ledger || { total: { cost: 0, tokens: 0 }, chats: [] };
-  document.getElementById('chatSub').textContent = `${LG.chats.length} chats · ${tok(LG.total.tokens)} tokens · ${usd(LG.total.cost)} in total`;
+  document.getElementById('chatSub').textContent = `${LG.chats.length} chats · ${tok(LG.total.tokens)} tokens · ${usdOnly(LG.total.cost)} (${Math.round(LG.total.cost * CZK).toLocaleString("cs-CZ")} Kč) in total`;
   document.getElementById('chats').innerHTML = LG.chats.map(c => `<tr><td>${esc(c.to ? new Date(c.to).toLocaleString([], { day: 'numeric', month: 'numeric', hour: '2-digit', minute: '2-digit' }) : '')}</td><td>${esc(c.project)}</td><td><code>${esc(c.session.slice(0, 8))}</code></td><td>${Object.keys(c.people).map(k => esc(names[k] || k)).join(', ')}</td><td class="num">${tok(c.tokens)}</td><td class="num">${usd(c.cost)}</td></tr>`).join('') || '<tr><td colspan="6">No chat has written a ledger yet.</td></tr>';
   document.getElementById('work').innerHTML = [...W].reverse().map(w => `<tr style="--c:${COL[w.dept] || '#888'}"><td>${esc(new Date(w.t).toLocaleString([], { day: 'numeric', month: 'numeric', hour: '2-digit', minute: '2-digit' }))}</td><td>${esc(names[w.dept] || w.dept)}</td><td class="wk">${w.h ? `<code style="color:var(--ochre);margin-right:6px">${esc(w.h)}</code>` : ''}${esc(w.s)}</td><td class="num">${tok(w.tokens)}</td><td class="num">${usd(w.cost)}</td><td><div class="bar" style="margin:0"><i style="width:${Math.max(1, w.cost / topW * 100)}%"></i></div></td></tr>`).join('') || '<tr><td colspan="6">No measured work yet.</td></tr>';
   // ---------- leaderboard and awards ----------

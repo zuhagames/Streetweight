@@ -42,6 +42,8 @@ studio work: Zuha Games aims to be the next big studio.
 - **Departments (sonnet or haiku agents):** smaller and simpler tasks. Sonnet
   for real features, haiku for light work such as docs, smoke tests and small
   fixes. More opus agents only once the studio earns its first money.
+- **One person per department for now.** When a department cannot keep up, the
+  lead tells the CEO and asks to add a person to it; only the CEO allows it.
 - Departments: Graphics, Level Design, Gameplay, UI & Mobile, Platform, QA (the
   human beta tester).
 
