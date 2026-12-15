@@ -5,6 +5,9 @@ finished and tested.
 
 ## Unreleased (dev)
 
+- Gamepad support (standard mapping): sticks, triggers, buttons, d-pad weapon slots, menu navigation, a connected toast and stick sensitivity / invert Y in Settings.
+- Installable PWA: web manifest, icons and an offline service worker (add ?nosw to skip it).
+
 - **Mod shop and garages in the open world:** Island Customs on the Coast Road repaints vehicles (16 colours,
   gloss, metallic, matte or chrome), fits engine, brakes, tyres and armour upgrades in three stages each, and
   repairs damaged cars. Two garages (by the harbour and on the headland) keep up to six vehicles with their paint

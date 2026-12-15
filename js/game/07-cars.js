@@ -988,6 +988,11 @@ function carStep(c, dt, now) {
     c.stIn = (K.KeyD ? 1 : 0) - (K.KeyA ? 1 : 0);
     c.thr = (K.KeyW ? 1 : 0) - (K.KeyS ? 1 : 0);
     c.hb = K.Space ? 1 : 0;
+    if (window.GPAD && GPAD.analog) {
+      // gamepad: analog steering and triggers (73-gamepad.js)
+      c.stIn = GPAD.steer;
+      c.thr = GPAD.thr;
+    }
   } else if (c.race && c.bot) {
     // a computer driver in a race: the same virtual keys the race bikes use, steering is analog
     const k = c.bot.keys;

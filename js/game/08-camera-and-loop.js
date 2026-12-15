@@ -113,7 +113,7 @@ function loop(now) {
   last = now;
   let ix = (K.KeyD ? 1 : 0) - (K.KeyA ? 1 : 0),
     iz = (K.KeyW ? 1 : 0) - (K.KeyS ? 1 : 0),
-    pad = navigator.getGamepads && [...navigator.getGamepads()].find(Boolean),
+    pad = !window.GPAD && navigator.getGamepads && [...navigator.getGamepads()].find(Boolean), // 73-gamepad.js replaces this
     padSprint = false,
     padAim = false,
     padFire = false;
@@ -131,6 +131,10 @@ function loop(now) {
     padSprint = pad.buttons[10].pressed;
     padAim = pad.buttons[6].pressed;
     padFire = pad.buttons[7].pressed;
+  }
+  if (window.GPAD && GPAD.on && (GPAD.mx || GPAD.my)) {
+    ix = GPAD.mx; // analog walking from the gamepad (73-gamepad.js)
+    iz = -GPAD.my;
   }
   let mag = Math.min(1, Math.hypot(ix, iz));
   if (mag < T.dead) mag = 0;

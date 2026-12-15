@@ -7,7 +7,7 @@
 // expects (SWM) before any handler sees it. Menus always get the real key (no translation while a menu is open).
 const SWDEF = {
   audio: { master: 100, mute: false, sfx: 100, weapons: 100, vehicles: 100, sirens: 100, ambience: 100 },
-  ctl: { sens: 100, aim: 100, invY: false },
+  ctl: { sens: 100, aim: 100, invY: false, gpSens: 100, gpInvY: false },
   gfx: { scale: 100, view: 100, grass: 100, fov: 60, fps: false },
   play: { blood: true, bullet: true, sub: true },
   hud: { minimap: true, mapSize: 1, cross: true, hitm: true, feed: true },
@@ -472,6 +472,9 @@ function swCtlBody() {
     swSlider('Mouse sensitivity', 'sens', 'ctl', 'sens', 25, 300, 5, pct),
     swSlider('Aim sensitivity (while aiming)', 'aim', 'ctl', 'aim', 25, 200, 5, pct),
     swTogRow('Invert mouse Y', 'ctl', 'invY', 't-invY'),
+    swH('Gamepad'),
+    swSlider('Gamepad stick sensitivity', 'gpsens', 'ctl', 'gpSens', 25, 300, 5, pct),
+    swTogRow('Invert gamepad Y', 'ctl', 'gpInvY', 't-gpinvY'),
     swH('Keys (click one, then press the new key)'),
     ...keys,
     swFixed('Aim', 'Right mouse button'),
