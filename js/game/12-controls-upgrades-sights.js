@@ -166,15 +166,24 @@ function actList() {
       add('Take cover', 'G');
   }
   add('Weapons and medicine', 'TAB');
-  add('Weapon shop', 'B');
+  if (GMODE == 'duel') add('Weapon shop', 'B'); // the shop key only works between duel rounds
   add('Menu', 'ESC');
   return a;
+}
+// a hint shows the key the player bound, not the default one
+const HINTCODE = { SPACE: 'Space', SHIFT: 'ShiftLeft', TAB: 'Tab' };
+function keyName(x) {
+  if (typeof SWKEYS == 'undefined' || typeof swBind != 'function') return x;
+  const code = HINTCODE[x] || (/^[A-Z]$/.test(x) ? 'Key' + x : /^[1-9]$/.test(x) ? 'Digit' + x : null),
+    a = code && SWKEYS.find(q => q[2] === code);
+  const b = a && swBind(a[0]);
+  return !b || b === code ? x : swLabel(b).toUpperCase();
 }
 function actStep(now) {
   if (now < actsT) return;
   actsT = now + 120;
   const html = actList()
-    .map(([l, k]) => '<div>' + l + k.map(x => '<b>' + x + '</b>').join('') + '</div>')
+    .map(([l, k]) => '<div>' + l + k.map(x => '<b>' + keyName(x) + '</b>').join('') + '</div>')
     .join('');
   if (html != actsWas) actsEl.innerHTML = actsWas = html;
 }

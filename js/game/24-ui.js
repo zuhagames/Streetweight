@@ -178,7 +178,9 @@ body.sw-scenery #ui-s-main{background:linear-gradient(90deg,rgba(11,22,28,.82) 0
 #ui-s-main .m-name{display:flex;align-items:center;gap:12px;font:600 13px var(--sw-tx);color:var(--sw-mist);margin-bottom:14px}
 #ui-s-main .m-name input{flex:1;font:700 22px/1 var(--sw-hd);font-stretch:75%;letter-spacing:.5px;padding:6px 2px;border-bottom:2px solid rgba(243,238,226,.2);color:var(--sw-bone)}
 #ui-s-main .m-name input:focus{border-bottom-color:var(--sw-ochre)}
-#ui-s-main .m-list{display:flex;flex-direction:column;gap:6px}
+#ui-s-main .m-list{display:flex;flex-direction:column;gap:6px;flex:0 1 auto;min-height:0;overflow-y:auto;scrollbar-width:thin;padding-right:2px}
+#ui-s-main .it{flex:0 0 auto;white-space:nowrap}
+@media (max-height:780px){#ui-s-main .it{min-height:50px;font-size:24px}#ui-s-main .m-logo{font-size:clamp(46px,9.5vh,96px);margin-bottom:clamp(12px,3vh,30px)}}
 #ui-s-main .it{position:relative;display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:58px;padding:0 18px 0 22px;background:rgba(243,238,226,.06);border:1px solid rgba(243,238,226,.14);font:700 27px/1 var(--sw-hd);font-stretch:75%;text-transform:uppercase;letter-spacing:.8px;color:var(--sw-bone);transition:background .12s,color .12s;animation:rowIn .42s cubic-bezier(.2,.8,.2,1) both;animation-delay:calc(var(--i,0)*45ms)}
 #ui-s-main .it::before{content:'';position:absolute;left:0;top:-1px;bottom:-1px;width:5px;background:transparent}
 #ui-s-main .it .mt{font:600 14px var(--sw-tx);text-transform:none;letter-spacing:0;color:var(--sw-mist);font-variant-numeric:tabular-nums;white-space:nowrap}
@@ -194,7 +196,7 @@ body.sw-scenery #ui-s-main{background:linear-gradient(90deg,rgba(11,22,28,.82) 0
 #ui-s-main .m-status.err{color:#ffb2a4}
 #ui-s-main .m-top{position:absolute;top:24px;right:clamp(24px,5vw,88px);display:flex;gap:22px;align-items:center}
 #ui-s-main .m-money{font:700 44px/1 var(--sw-hd);font-stretch:75%;font-variant-numeric:tabular-nums;color:#e9f1d8;text-shadow:0 2px 12px rgba(0,0,0,.45)}
-#ui-s-main .m-on{display:flex;align-items:center;gap:8px;font:600 13px var(--sw-tx);color:var(--sw-mist)}
+#ui-s-main .m-on{display:flex;align-items:center;gap:8px;font:700 13px var(--sw-tx);color:var(--sw-bone);background:rgba(11,22,28,.66);padding:6px 10px;border-radius:999px}
 #ui-s-main .m-on i{width:8px;height:8px;background:#7fc0a0}
 #ui-s-main .m-on.off i{background:var(--sw-coral)}
 #ui-s-main .m-detail{position:absolute;right:clamp(24px,5vw,88px);bottom:84px;width:min(360px,34vw);background:rgba(11,22,28,.74);border-top:2px solid var(--sw-ochre);padding:14px 16px 16px}
@@ -325,7 +327,7 @@ body.sw-scenery #ui-s-main{background:linear-gradient(90deg,rgba(11,22,28,.82) 0
 #ui-s-pause .p-body{width:calc(100vw - 24px);top:calc(clamp(16px,4vh,34px) + 74px);bottom:84px}
 #ui-s-pause .p-row{grid-template-columns:1fr 60px 52px 60px 52px;font-size:13px;padding:8px 10px}
 #ui-s-pause .p-tabs{justify-content:flex-start;left:0;transform:none;padding:0 10px;width:100%}
-#ui-s-pause .p-body{left:0;transform:none}
+#ui-s-pause .p-body{left:12px;transform:none}
 #ui-s-pause .p-ctrl{grid-template-columns:1fr}
 #ui-s-shop .sh-body{grid-template-columns:1fr;grid-template-rows:auto minmax(120px,1fr) auto;top:98px;overflow-y:auto}
 #ui-s-shop .sh-cats{flex-direction:row;overflow-x:auto;overflow-y:hidden}
@@ -884,7 +886,7 @@ html body #mp .dim{color:var(--sw-mist);font-size:13px}
       type: 'text',
       maxlength: 14,
       value: o.name || '',
-      placeholder: 'Callsign',
+      placeholder: 'Your name',
       'aria-label': 'Callsign',
       'data-k': 'name',
       autocomplete: 'off',
@@ -982,11 +984,12 @@ html body #mp .dim{color:var(--sw-mist);font-size:13px}
     ['Prone', 'Z'],
     ['Take cover', 'G'],
     ['Use', 'F'],
-    ['Medicine', '4'],
+    ['Guns', '1 – 5'],
+    ['Medkit, painkillers, bandage', '6 7 8'],
     ['Aim', 'Right mouse'],
     ['Fire', 'Left mouse'],
     ['Weapons and medicine', 'Tab'],
-    ['Weapon shop', 'B'],
+    ['Weapon shop (Duel)', 'B'],
     ['Map', 'M'],
     ['Phone: accept or decline', 'Y / N'],
     ['Menu', 'Esc'],

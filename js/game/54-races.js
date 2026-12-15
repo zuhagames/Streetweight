@@ -588,8 +588,9 @@
         ' · ' +
         cf.laps +
         (cf.laps == 1 ? ' lap' : ' laps') +
-        ' · R: back on the track' +
-        (cf.takedown ? ' · Shift: boost' : ''),
+        (document.body.classList.contains('is-mobile') // a phone has buttons, not keys
+          ? ' · Reset: back on the track' + (cf.takedown ? ' · Boost button' : '')
+          : ' · R: back on the track' + (cf.takedown ? ' · Shift: boost' : '')),
       4
     );
     fire('start', kind, ch);

@@ -31,7 +31,7 @@
     SAFE_L = 'env(safe-area-inset-left,0px)';
   const css = `
 body.is-mobile{background:#000;touch-action:manipulation;overscroll-behavior:none;-webkit-tap-highlight-color:transparent}
-body.is-mobile #touch,body.is-mobile #help,body.is-mobile .hs,body.is-mobile #hint,body.is-mobile #keys,body.is-mobile #acts,body.is-mobile #cs-hint{display:none!important}
+body.is-mobile #touch,body.is-mobile #help,body.is-mobile .hs,body.is-mobile .p-hint,body.is-mobile #xmap .bar,body.is-mobile #hint,body.is-mobile #keys,body.is-mobile #acts,body.is-mobile #cs-hint{display:none!important}
 
 /* ---- HUD: health and minimap top left, money, ammo and the system buttons top right ---- */
 body.is-mobile #vitals{left:calc(10px + ${SAFE_L})!important;top:calc(8px + ${SAFE_T})!important;width:clamp(120px,26vw,190px)!important}
@@ -105,10 +105,11 @@ body.mc-wheel #mctl .mb:not(.guns),body.mc-wheel #mctl .ctx,body.mc-wheel #mctl 
 #mctl .jbase{width:132px;height:132px;margin:-66px 0 0 -66px;border:2px solid rgba(243,238,226,.4);background:radial-gradient(circle,rgba(243,238,226,.1),rgba(11,22,28,.18))}
 #mctl .jknob{width:54px;height:54px;margin:-27px 0 0 -27px;background:rgba(242,184,75,.82);box-shadow:0 2px 10px rgba(0,0,0,.4)}
 #mctl.live .jbase,#mctl.live .jknob{opacity:1;transition:none}
-#mmap{position:fixed;right:calc(10px + ${SAFE_R});top:calc(10px + ${SAFE_T});z-index:31;display:none;flex-direction:column;gap:8px}
+body.mc-map #ui-ammo,body.mc-map #ammo{display:none!important}
+#mmap{position:fixed;right:calc(10px + ${SAFE_R});top:calc(10px + ${SAFE_T});z-index:46;display:none;flex-direction:column;gap:8px}
 body.mc-map #mmap{display:flex}
 #mmap button{width:48px;height:48px;border-radius:50%;border:2px solid rgba(243,238,226,.4);background:rgba(11,22,28,.72);color:#f3eee2;font:700 20px system-ui,sans-serif;touch-action:none;padding:0}
-#mrot{position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);z-index:80;display:none;background:rgba(0,0,0,.74);color:#f3eee2;padding:14px 18px;border-radius:12px;font:600 14px/1.35 system-ui,sans-serif;text-align:center;max-width:78vw;pointer-events:auto}
+#mrot{position:fixed;left:50%;top:calc(8px + ${SAFE_T});transform:translateX(-50%);z-index:80;display:none;background:rgba(0,0,0,.74);color:#f3eee2;padding:14px 18px;border-radius:12px;font:600 14px/1.35 system-ui,sans-serif;text-align:center;max-width:78vw;pointer-events:none}
 `;
   const st = document.createElement('style');
   st.id = 'mob-css';
@@ -401,7 +402,7 @@ body.mc-map #mmap{display:flex}
   // a portrait hint: the picture is best sideways
   const rot = document.createElement('div');
   rot.id = 'mrot';
-  rot.textContent = 'Turn the phone sideways for the best view. Tap to hide.';
+  rot.textContent = 'Turn the phone sideways for the best view.';
   rot.addEventListener('pointerdown', () => {
     rot.style.display = 'none';
     rot.dataset.gone = '1';

@@ -113,7 +113,7 @@
         ),
         it(
           'friends',
-          'Private lobby with friends',
+          'Private lobby',
           'Share a PIN. Roam the island together or fight a duel, first to five rounds.',
           () => friendsMenu()
         ),

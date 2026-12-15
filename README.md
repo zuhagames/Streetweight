@@ -122,24 +122,25 @@ In Story, Free mode and online, the island has a mod shop and two garages, all m
 
 Every action can be rebound in **Settings → Controls**.
 
-| Action                     | Key                      |
-| -------------------------- | ------------------------ |
-| Move                       | `W` `A` `S` `D`          |
-| Sprint                     | `Left Shift`             |
-| Jump                       | `Space`                  |
-| Crouch / Prone             | `C` / `Z`                |
-| Take cover                 | `G`                      |
-| Use / enter or leave a car | `F`                      |
-| Shoot / Aim                | Left mouse / Right mouse |
-| Reload                     | `R`                      |
-| Switch shoulder side       | `V`                      |
-| Lean left / right          | `Q` / `E`                |
-| Weapon wheel (hold)        | `Tab`                    |
-| Weapons                    | `1` `2` `3` `5` `6`      |
-| Medicine                   | `4`                      |
-| Weapon shop                | `B`                      |
-| Map                        | `M`                      |
-| Pause menu                 | `Esc`                    |
+| Action                         | Key                      |
+| ------------------------------ | ------------------------ |
+| Move                           | `W` `A` `S` `D`          |
+| Sprint                         | `Left Shift`             |
+| Jump                           | `Space`                  |
+| Crouch / Prone                 | `C` / `Z`                |
+| Take cover                     | `G`                      |
+| Use / enter or leave a car     | `F`                      |
+| Shoot / Aim                    | Left mouse / Right mouse |
+| Reload                         | `R`                      |
+| Switch shoulder side           | `V`                      |
+| Lean left / right              | `Q` / `E`                |
+| Weapon wheel (hold)            | `Tab`                    |
+| Guns                           | `1` – `5`                |
+| Medkit / painkillers / bandage | `6` / `7` / `8`          |
+| Holster                        | `9`                      |
+| Weapon shop (Duel only)        | `B`                      |
+| Map                            | `M`                      |
+| Pause menu                     | `Esc`                    |
 
 ### Vehicles
 

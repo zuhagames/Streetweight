@@ -399,8 +399,9 @@ function peMountMenu() {
     box = document.createElement('div');
     box.className = 'pe-panel';
     box.style.cssText =
-      'position:fixed;right:26px;bottom:214px;z-index:60;width:186px;display:flex;flex-direction:column;gap:8px;align-items:stretch';
+      'position:fixed;right:26px;bottom:214px;z-index:75;width:186px;display:flex;flex-direction:column;gap:8px;align-items:stretch';
     const cvw = document.createElement('div');
+    cvw.className = 'pe-cvw';
     cvw.style.cssText =
       'position:relative;height:222px;border-radius:14px;overflow:hidden;background:radial-gradient(120% 90% at 50% 20%,rgba(120,140,190,.28),rgba(12,14,22,.82));border:1px solid rgba(255,255,255,.16);box-shadow:0 10px 30px rgba(0,0,0,.45)';
     const cv = document.createElement('div');
@@ -430,7 +431,15 @@ setInterval(() => {
   const on = peMenuOn();
   const box = document.querySelector('.pe-panel');
   if (on && !box) peMountMenu();
-  if (box) box.style.display = on ? 'flex' : 'none';
+  if (box) {
+    box.style.display = on ? 'flex' : 'none';
+    // a phone held upright has no room beside the menu: only the button, in the bottom corner
+    const small = innerWidth < 600,
+      phone = document.body.classList.contains('is-mobile');
+    box.querySelector('.pe-cvw').style.display = small ? 'none' : '';
+    box.style.bottom = small ? '16px' : phone ? '12px' : '214px';
+    box.style.width = small ? '150px' : '186px';
+  }
   if (!on && PEV.on && !peEl) PEV.on = false;
 }, 350);
 
