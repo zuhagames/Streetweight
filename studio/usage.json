@@ -1,5 +1,5 @@
 {
- "at": "2026-12-15T09:20:45.463Z",
+ "at": "2026-12-15T09:31:50.284Z",
  "founded": "2026-12-15T08:40:00Z",
  "prices": {
   "opus": [
@@ -27,21 +27,21 @@
  "people": {
   "lead": {
    "all": {
-    "input": 1698,
-    "output": 606330,
-    "cacheRead": 181464187,
-    "cacheWrite": 1809920,
-    "calls": 817,
-    "cost": 62.91,
+    "input": 1736,
+    "output": 614824,
+    "cacheRead": 187472856,
+    "cacheWrite": 1825422,
+    "calls": 832,
+    "cost": 64.4,
     "model": "opus"
    },
    "studio": {
-    "input": 356,
-    "output": 137659,
-    "cacheRead": 43700138,
-    "cacheWrite": 370844,
-    "calls": 169,
-    "cost": 14.46,
+    "input": 394,
+    "output": 146153,
+    "cacheRead": 49708807,
+    "cacheWrite": 386346,
+    "calls": 184,
+    "cost": 15.96,
     "model": "opus"
    }
   },
@@ -98,41 +98,41 @@
   },
   "level": {
    "all": {
-    "input": 112,
-    "output": 67186,
-    "cacheRead": 7981167,
-    "cacheWrite": 200999,
-    "calls": 56,
-    "cost": 1.97,
+    "input": 132,
+    "output": 73108,
+    "cacheRead": 10031547,
+    "cacheWrite": 211162,
+    "calls": 66,
+    "cost": 2.26,
     "model": "sonnet"
    },
    "studio": {
-    "input": 112,
-    "output": 67186,
-    "cacheRead": 7981167,
-    "cacheWrite": 200999,
-    "calls": 56,
-    "cost": 1.97,
+    "input": 132,
+    "output": 73108,
+    "cacheRead": 10031547,
+    "cacheWrite": 211162,
+    "calls": 66,
+    "cost": 2.26,
     "model": "sonnet"
    }
   },
   "gameplay": {
    "all": {
-    "input": 62,
-    "output": 30000,
-    "cacheRead": 2685326,
-    "cacheWrite": 113733,
-    "calls": 31,
-    "cost": 0.85,
+    "input": 84,
+    "output": 41310,
+    "cacheRead": 3976435,
+    "cacheWrite": 198350,
+    "calls": 42,
+    "cost": 1.31,
     "model": "sonnet"
    },
    "studio": {
-    "input": 62,
-    "output": 30000,
-    "cacheRead": 2685326,
-    "cacheWrite": 113733,
-    "calls": 31,
-    "cost": 0.85,
+    "input": 84,
+    "output": 41310,
+    "cacheRead": 3976435,
+    "cacheWrite": 198350,
+    "calls": 42,
+    "cost": 1.31,
     "model": "sonnet"
    }
   },
@@ -160,21 +160,21 @@
  "models": {
   "opus": {
    "all": {
-    "input": 1698,
-    "output": 606330,
-    "cacheRead": 181464187,
-    "cacheWrite": 1809920,
-    "calls": 817,
-    "cost": 62.91,
+    "input": 1736,
+    "output": 614824,
+    "cacheRead": 187472856,
+    "cacheWrite": 1825422,
+    "calls": 832,
+    "cost": 64.4,
     "model": "opus"
    },
    "studio": {
-    "input": 356,
-    "output": 137659,
-    "cacheRead": 43700138,
-    "cacheWrite": 370844,
-    "calls": 169,
-    "cost": 14.46,
+    "input": 394,
+    "output": 146153,
+    "cacheRead": 49708807,
+    "cacheWrite": 386346,
+    "calls": 184,
+    "cost": 15.96,
     "model": "opus"
    }
   },
@@ -191,21 +191,21 @@
   },
   "sonnet": {
    "all": {
-    "input": 468,
-    "output": 191538,
-    "cacheRead": 26302427,
-    "cacheWrite": 716436,
-    "calls": 233,
-    "cost": 6.34,
+    "input": 510,
+    "output": 208770,
+    "cacheRead": 29643916,
+    "cacheWrite": 811216,
+    "calls": 254,
+    "cost": 7.08,
     "model": "sonnet"
    },
    "studio": {
-    "input": 468,
-    "output": 191538,
-    "cacheRead": 26302427,
-    "cacheWrite": 716436,
-    "calls": 233,
-    "cost": 6.34,
+    "input": 510,
+    "output": 208770,
+    "cacheRead": 29643916,
+    "cacheWrite": 811216,
+    "calls": 254,
+    "cost": 7.08,
     "model": "sonnet"
    }
   }
@@ -378,18 +378,18 @@
    "t": "2026-12-15T08:47:50.000Z",
    "s": "Zuha Games studio board and studio rules",
    "merge": false,
-   "dept": "lead",
-   "cost": 1.55,
-   "tokens": 2994441
+   "dept": "gameplay",
+   "cost": 0.32,
+   "tokens": 764718
   },
   {
    "h": "21fba74",
    "t": "2026-12-15T08:48:14.000Z",
    "s": "Studio board: search description",
    "merge": false,
-   "dept": "lead",
-   "cost": 0.23,
-   "tokens": 604756
+   "dept": "gameplay",
+   "cost": 0.03,
+   "tokens": 83440
   },
   {
    "h": "ed090ac",
@@ -397,8 +397,8 @@
    "s": "Add achievements and daily challenges with a shared event bus",
    "merge": false,
    "dept": "gameplay",
-   "cost": 0.62,
-   "tokens": 1730323
+   "cost": 0.27,
+   "tokens": 882165
   },
   {
    "h": "9e89da7",
@@ -414,9 +414,9 @@
    "t": "2026-12-15T09:00:38.000Z",
    "s": "Races start on the island, player level, studio office board",
    "merge": false,
-   "dept": "lead",
-   "cost": 4.59,
-   "tokens": 10017720
+   "dept": "gameplay",
+   "cost": 0.02,
+   "tokens": 114822
   },
   {
    "h": "a268a8f",
@@ -432,36 +432,36 @@
    "t": "2026-12-15T09:03:08.000Z",
    "s": "Merge Gameplay department: achievements, daily challenges, Heat Run",
    "merge": true,
-   "dept": "lead",
-   "cost": 1.4,
-   "tokens": 5478070
+   "dept": "gameplay",
+   "cost": 0,
+   "tokens": 0
   },
   {
    "h": "caf0c3e",
    "t": "2026-12-15T09:03:38.000Z",
    "s": "Merge Platform department: gamepad and installable app",
    "merge": true,
-   "dept": "lead",
-   "cost": 0.25,
-   "tokens": 948769
+   "dept": "gameplay",
+   "cost": 0,
+   "tokens": 0
   },
   {
    "h": "3d83a67",
    "t": "2026-12-15T09:05:14.000Z",
    "s": "Studio rules: the CEO's orders, only the departments a task needs, QA Lab",
    "merge": false,
-   "dept": "lead",
-   "cost": 0.67,
-   "tokens": 2576336
+   "dept": "gameplay",
+   "cost": 0,
+   "tokens": 0
   },
   {
    "h": "6cb29eb",
    "t": "2026-12-15T09:05:46.000Z",
    "s": "Studio board: token count update",
    "merge": false,
-   "dept": "lead",
-   "cost": 0.33,
-   "tokens": 1316997
+   "dept": "gameplay",
+   "cost": 0,
+   "tokens": 0
   },
   {
    "h": "3bfc56c",
@@ -477,27 +477,27 @@
    "t": "2026-12-15T09:11:09.000Z",
    "s": "Merge Graphics department: photo mode",
    "merge": true,
-   "dept": "lead",
-   "cost": 0.42,
-   "tokens": 1669888
+   "dept": "gameplay",
+   "cost": 0,
+   "tokens": 0
   },
   {
    "h": "b0c507c",
    "t": "2026-12-15T09:11:10.000Z",
    "s": "Studio board: Graphics shipped photo mode",
    "merge": false,
-   "dept": "lead",
-   "cost": 0.09,
-   "tokens": 338203
+   "dept": "gameplay",
+   "cost": 0,
+   "tokens": 0
   },
   {
    "h": "52dbda3",
    "t": "2026-12-15T09:11:38.000Z",
    "s": "Studio board: the live server no longer rewrites usage.json",
    "merge": false,
-   "dept": "lead",
-   "cost": 0.25,
-   "tokens": 1019495
+   "dept": "gameplay",
+   "cost": 0,
+   "tokens": 0
   },
   {
    "h": "e90f99f",
@@ -513,9 +513,63 @@
    "t": "2026-12-15T09:20:45.000Z",
    "s": "Merge UI & Mobile department: tester bugs and touch settings",
    "merge": true,
+   "dept": "gameplay",
+   "cost": 0,
+   "tokens": 0
+  },
+  {
+   "h": "b97a7c5",
+   "t": "2026-12-15T09:20:46.000Z",
+   "s": "Studio board: projects and the cost of every piece of work",
+   "merge": false,
+   "dept": "gameplay",
+   "cost": 0,
+   "tokens": 0
+  },
+  {
+   "h": "f456d09",
+   "t": "2026-12-15T09:21:43.000Z",
+   "s": "Studio rules: the lead advises the departments to save tokens",
+   "merge": false,
+   "dept": "gameplay",
+   "cost": 0,
+   "tokens": 0
+  },
+  {
+   "h": "848c93d",
+   "t": "2026-12-15T09:24:36.000Z",
+   "s": "Motorbikes: MOTO.onStunt hook for landed jumps",
+   "merge": false,
+   "dept": "gameplay",
+   "cost": 0,
+   "tokens": 0
+  },
+  {
+   "h": "e7faca0",
+   "t": "2026-12-15T09:30:50.000Z",
+   "s": "Add Stunt Run: scored bike jumps with a combo, best scores and two achievements",
+   "merge": false,
+   "dept": "gameplay",
+   "cost": 0.43,
+   "tokens": 1255662
+  },
+  {
+   "h": "cf1f901",
+   "t": "2026-12-15T09:31:01.000Z",
+   "s": "Merge Gameplay department: Stunt Run",
+   "merge": true,
    "dept": "lead",
-   "cost": 2.77,
-   "tokens": 9928940
+   "cost": 13.76,
+   "tokens": 41702067
+  },
+  {
+   "h": "",
+   "t": "2026-12-15T09:31:01.232Z",
+   "s": "Work in progress",
+   "dept": "lead",
+   "cost": 0.3,
+   "tokens": 1224251,
+   "open": true
   },
   {
    "h": "",
@@ -540,17 +594,17 @@
    "t": "2026-12-15T08:46:56.964Z",
    "s": "Work in progress",
    "dept": "level",
-   "cost": 1.97,
-   "tokens": 8249464,
+   "cost": 2.26,
+   "tokens": 10315949,
    "open": true
   },
   {
    "h": "",
-   "t": "2026-12-15T08:55:38.497Z",
+   "t": "2026-12-15T09:30:57.367Z",
    "s": "Work in progress",
    "dept": "gameplay",
    "cost": 0.02,
-   "tokens": 114822,
+   "tokens": 131396,
    "open": true
   },
   {

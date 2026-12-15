@@ -3,7 +3,7 @@
   "name": "Gameplay Department",
   "who": "Rook",
   "role": "Gameplay programmer",
-  "task": "Achievements, daily challenges and Heat Run: merged into dev",
+  "task": "Stunt Run: merged into dev",
   "state": "done",
   "progress": 100,
   "items": [
@@ -42,6 +42,18 @@
     {
       "t": "Heat Run entry, best times, achievements",
       "done": true
+    },
+    {
+      "t": "Stunt Run: start, timer, combo, HUD",
+      "done": false
+    },
+    {
+      "t": "Stunt Run: best scores, rewards, achievements",
+      "done": false
+    },
+    {
+      "t": "Stunt Run (76-stunts.js)",
+      "done": true
     }
   ],
   "log": [
@@ -52,10 +64,14 @@
   ],
   "order": 3,
   "branch": "studio/gameplay",
-  "updated": "2026-12-15T09:04:24.340Z",
+  "updated": "2026-12-15T09:31:50.172Z",
   "agent": "Rook",
   "model": "sonnet",
   "shipped": [
+    {
+      "t": "Stunt Run",
+      "at": "2026-12-15T09:31:50.097Z"
+    },
     {
       "t": "Heat Run police chase",
       "at": "2026-12-15T09:04:23.915Z"
