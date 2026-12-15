@@ -41,7 +41,7 @@ studio work: Zuha Games aims to be the next big studio.
   beta tester.
 - **Departments (sonnet or haiku agents):** smaller and simpler tasks. Sonnet
   for real features, haiku for light work such as docs, smoke tests and small
-  fixes. More opus agents only once the studio earns its first money.
+  fixes. More opus agents only when the CEO approves one (Noir in Graphics is the first).
 - **When the CEO is away** (out of the office or on a break): mark it with
   `node tools/studio.mjs ceo away <note>`; the board shows the CEO inactive and
   the lead in charge. The lead keeps running the studio: finishes the current
@@ -51,7 +51,8 @@ studio work: Zuha Games aims to be the next big studio.
   `main` and adding people still wait for the CEO.
 - **One person per department for now.** When a department cannot keep up, the
   lead tells the CEO and asks to add a person to it; only the CEO allows it.
-- People: Graphics: Pixel. Level Design: Atlas and Brick (sonnet, added by
+- People: Graphics: Pixel, and Noir (opus, approved by the CEO for horror
+  atmosphere work with a hard limit per update, first on Ratafak: $20). Level Design: Atlas and Brick (sonnet, added by
   the CEO). Gameplay: Rook. UI & Mobile: Mira. Platform: Volt. QA Lab: Ash, Bea,
   Cole, Dee, Eli, Fay, Gus, Ivy, Jun, Kit (haiku) and the human beta tester.
 - The published board (the claude.ai artifact) is shared by every lead chat and
