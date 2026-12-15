@@ -93,6 +93,8 @@ shows your takedowns. Open a card to pick a vehicle before the start.
 | **Street race**   | Sport 600, Naked 800                                | Two laps of the Coast Road on road bikes.                                                           |
 | **Supercar race** | Supercar, Brawler GT                                | Two laps of the Coast Road in supercars. A clean race: crashes only cost you time.                  |
 | **Takedown**      | Sedan, Taxi, Interceptor, Van, Supercar, Brawler GT | Two laps where contact is the point. Ram rivals into walls to wreck them, and they will try it too. |
+| **Hill Circuit**  | Sedan, Taxi, Interceptor, Van, Supercar, Brawler GT | Three laps against five drivers: coast, up Lookout Drive and back down, home through town.          |
+| **Bridge Sprint** | same cars                                           | Time trial, no rivals: the north-west coast and across the Vista Real Bridge. Best time and ghost.  |
 
 - **Vehicle picker:** each vehicle shows its top speed, acceleration, handling and weight. Pick a paint, and turn
   your ghost on or off. The game remembers your choice for each mode.

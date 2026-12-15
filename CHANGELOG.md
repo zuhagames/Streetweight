@@ -5,6 +5,8 @@ finished and tested.
 
 ## Unreleased (dev)
 
+- Two new race modes (74-tracks.js): Hill Circuit (3 laps with rivals, up Lookout Drive) and Bridge Sprint (solo time trial across the west bridge).
+
 - **Mod shop and garages in the open world:** Island Customs on the Coast Road repaints vehicles (16 colours,
   gloss, metallic, matte or chrome), fits engine, brakes, tyres and armour upgrades in three stages each, and
   repairs damaged cars. Two garages (by the harbour and on the headland) keep up to six vehicles with their paint

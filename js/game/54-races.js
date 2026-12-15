@@ -357,7 +357,11 @@
     return makePath(raw.slice(k).concat(raw.slice(0, k)));
   }
   const paths = {};
-  const pathOf = track => paths[track] || (paths[track] = track == 'mx' ? mxPath() : streetPath());
+  // more tracks plug in through RC.tracks[name] = () => path (74-tracks.js); path.fin: a point-to-point finish
+  RC.tracks = {};
+  RC.makePath = makePath;
+  const pathOf = track =>
+    paths[track] || (paths[track] = track == 'mx' ? mxPath() : RC.tracks[track] ? RC.tracks[track]() : streetPath());
 
   // ---------- screen ----------
   let hud_ = null,
@@ -634,6 +638,11 @@
       if (!r.best || t < r.best) r.best = t;
       if (lap >= CFG[RC.kind].laps) r.done = RC.t;
     }
+    // a point-to-point run (Bridge Sprint) ends at the finish distance, not after a lap
+    if (P_.fin && r.total >= P_.fin && !r.done) {
+      r.done = r.best = RC.t;
+      r.lap = 1;
+    }
   }
   // back on the track where it left it (a takedown victim a little further back), repaired, rolling
   function respawn(c, back) {
@@ -680,7 +689,7 @@
       [tx, tz] = P_.pt(r.s + look, b.tl),
       err = turn(Math.atan2(tx - c.p.x, tz - c.p.z) - c.yaw);
     let curve = 0;
-    for (let d = 0, far = (sp * sp) / 26 + 8; d < far; d += 3)
+    for (let d = 0, far = (sp * sp) / (cf.brakeK || 26) + 8; d < far; d += 3)
       curve = Math.max(curve, Math.abs(turn(P_.heading(r.s + d + 4) - P_.heading(r.s + d))) / 4);
     const help = gap > 30 ? 0.9 : gap < -30 ? 1.08 : 1; // the field stays together
     const top = c.max * b.skill * help * (r.done ? 0.5 : 1),
@@ -776,15 +785,13 @@
     if (document.pointerLockElement) document.exitPointerLock();
     end = el('div', 'rc-end');
     end.innerHTML = '<div class="box"><h2></h2><p></p><div class="list"></div><div class="btns"></div></div>';
-    end.querySelector('h2').textContent = pos == 1 ? 'You win!' : 'You finished ' + nth(pos);
+    end.querySelector('h2').textContent = cf.solo ? 'Finished' : pos == 1 ? 'You win!' : 'You finished ' + nth(pos);
     end.querySelector('p').textContent =
       cf.name +
       ' · ' +
       clock_(me.done) +
       (raceRec ? ' (new record)' : st.bestRace ? ' · record ' + clock_(st.bestRace) : '') +
-      ' · best lap ' +
-      (me.best ? clock_(me.best) : '–') +
-      (lapRec ? ' (new record)' : '') +
+      (cf.solo ? '' : ' · best lap ' + (me.best ? clock_(me.best) : '–') + (lapRec ? ' (new record)' : '')) +
       (cf.takedown ? ' · ' + me.takedowns + ' takedown' + (me.takedowns == 1 ? '' : 's') : '');
     fillList(rank);
     const btns = end.querySelector('.btns'),
@@ -967,15 +974,18 @@
             ? 'best lap ' + clock_(me.race.best)
             : cf.name;
     if (cf.takedown) sub += ' · takedowns ' + me.race.takedowns;
+    if (cf.solo) sub = me.race.off > 12 ? 'OFF THE TRACK · press R' : cf.name; // a time trial: no lap, no rivals
     hud_.innerHTML =
-      'LAP ' +
-      lap +
-      '/' +
-      cf.laps +
-      ' &nbsp;·&nbsp; ' +
-      nth(pos) +
-      ' of ' +
-      (RC.riders.length + (RC.ext || []).length) +
+      (cf.solo
+        ? Math.max(0, Math.round(RC.path.fin - me.race.total)) + ' m to go'
+        : 'LAP ' +
+          lap +
+          '/' +
+          cf.laps +
+          ' &nbsp;·&nbsp; ' +
+          nth(pos) +
+          ' of ' +
+          (RC.riders.length + (RC.ext || []).length)) +
       ' &nbsp;·&nbsp; ' +
       clock_(RC.t) +
       '<small>' +
