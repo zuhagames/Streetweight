@@ -3,7 +3,7 @@
   "name": "Lead · Technical direction",
   "who": "Claude",
   "role": "Lead programmer",
-  "task": "World hub: activities start where they are on the island, one profile for all modes",
+  "task": "Board: projects and the cost of every piece of work",
   "state": "working",
   "progress": 75,
   "items": [
@@ -25,6 +25,10 @@
     }
   ],
   "log": [
+    {
+      "t": "2026-12-15T09:20:45.355Z",
+      "m": "Merged UI & Mobile after review and tests: race end Modes returns in place, Free mode starts after it, world races still work."
+    },
     {
       "t": "2026-12-15T09:11:09.841Z",
       "m": "Merged Graphics (photo mode) after a test with every module: P pauses and hides the HUD, Esc restores. No errors."
@@ -52,7 +56,7 @@
   ],
   "order": 0,
   "branch": "dev",
-  "updated": "2026-12-15T09:11:09.841Z",
+  "updated": "2026-12-15T09:20:45.407Z",
   "agent": "Claude",
   "model": "opus",
   "shipped": [

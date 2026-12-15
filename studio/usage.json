@@ -1,5 +1,5 @@
 {
- "at": "2026-12-15T09:11:37.795Z",
+ "at": "2026-12-15T09:20:45.463Z",
  "founded": "2026-12-15T08:40:00Z",
  "prices": {
   "opus": [
@@ -27,21 +27,21 @@
  "people": {
   "lead": {
    "all": {
-    "input": 1642,
-    "output": 586844,
-    "cacheRead": 171606230,
-    "cacheWrite": 1758479,
-    "calls": 790,
-    "cost": 60.13,
+    "input": 1698,
+    "output": 606330,
+    "cacheRead": 181464187,
+    "cacheWrite": 1809920,
+    "calls": 817,
+    "cost": 62.91,
     "model": "opus"
    },
    "studio": {
-    "input": 300,
-    "output": 118173,
-    "cacheRead": 33842181,
-    "cacheWrite": 319403,
-    "calls": 142,
-    "cost": 11.69,
+    "input": 356,
+    "output": 137659,
+    "cacheRead": 43700138,
+    "cacheWrite": 370844,
+    "calls": 169,
+    "cost": 14.46,
     "model": "opus"
    }
   },
@@ -98,21 +98,21 @@
   },
   "level": {
    "all": {
-    "input": 98,
-    "output": 63868,
-    "cacheRead": 6589870,
-    "cacheWrite": 196599,
-    "calls": 49,
-    "cost": 1.79,
+    "input": 112,
+    "output": 67186,
+    "cacheRead": 7981167,
+    "cacheWrite": 200999,
+    "calls": 56,
+    "cost": 1.97,
     "model": "sonnet"
    },
    "studio": {
-    "input": 98,
-    "output": 63868,
-    "cacheRead": 6589870,
-    "cacheWrite": 196599,
-    "calls": 49,
-    "cost": 1.79,
+    "input": 112,
+    "output": 67186,
+    "cacheRead": 7981167,
+    "cacheWrite": 200999,
+    "calls": 56,
+    "cost": 1.97,
     "model": "sonnet"
    }
   },
@@ -138,21 +138,21 @@
   },
   "ui": {
    "all": {
-    "input": 150,
-    "output": 37334,
-    "cacheRead": 8931380,
-    "cacheWrite": 174196,
-    "calls": 75,
-    "cost": 1.7,
+    "input": 154,
+    "output": 40340,
+    "cacheRead": 9280814,
+    "cacheWrite": 176120,
+    "calls": 77,
+    "cost": 1.77,
     "model": "sonnet"
    },
    "studio": {
-    "input": 150,
-    "output": 37334,
-    "cacheRead": 8931380,
-    "cacheWrite": 174196,
-    "calls": 75,
-    "cost": 1.7,
+    "input": 154,
+    "output": 40340,
+    "cacheRead": 9280814,
+    "cacheWrite": 176120,
+    "calls": 77,
+    "cost": 1.77,
     "model": "sonnet"
    }
   }
@@ -160,21 +160,21 @@
  "models": {
   "opus": {
    "all": {
-    "input": 1642,
-    "output": 586844,
-    "cacheRead": 171606230,
-    "cacheWrite": 1758479,
-    "calls": 790,
-    "cost": 60.13,
+    "input": 1698,
+    "output": 606330,
+    "cacheRead": 181464187,
+    "cacheWrite": 1809920,
+    "calls": 817,
+    "cost": 62.91,
     "model": "opus"
    },
    "studio": {
-    "input": 300,
-    "output": 118173,
-    "cacheRead": 33842181,
-    "cacheWrite": 319403,
-    "calls": 142,
-    "cost": 11.69,
+    "input": 356,
+    "output": 137659,
+    "cacheRead": 43700138,
+    "cacheWrite": 370844,
+    "calls": 169,
+    "cost": 14.46,
     "model": "opus"
    }
   },
@@ -191,23 +191,376 @@
   },
   "sonnet": {
    "all": {
-    "input": 450,
-    "output": 185214,
-    "cacheRead": 24561696,
-    "cacheWrite": 710112,
-    "calls": 224,
-    "cost": 6.08,
+    "input": 468,
+    "output": 191538,
+    "cacheRead": 26302427,
+    "cacheWrite": 716436,
+    "calls": 233,
+    "cost": 6.34,
     "model": "sonnet"
    },
    "studio": {
-    "input": 450,
-    "output": 185214,
-    "cacheRead": 24561696,
-    "cacheWrite": 710112,
-    "calls": 224,
-    "cost": 6.08,
+    "input": 468,
+    "output": 191538,
+    "cacheRead": 26302427,
+    "cacheWrite": 716436,
+    "calls": 233,
+    "cost": 6.34,
     "model": "sonnet"
    }
   }
- }
+ },
+ "work": [
+  {
+   "h": "e03e771",
+   "t": "2026-12-14T10:21:32.000Z",
+   "s": "mobile: new touch controls and phone HUD layout; fix sound scheduling on slow frames",
+   "merge": false,
+   "dept": "lead",
+   "cost": 13.23,
+   "tokens": 35691709
+  },
+  {
+   "h": "1a81f51",
+   "t": "2026-12-14T10:21:32.000Z",
+   "s": "fix black textures, keep player's preset, cleaner adaptive performance",
+   "merge": false,
+   "dept": "lead",
+   "cost": 0,
+   "tokens": 0
+  },
+  {
+   "h": "c727e6b",
+   "t": "2026-12-14T10:21:32.000Z",
+   "s": "format game code with prettier",
+   "merge": false,
+   "dept": "lead",
+   "cost": 0,
+   "tokens": 0
+  },
+  {
+   "h": "24006e1",
+   "t": "2026-12-14T10:21:32.000Z",
+   "s": "restructure: vendor, data and game folders; assets work from file://",
+   "merge": false,
+   "dept": "lead",
+   "cost": 0,
+   "tokens": 0
+  },
+  {
+   "h": "c70582e",
+   "t": "2026-12-14T10:21:33.000Z",
+   "s": "detailed README, package.json scripts, .gitignore; version Beta 2.5",
+   "merge": false,
+   "dept": "lead",
+   "cost": 0.06,
+   "tokens": 172226
+  },
+  {
+   "h": "3da5997",
+   "t": "2026-12-14T10:23:19.000Z",
+   "s": "vehicle damage HUD: top-down car and motorbike outlines instead of boxes",
+   "merge": false,
+   "dept": "lead",
+   "cost": 0.25,
+   "tokens": 872376
+  },
+  {
+   "h": "8c50eba",
+   "t": "2026-12-14T11:07:38.000Z",
+   "s": "GitHub Pages ready, CI checks, better FPS counter, changelog",
+   "merge": false,
+   "dept": "lead",
+   "cost": 3.82,
+   "tokens": 30167297
+  },
+  {
+   "h": "6585f0c",
+   "t": "2026-12-14T12:16:47.000Z",
+   "s": "Race modes page, vehicle picker, ghost, supercar race and Takedown",
+   "merge": false,
+   "dept": "lead",
+   "cost": 10.85,
+   "tokens": 46392408
+  },
+  {
+   "h": "0b4f970",
+   "t": "2026-12-14T12:57:12.000Z",
+   "s": "Remove the parkour props",
+   "merge": false,
+   "dept": "lead",
+   "cost": 0.83,
+   "tokens": 5022875
+  },
+  {
+   "h": "2466111",
+   "t": "2026-12-14T14:47:20.000Z",
+   "s": "Online races in private lobbies, shared motorbikes",
+   "merge": false,
+   "dept": "lead",
+   "cost": 5.06,
+   "tokens": 20535029
+  },
+  {
+   "h": "e745c67",
+   "t": "2026-12-14T15:27:16.000Z",
+   "s": "rename online races to 66 (65 is the MX park)",
+   "merge": false,
+   "dept": "lead",
+   "cost": 0.32,
+   "tokens": 1287198
+  },
+  {
+   "h": "c02497a",
+   "t": "2026-12-14T15:40:46.000Z",
+   "s": "Fix Beta 2.6 headland: terrain shader, MX banners, grass on dirt",
+   "merge": false,
+   "dept": "lead",
+   "cost": 3.29,
+   "tokens": 11506957
+  },
+  {
+   "h": "ba3f70a",
+   "t": "2026-12-14T15:41:05.000Z",
+   "s": "Add a letter to Freebuff about the Beta 2.6 review",
+   "merge": false,
+   "dept": "lead",
+   "cost": 0,
+   "tokens": 0
+  },
+  {
+   "h": "ff32bf2",
+   "t": "2026-12-14T15:41:35.000Z",
+   "s": "Fix terrain shader: stray paren made the ground vanish",
+   "merge": false,
+   "dept": "lead",
+   "cost": 0.2,
+   "tokens": 507675
+  },
+  {
+   "h": "0a688f4",
+   "t": "2026-12-14T16:03:43.000Z",
+   "s": "Arcade bike handling: more grip, air steering, forgiving landings",
+   "merge": false,
+   "dept": "lead",
+   "cost": 0.88,
+   "tokens": 2428983
+  },
+  {
+   "h": "99633bb",
+   "t": "2026-12-14T16:27:52.000Z",
+   "s": "Faster top presets: pixel budget, cheap grass shadows, 12 taps on Max",
+   "merge": false,
+   "dept": "lead",
+   "cost": 1.82,
+   "tokens": 4960384
+  },
+  {
+   "h": "2fb440e",
+   "t": "2026-12-15T07:56:27.000Z",
+   "s": "Mod shop and garages in the open world",
+   "merge": false,
+   "dept": "lead",
+   "cost": 7.15,
+   "tokens": 16550849
+  },
+  {
+   "h": "17dfc2c",
+   "t": "2026-12-15T08:42:56.000Z",
+   "s": "Tester fixes, part 1: keys, hints, menu and phone layout",
+   "merge": false,
+   "dept": "lead",
+   "cost": 3.47,
+   "tokens": 13062008
+  },
+  {
+   "h": "4a0a542",
+   "t": "2026-12-15T08:47:50.000Z",
+   "s": "Zuha Games studio board and studio rules",
+   "merge": false,
+   "dept": "lead",
+   "cost": 1.55,
+   "tokens": 2994441
+  },
+  {
+   "h": "21fba74",
+   "t": "2026-12-15T08:48:14.000Z",
+   "s": "Studio board: search description",
+   "merge": false,
+   "dept": "lead",
+   "cost": 0.23,
+   "tokens": 604756
+  },
+  {
+   "h": "ed090ac",
+   "t": "2026-12-15T08:50:23.000Z",
+   "s": "Add achievements and daily challenges with a shared event bus",
+   "merge": false,
+   "dept": "gameplay",
+   "cost": 0.62,
+   "tokens": 1730323
+  },
+  {
+   "h": "9e89da7",
+   "t": "2026-12-15T08:55:30.000Z",
+   "s": "Add Heat Run police chase mode and move achievement toasts below the HUD badge",
+   "merge": false,
+   "dept": "gameplay",
+   "cost": 0.21,
+   "tokens": 983976
+  },
+  {
+   "h": "4b14667",
+   "t": "2026-12-15T09:00:38.000Z",
+   "s": "Races start on the island, player level, studio office board",
+   "merge": false,
+   "dept": "lead",
+   "cost": 4.59,
+   "tokens": 10017720
+  },
+  {
+   "h": "a268a8f",
+   "t": "2026-12-15T09:01:22.000Z",
+   "s": "Add gamepad support and installable offline PWA",
+   "merge": false,
+   "dept": "platform",
+   "cost": 0.7,
+   "tokens": 2307853
+  },
+  {
+   "h": "a0bae14",
+   "t": "2026-12-15T09:03:08.000Z",
+   "s": "Merge Gameplay department: achievements, daily challenges, Heat Run",
+   "merge": true,
+   "dept": "lead",
+   "cost": 1.4,
+   "tokens": 5478070
+  },
+  {
+   "h": "caf0c3e",
+   "t": "2026-12-15T09:03:38.000Z",
+   "s": "Merge Platform department: gamepad and installable app",
+   "merge": true,
+   "dept": "lead",
+   "cost": 0.25,
+   "tokens": 948769
+  },
+  {
+   "h": "3d83a67",
+   "t": "2026-12-15T09:05:14.000Z",
+   "s": "Studio rules: the CEO's orders, only the departments a task needs, QA Lab",
+   "merge": false,
+   "dept": "lead",
+   "cost": 0.67,
+   "tokens": 2576336
+  },
+  {
+   "h": "6cb29eb",
+   "t": "2026-12-15T09:05:46.000Z",
+   "s": "Studio board: token count update",
+   "merge": false,
+   "dept": "lead",
+   "cost": 0.33,
+   "tokens": 1316997
+  },
+  {
+   "h": "3bfc56c",
+   "t": "2026-12-15T09:09:49.000Z",
+   "s": "Add photo mode: free camera, filters and PNG capture",
+   "merge": false,
+   "dept": "graphics",
+   "cost": 0.96,
+   "tokens": 3890449
+  },
+  {
+   "h": "aa27dba",
+   "t": "2026-12-15T09:11:09.000Z",
+   "s": "Merge Graphics department: photo mode",
+   "merge": true,
+   "dept": "lead",
+   "cost": 0.42,
+   "tokens": 1669888
+  },
+  {
+   "h": "b0c507c",
+   "t": "2026-12-15T09:11:10.000Z",
+   "s": "Studio board: Graphics shipped photo mode",
+   "merge": false,
+   "dept": "lead",
+   "cost": 0.09,
+   "tokens": 338203
+  },
+  {
+   "h": "52dbda3",
+   "t": "2026-12-15T09:11:38.000Z",
+   "s": "Studio board: the live server no longer rewrites usage.json",
+   "merge": false,
+   "dept": "lead",
+   "cost": 0.25,
+   "tokens": 1019495
+  },
+  {
+   "h": "e90f99f",
+   "t": "2026-12-15T09:11:47.000Z",
+   "s": "Fix beta UI bugs on phones and desktop, add touch settings",
+   "merge": false,
+   "dept": "ui",
+   "cost": 1.73,
+   "tokens": 9319137
+  },
+  {
+   "h": "5f138f6",
+   "t": "2026-12-15T09:20:45.000Z",
+   "s": "Merge UI & Mobile department: tester bugs and touch settings",
+   "merge": true,
+   "dept": "lead",
+   "cost": 2.77,
+   "tokens": 9928940
+  },
+  {
+   "h": "",
+   "t": "2026-12-15T09:01:23.746Z",
+   "s": "Work in progress",
+   "dept": "platform",
+   "cost": 0.06,
+   "tokens": 313348,
+   "open": true
+  },
+  {
+   "h": "",
+   "t": "2026-12-15T09:10:00.051Z",
+   "s": "Work in progress",
+   "dept": "graphics",
+   "cost": 0.03,
+   "tokens": 123206,
+   "open": true
+  },
+  {
+   "h": "",
+   "t": "2026-12-15T08:46:56.964Z",
+   "s": "Work in progress",
+   "dept": "level",
+   "cost": 1.97,
+   "tokens": 8249464,
+   "open": true
+  },
+  {
+   "h": "",
+   "t": "2026-12-15T08:55:38.497Z",
+   "s": "Work in progress",
+   "dept": "gameplay",
+   "cost": 0.02,
+   "tokens": 114822,
+   "open": true
+  },
+  {
+   "h": "",
+   "t": "2026-12-15T09:12:02.744Z",
+   "s": "Work in progress",
+   "dept": "ui",
+   "cost": 0.04,
+   "tokens": 178291,
+   "open": true
+  }
+ ]
 }

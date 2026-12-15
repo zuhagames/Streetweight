@@ -3,47 +3,62 @@
   "name": "UI & Mobile Department",
   "who": "Mira",
   "role": "UI programmer",
-  "task": "The rest of the beta tester bugs and touch control settings",
-  "state": "working",
-  "progress": 0,
+  "task": "Tester bugs and touch settings: merged into dev",
+  "state": "done",
+  "progress": 100,
   "items": [
     {
       "t": "Bug 7 speedometer vs touch (portrait)",
-      "done": false
+      "done": true
     },
     {
       "t": "Bug 10 touch labels clipped/overlap",
-      "done": false
+      "done": true
     },
     {
       "t": "Bug 12 main menu after race without reload",
-      "done": false
+      "done": true
     },
     {
       "t": "Bug 14 map Close vs hint",
-      "done": false
+      "done": true
     },
     {
       "t": "Bug 15 old text behind weapon wheel",
-      "done": false
+      "done": true
     },
     {
       "t": "Bug 16 subtitle readability",
-      "done": false
+      "done": true
     },
     {
       "t": "Bug 11 grey slab after arrest",
-      "done": false
+      "done": true
     },
     {
       "t": "Touch settings (size/opacity/left-hand/sens)",
-      "done": false
+      "done": true
     }
   ],
-  "log": [],
+  "log": [
+    {
+      "t": "2026-12-15T09:11:47.613Z",
+      "m": "All fixes committed; Bug 11 reproduced as stuck BUSTED overlay when arrest interrupted, fixed. Bug 12 in place for solo races only."
+    }
+  ],
   "order": 4,
   "branch": "studio/ui",
-  "updated": "2026-12-15T08:54:14.263Z",
+  "updated": "2026-12-15T09:20:45.283Z",
   "agent": "Mira",
-  "model": "sonnet"
+  "model": "sonnet",
+  "shipped": [
+    {
+      "t": "Touch control settings",
+      "at": "2026-12-15T09:20:45.199Z"
+    },
+    {
+      "t": "Beta tester bugs 7, 10, 11, 12, 14, 15, 16",
+      "at": "2026-12-15T09:20:45.153Z"
+    }
+  ]
 }

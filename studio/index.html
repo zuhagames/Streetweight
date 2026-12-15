@@ -85,6 +85,18 @@ h2 span{font:500 13px system-ui;color:var(--mist)}
 .seg button[aria-pressed=true]{background:var(--ochre);color:#14181a}
 .seg button:focus-visible{outline:2px solid var(--ochre);outline-offset:2px}
 .scroll{overflow-x:auto}
+.projs{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:10px}
+.pj{background:var(--panel);border:1px solid var(--line);padding:12px 14px;display:flex;flex-direction:column;gap:6px}
+.pj.here{border-color:var(--ochre);background:#1c1a14;grid-column:span 2}
+.pj b{font:800 16px/1.2 var(--hd);font-stretch:108%;overflow-wrap:anywhere}
+.pj p{margin:0;font-size:13px;color:var(--mist)}
+.pj .row{display:flex;flex-wrap:wrap;gap:6px;align-items:center;font-size:12px;color:var(--mist)}
+.pj .big{display:flex;gap:18px;flex-wrap:wrap;margin-top:4px}
+.pj .big div{font:900 24px/1 var(--hd);color:var(--ochre);font-variant-numeric:tabular-nums}
+.pj .big small{display:block;font:500 11px system-ui;color:var(--mist);margin-top:3px}
+.chip.priv{color:#ffb3a8;border-color:#6b3a33}.chip.pub{color:#a8e7c2;border-color:#2d5a41}
+td.wk{white-space:normal;min-width:240px}
+@media(max-width:600px){.pj.here{grid-column:auto}}
 table{width:100%;border-collapse:collapse;font-size:14px}
 th{text-align:left;font:700 11px system-ui;letter-spacing:.08em;text-transform:uppercase;color:var(--mist);padding:8px 10px;border-bottom:1px solid var(--line)}
 td{padding:8px 10px;border-bottom:1px solid #1d2730;white-space:nowrap;font-variant-numeric:tabular-nums}
@@ -137,6 +149,14 @@ footer{padding:20px clamp(16px,4vw,44px) 30px;color:var(--mist);font-size:12px;m
       <div><h2 style="font-size:15px;margin:4px 0 10px">By model</h2><div class="spend" id="spendModels"></div></div>
     </div>
     <div class="note" id="priceNote"></div>
+  </section>
+
+  <h2>Projects <span id="projSub"></span></h2>
+  <div class="projs" id="projs"></div>
+  <section class="card" style="margin-top:16px">
+    <h2>What each piece of work cost <span>Streetweight, measured in this studio's sessions</span></h2>
+    <div class="scroll"><table><thead><tr><th>When</th><th>Who</th><th>Work</th><th class="num">Tokens</th><th class="num">Cost</th><th style="width:22%"></th></tr></thead><tbody id="work"></tbody></table></div>
+    <div class="note">Every commit closes a window: the model calls a person made since their previous commit count for it. Merges and board updates are the lead's review work.</div>
   </section>
 
   <div class="two" style="margin-top:16px">
@@ -239,6 +259,19 @@ function draw(d) {
   } else {
     document.getElementById('spendKpis').innerHTML = '<div class="note">No token data yet. Run "node tools/studio.mjs usage" where the agents run.</div>';
   }
+  // ---------- projects ----------
+  const PR = d.projects && d.projects.repos ? d.projects.repos : [{ name: d.project, here: true, kind: 'Game' }];
+  const allCost = U ? Object.values(U.people).reduce((n, v) => n + (v.all ? v.all.cost : 0), 0) : 0;
+  const allTok = U ? Object.values(U.people).reduce((n, v) => n + tokens(v.all), 0) : 0;
+  const W = (U && U.work) || [];
+  document.getElementById('projSub').textContent = PR.length + ' repositories in the Zuha Games organization';
+  document.getElementById('projs').innerHTML = PR.map(r => `<div class="pj ${r.here ? 'here' : ''}">
+    <b>${esc(r.name)}</b>${r.desc ? `<p>${esc(r.desc)}</p>` : ''}
+    <div class="row">${r.private === true ? '<span class="chip priv">private</span>' : r.private === false ? '<span class="chip pub">public</span>' : ''}${r.kind ? `<span class="chip">${esc(r.kind)}</span>` : ''}${r.pushed ? '<span>last push ' + esc(new Date(r.pushed).toLocaleDateString()) + '</span>' : ''}</div>
+    ${r.here ? `<div class="big"><div>${usd(allCost)}<small>spent at API prices</small></div><div>${tok(allTok)}<small>tokens</small></div><div>${W.filter(w => !w.open).length}<small>pieces of work</small></div><div>${people.length + 1}<small>people</small></div></div>` : '<p>Not measured: built outside this studio\'s sessions.</p>'}
+  </div>`).join('');
+  const topW = Math.max(0.01, ...W.map(w => w.cost));
+  document.getElementById('work').innerHTML = [...W].reverse().map(w => `<tr style="--c:${COL[w.dept] || '#888'}"><td>${esc(new Date(w.t).toLocaleString([], { day: 'numeric', month: 'numeric', hour: '2-digit', minute: '2-digit' }))}</td><td>${esc(names[w.dept] || w.dept)}</td><td class="wk">${w.h ? `<code style="color:var(--ochre);margin-right:6px">${esc(w.h)}</code>` : ''}${esc(w.s)}</td><td class="num">${tok(w.tokens)}</td><td class="num">${usd(w.cost)}</td><td><div class="bar" style="margin:0"><i style="width:${Math.max(1, w.cost / topW * 100)}%"></i></div></td></tr>`).join('') || '<tr><td colspan="6">No measured work yet.</td></tr>';
   // ---------- leaderboard and awards ----------
   const ranked = people.filter(p => p.points > 0 || p.model !== 'haiku').sort((a, b) => b.points - a.points).slice(0, 8);
   const top = Math.max(1, ...ranked.map(p => p.points));

@@ -130,6 +130,7 @@ function all() {
     project: 'Streetweight',
     owner: readJson('owner.json', {}).name || 'Owner',
     founded: readJson('studio.json', {}).foundedAt || null,
+    projects: readJson('projects.json', null),
     usage: usageCached(),
     at: now(),
     depts,
@@ -179,6 +180,7 @@ function usage(write) {
   if (!cfg) return readJson('usage.json', null);
   const founded = readJson('studio.json', {}).foundedAt || '';
   const out = { at: now(), founded, prices: PRICE, people: {}, models: {} };
+  const spent = {}; // every model call by department, for the cost of each piece of work
   const add = (dept, model, u, t) => {
     const f = family(model),
       [pi, po, pr, pw5, pw1] = PRICE[f],
@@ -213,6 +215,16 @@ function usage(write) {
         r.calls++;
         r.cost += cost;
       }
+    const who = dept === 'helpers' ? 'lead' : dept; // earlier helper agents worked for the lead
+    (spent[who] = spent[who] || []).push({
+      t,
+      cost,
+      tokens:
+        (u.input_tokens || 0) +
+        (u.output_tokens || 0) +
+        (u.cache_read_input_tokens || 0) +
+        (u.cache_creation_input_tokens || 0),
+    });
   };
   const base = join(homedir(), '.claude', 'projects');
   for (const proj of existsSync(base) ? readdirSync(base) : [])
@@ -228,11 +240,52 @@ function usage(write) {
         for (const r of readTranscript(join(sub, f))) add(dept, r.model, r.u, r.t);
       }
     }
+  out.work = workItems(spent);
   for (const bag of [out.people, out.models])
     for (const k in bag) for (const s in bag[k]) bag[k][s].cost = Math.round(bag[k][s].cost * 100) / 100;
   // only the usage command writes the file; the live board counts in memory, so the repo stays clean
   if (write) writeFileSync(join(ROOT, 'studio', 'usage.json'), JSON.stringify(out, null, 1) + '\n');
   return out;
+}
+// what each piece of work cost: the commits of this studio's sessions (they carry a Claude-Session trailer) close a
+// window, and every model call a department made since its previous commit counts for that commit
+function workItems(spent) {
+  const seen = new Set(),
+    list = [];
+  for (const l of git(
+    "log --all '--format=%h%x09%cI%x09%P%x09%s%x09%(trailers:key=Claude-Session,valueonly,separator=)'"
+  ).split('\n')) {
+    const [h, t, parents, subj, trailer] = l.split('\t');
+    if (!h || !trailer || seen.has(subj)) continue; // a rebased copy has the same subject
+    seen.add(subj);
+    list.push({ h, t: new Date(t).toISOString(), s: subj, merge: (parents || '').includes(' ') });
+  }
+  const cfg = readJson('studio.json', {}),
+    owner = {};
+  for (const f of existsSync(DIR) ? readdirSync(DIR) : []) {
+    const d = f.replace(/\.json$/, ''),
+      b = load(d).branch;
+    if (!b || b === 'dev' || !cfg.founded) continue;
+    for (const h of git(`rev-list --abbrev-commit ${b} ^${cfg.founded} --`).split('\n'))
+      if (h) owner[h.slice(0, 7)] = d;
+  }
+  for (const w of list) {
+    w.dept = owner[w.h.slice(0, 7)] || 'lead';
+    w.cost = 0;
+    w.tokens = 0;
+  }
+  list.sort((a, b) => (a.t < b.t ? -1 : 1));
+  const open = {};
+  for (const [dept, rows] of Object.entries(spent))
+    for (const r of rows) {
+      const w = list.find(x => x.dept === dept && x.t >= r.t);
+      const into =
+        w ||
+        (open[dept] = open[dept] || { h: '', t: r.t, s: 'Work in progress', dept, cost: 0, tokens: 0, open: true });
+      into.cost += r.cost;
+      into.tokens += r.tokens;
+    }
+  return [...list, ...Object.values(open)].map(w => Object.assign(w, { cost: Math.round(w.cost * 100) / 100 }));
 }
 let usageAt = 0,
   usageVal = null;
