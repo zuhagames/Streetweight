@@ -1,5 +1,5 @@
 {
- "at": "2026-12-15T15:20:04.584Z",
+ "at": "2026-12-15T15:20:31.727Z",
  "founded": "2026-12-15T08:40:00Z",
  "prices": {
   "opus": [
@@ -27,21 +27,21 @@
  "people": {
   "lead": {
    "all": {
-    "input": 2158,
-    "output": 714306,
-    "cacheRead": 227773835,
-    "cacheWrite": 2159111,
-    "calls": 1013,
-    "cost": 77.12,
+    "input": 2162,
+    "output": 715854,
+    "cacheRead": 228320243,
+    "cacheWrite": 2161504,
+    "calls": 1015,
+    "cost": 77.28,
     "model": "opus"
    },
    "studio": {
-    "input": 816,
-    "output": 245635,
-    "cacheRead": 90009786,
-    "cacheWrite": 720035,
-    "calls": 365,
-    "cost": 28.68,
+    "input": 820,
+    "output": 247183,
+    "cacheRead": 90556194,
+    "cacheWrite": 722428,
+    "calls": 367,
+    "cost": 28.84,
     "model": "opus"
    }
   },
@@ -169,21 +169,21 @@
  "models": {
   "opus": {
    "all": {
-    "input": 2158,
-    "output": 714306,
-    "cacheRead": 227773835,
-    "cacheWrite": 2159111,
-    "calls": 1013,
-    "cost": 77.12,
+    "input": 2162,
+    "output": 715854,
+    "cacheRead": 228320243,
+    "cacheWrite": 2161504,
+    "calls": 1015,
+    "cost": 77.28,
     "model": "opus"
    },
    "studio": {
-    "input": 816,
-    "output": 245635,
-    "cacheRead": 90009786,
-    "cacheWrite": 720035,
-    "calls": 365,
-    "cost": 28.68,
+    "input": 820,
+    "output": 247183,
+    "cacheRead": 90556194,
+    "cacheWrite": 722428,
+    "calls": 367,
+    "cost": 28.84,
     "model": "opus"
    }
   },
@@ -716,12 +716,30 @@
    "tokens": 1009743
   },
   {
-   "h": "",
-   "t": "2026-12-15T13:29:21.524Z",
-   "s": "Work in progress",
+   "h": "9e6c1df",
+   "t": "2026-12-15T15:20:05.000Z",
+   "s": "Bridge Sprint: clear the whole closure, floor and rail at the corner (sprint still off)",
+   "merge": false,
    "dept": "lead",
    "cost": 4.34,
-   "tokens": 15331478,
+   "tokens": 15331478
+  },
+  {
+   "h": "c768cc6",
+   "t": "2026-12-15T15:20:23.000Z",
+   "s": "Bridge Sprint: ?bridge=1 turns it on for a test drive on a real PC",
+   "merge": false,
+   "dept": "lead",
+   "cost": 0.09,
+   "tokens": 274864
+  },
+  {
+   "h": "",
+   "t": "2026-12-15T15:20:31.053Z",
+   "s": "Work in progress",
+   "dept": "lead",
+   "cost": 0.07,
+   "tokens": 275489,
    "open": true
   },
   {
