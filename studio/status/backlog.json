@@ -1,0 +1,46 @@
+{
+  "dept": "backlog",
+  "name": "Production backlog",
+  "who": "next wave",
+  "role": "planned after this wave",
+  "task": "Modes and features waiting for a free department",
+  "state": "planned",
+  "progress": 0,
+  "items": [
+    {
+      "t": "Cops and robbers / police chase with best times",
+      "done": false
+    },
+    {
+      "t": "Stunt mode with a leaderboard",
+      "done": false
+    },
+    {
+      "t": "Timed delivery and taxi runs",
+      "done": false
+    },
+    {
+      "t": "Demolition derby",
+      "done": false
+    },
+    {
+      "t": "Survival against waves",
+      "done": false
+    },
+    {
+      "t": "Online: deathmatch, gun game, king of the hill",
+      "done": false
+    },
+    {
+      "t": "Track editor with share codes",
+      "done": false
+    },
+    {
+      "t": "Czech language (CZ/EN switch)",
+      "done": false
+    }
+  ],
+  "log": [],
+  "order": 9,
+  "updated": "2026-12-15T08:44:12.267Z"
+}

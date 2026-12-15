@@ -1,0 +1,35 @@
+{
+  "dept": "gameplay",
+  "name": "Gameplay Department",
+  "who": "Rook · sonnet agent",
+  "role": "gameplay programmer",
+  "task": "Achievements and daily challenges",
+  "state": "working",
+  "progress": 0,
+  "items": [
+    {
+      "t": "Event bus + hooks",
+      "done": false
+    },
+    {
+      "t": "20 achievements + toast",
+      "done": false
+    },
+    {
+      "t": "Daily challenges",
+      "done": false
+    },
+    {
+      "t": "Screen (menu + J key + mobile)",
+      "done": false
+    },
+    {
+      "t": "Test + commit",
+      "done": false
+    }
+  ],
+  "log": [],
+  "order": 3,
+  "branch": "studio/gameplay",
+  "updated": "2026-12-15T08:47:00.039Z"
+}

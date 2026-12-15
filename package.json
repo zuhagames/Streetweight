@@ -8,7 +8,9 @@
     "format": "prettier --write js/game tools",
     "format:check": "prettier --check js/game tools",
     "start": "python3 -m http.server 8080",
-    "check": "node tools/check.mjs && prettier --check js/game tools"
+    "check": "node tools/check.mjs && prettier --check js/game tools",
+    "studio": "node tools/studio.mjs serve 4000",
+    "studio:snapshot": "node tools/studio.mjs snapshot"
   },
   "devDependencies": {
     "prettier": "3.8.1"

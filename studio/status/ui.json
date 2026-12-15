@@ -1,0 +1,47 @@
+{
+  "dept": "ui",
+  "name": "UI & Mobile Department",
+  "who": "Mira · sonnet agent",
+  "role": "UI programmer",
+  "task": "The rest of the beta tester bugs and touch control settings",
+  "state": "working",
+  "progress": 0,
+  "items": [
+    {
+      "t": "Bug 7 speedometer vs touch (portrait)",
+      "done": false
+    },
+    {
+      "t": "Bug 10 touch labels clipped/overlap",
+      "done": false
+    },
+    {
+      "t": "Bug 12 main menu after race without reload",
+      "done": false
+    },
+    {
+      "t": "Bug 14 map Close vs hint",
+      "done": false
+    },
+    {
+      "t": "Bug 15 old text behind weapon wheel",
+      "done": false
+    },
+    {
+      "t": "Bug 16 subtitle readability",
+      "done": false
+    },
+    {
+      "t": "Bug 11 grey slab after arrest",
+      "done": false
+    },
+    {
+      "t": "Touch settings (size/opacity/left-hand/sens)",
+      "done": false
+    }
+  ],
+  "log": [],
+  "order": 4,
+  "branch": "studio/ui",
+  "updated": "2026-12-15T08:46:59.802Z"
+}

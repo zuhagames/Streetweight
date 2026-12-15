@@ -1,0 +1,36 @@
+{
+  "dept": "lead",
+  "name": "Lead · Technical direction",
+  "who": "Claude · opus (lead programmer)",
+  "role": "does the hardest work itself, assigns, reviews, merges",
+  "task": "World hub: activities start where they are on the island, one profile for all modes",
+  "state": "working",
+  "progress": 0,
+  "items": [
+    {
+      "t": "Race starts on the island (drive in, press F)",
+      "done": false
+    },
+    {
+      "t": "Activity markers on the map",
+      "done": false
+    },
+    {
+      "t": "Player profile: one level and XP for every mode",
+      "done": false
+    },
+    {
+      "t": "Review and merge the departments' branches",
+      "done": false
+    }
+  ],
+  "log": [
+    {
+      "t": "2026-12-15T08:46:07.023Z",
+      "m": "Studio founded. 5 departments set up, each in its own worktree on branch studio/<dept>."
+    }
+  ],
+  "order": 0,
+  "branch": "dev",
+  "updated": "2026-12-15T08:46:07.023Z"
+}

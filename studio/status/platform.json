@@ -1,0 +1,35 @@
+{
+  "dept": "platform",
+  "name": "Platform Department",
+  "who": "Volt · sonnet agent",
+  "role": "platform engineer",
+  "task": "Gamepad support and install as an app (PWA)",
+  "state": "working",
+  "progress": 0,
+  "items": [
+    {
+      "t": "Gamepad polling + key mapping",
+      "done": false
+    },
+    {
+      "t": "Menu navigation + toast + settings",
+      "done": false
+    },
+    {
+      "t": "PWA manifest + icons",
+      "done": false
+    },
+    {
+      "t": "Service worker + register",
+      "done": false
+    },
+    {
+      "t": "Playwright tests",
+      "done": false
+    }
+  ],
+  "log": [],
+  "order": 5,
+  "branch": "studio/platform",
+  "updated": "2026-12-15T08:47:00.458Z"
+}

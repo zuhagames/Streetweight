@@ -1,0 +1,13 @@
+{
+  "dept": "qa",
+  "name": "QA Department",
+  "who": "Beta tester",
+  "role": "plays the dev build and reports bugs",
+  "task": "Testing the current build",
+  "state": "working",
+  "progress": 0,
+  "items": [],
+  "log": [],
+  "order": 6,
+  "updated": "2026-12-15T08:44:11.796Z"
+}

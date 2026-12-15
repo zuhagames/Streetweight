@@ -313,6 +313,29 @@ npx prettier --write js/game tools
 
 A `package.json` has the same commands as scripts: `npm run assets`, `npm run format` and `npm run check`.
 
+### Studio board (Zuha Games)
+
+Streetweight is built by the Zuha Games studio, split into departments (Graphics, Level Design, Gameplay,
+UI & Mobile, Platform, QA). Each department works on its own `studio/<dept>` branch. The lead reviews and merges
+it into `dev`. The studio board shows who works on what and what is done:
+
+```bash
+npm run studio
+```
+
+Then open http://127.0.0.1:4000. The board reads `studio/status/*.json` and refreshes every 5 seconds. Update it
+from the command line:
+
+```bash
+node tools/studio.mjs set ui state=working task="Touch settings"
+node tools/studio.mjs item ui "Bug 14: map close button" done
+node tools/studio.mjs log ui "Fixed the map close button"
+node tools/studio.mjs snapshot
+```
+
+`snapshot` writes `studio/board.html`, a single file that opens without the server. The studio rules are in
+`CLAUDE.md`.
+
 ### Debugging tips
 
 - Open the browser console (F12). Load problems are logged there, for example a texture that fell back to grey.

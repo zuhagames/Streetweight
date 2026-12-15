@@ -1,0 +1,27 @@
+{
+  "dept": "graphics",
+  "name": "Graphics Department",
+  "who": "Pixel · sonnet agent",
+  "role": "graphics programmer",
+  "task": "Photo mode: free camera, hidden HUD, filters, save a screenshot",
+  "state": "working",
+  "progress": 0,
+  "items": [
+    {
+      "t": "Photo mode core (camera, pause, HUD)",
+      "done": false
+    },
+    {
+      "t": "Panel + filters + capture",
+      "done": false
+    },
+    {
+      "t": "Mobile + test",
+      "done": false
+    }
+  ],
+  "log": [],
+  "order": 1,
+  "branch": "studio/graphics",
+  "updated": "2026-12-15T08:46:59.034Z"
+}
