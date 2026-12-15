@@ -1,5 +1,5 @@
 {
- "at": "2026-12-15T09:41:18.809Z",
+ "at": "2026-12-15T10:03:30.067Z",
  "founded": "2026-12-15T08:40:00Z",
  "prices": {
   "opus": [
@@ -27,21 +27,21 @@
  "people": {
   "lead": {
    "all": {
-    "input": 1762,
-    "output": 621914,
-    "cacheRead": 192032800,
-    "cacheWrite": 1837269,
-    "calls": 843,
-    "cost": 65.55,
+    "input": 1782,
+    "output": 625364,
+    "cacheRead": 195012174,
+    "cacheWrite": 1844162,
+    "calls": 850,
+    "cost": 66.27,
     "model": "opus"
    },
    "studio": {
-    "input": 420,
-    "output": 153243,
-    "cacheRead": 54268751,
-    "cacheWrite": 398193,
-    "calls": 195,
-    "cost": 17.11,
+    "input": 440,
+    "output": 156693,
+    "cacheRead": 57248125,
+    "cacheWrite": 405086,
+    "calls": 202,
+    "cost": 17.83,
     "model": "opus"
    }
   },
@@ -160,21 +160,21 @@
  "models": {
   "opus": {
    "all": {
-    "input": 1762,
-    "output": 621914,
-    "cacheRead": 192032800,
-    "cacheWrite": 1837269,
-    "calls": 843,
-    "cost": 65.55,
+    "input": 1782,
+    "output": 625364,
+    "cacheRead": 195012174,
+    "cacheWrite": 1844162,
+    "calls": 850,
+    "cost": 66.27,
     "model": "opus"
    },
    "studio": {
-    "input": 420,
-    "output": 153243,
-    "cacheRead": 54268751,
-    "cacheWrite": 398193,
-    "calls": 195,
-    "cost": 17.11,
+    "input": 440,
+    "output": 156693,
+    "cacheRead": 57248125,
+    "cacheWrite": 405086,
+    "calls": 202,
+    "cost": 17.83,
     "model": "opus"
    }
   },
@@ -599,12 +599,30 @@
    "tokens": 3745491
   },
   {
-   "h": "",
-   "t": "2026-12-15T09:41:18.425Z",
-   "s": "Work in progress",
+   "h": "9677d8f",
+   "t": "2026-12-15T09:41:19.000Z",
+   "s": "Studio board: Level Design shipped Hill Circuit",
+   "merge": false,
    "dept": "lead",
    "cost": 0.11,
-   "tokens": 423416,
+   "tokens": 423416
+  },
+  {
+   "h": "52016d8",
+   "t": "2026-12-15T09:45:41.000Z",
+   "s": "Studio rules cover every Zuha Games game, not only Streetweight",
+   "merge": false,
+   "dept": "lead",
+   "cost": 0.42,
+   "tokens": 1702437
+  },
+  {
+   "h": "",
+   "t": "2026-12-15T09:45:49.445Z",
+   "s": "Work in progress",
+   "dept": "lead",
+   "cost": 0.3,
+   "tokens": 1287300,
    "open": true
   },
   {
