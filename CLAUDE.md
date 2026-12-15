@@ -51,6 +51,12 @@ studio work: Zuha Games aims to be the next big studio.
   `main` and adding people still wait for the CEO.
 - **One person per department for now.** When a department cannot keep up, the
   lead tells the CEO and asks to add a person to it; only the CEO allows it.
+- People: Graphics: Pixel. Level Design: Atlas and Brick (sonnet, added by
+  the CEO). Gameplay: Rook. UI & Mobile: Mira. Platform: Volt. QA Lab: Ash, Bea,
+  Cole, Dee, Eli, Fay, Gus, Ivy, Jun, Kit (haiku) and the human beta tester.
+- The published board (the claude.ai artifact) is shared by every lead chat and
+  has a page per game: change it with small edits on the live version, never by
+  republishing an old local snapshot over it.
 - Departments: Graphics, Level Design, Gameplay, UI & Mobile, Platform, QA (the
   human beta tester).
 
