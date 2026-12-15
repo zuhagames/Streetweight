@@ -48,8 +48,8 @@ studio work: Zuha Games aims to be the next big studio.
 ## How we work
 
 - Each department works in its own git worktree on branch `studio/<dept>`,
-  created from `dev`. Departments commit but never push or merge; the lead pushes
-  their branches to GitHub as a backup.
+  created from `dev`. Departments commit but never push or merge. Department
+  branches stay local: GitHub has only `dev` and `main` (the CEO's wish).
 - The lead reviews, tests and merges into `dev` and pushes `dev`. `main` gets
   changes only when the owner says so.
 - Progress goes on the studio board: `npm run studio` serves it at
