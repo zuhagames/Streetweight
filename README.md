@@ -151,6 +151,14 @@ Every action can be rebound in **Settings → Controls**.
 | Map                               | `M`                              |
 | Pause menu                        | `Esc`                            |
 
+### Photo mode
+
+Press `P` (rebindable) in Free mode, Story or a race to pause the game, hide the HUD and fly a free camera
+(`WASD`, mouse, `Q`/`E` down and up, `Shift` faster, up to 40 m from your character). The panel at the bottom left
+sets field of view, brightness and a filter (`H` hides it). `Space` or "Take picture" saves
+`streetweight-YYYYMMDD-HHMMSS.png`; `Esc` or `P` leaves. On a phone use the Photo button next to the map button:
+drag to look, pinch to move, arrows for up and down.
+
 ### Vehicles
 
 | Action                       | Key          |
