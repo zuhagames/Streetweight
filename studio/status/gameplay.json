@@ -3,8 +3,8 @@
   "name": "Gameplay Department",
   "who": "Rook",
   "role": "Gameplay programmer",
-  "task": "Next: Heat Run, survive the police chase (after achievements)",
-  "state": "review",
+  "task": "Achievements, daily challenges and Heat Run: merged into dev",
+  "state": "done",
   "progress": 100,
   "items": [
     {
@@ -52,7 +52,17 @@
   ],
   "order": 3,
   "branch": "studio/gameplay",
-  "updated": "2026-12-15T08:55:31.277Z",
+  "updated": "2026-12-15T09:04:24.340Z",
   "agent": "Rook",
-  "model": "sonnet"
+  "model": "sonnet",
+  "shipped": [
+    {
+      "t": "Heat Run police chase",
+      "at": "2026-12-15T09:04:23.915Z"
+    },
+    {
+      "t": "Achievements and daily challenges",
+      "at": "2026-12-15T09:04:23.856Z"
+    }
+  ]
 }

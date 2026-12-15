@@ -26,6 +26,14 @@
   ],
   "log": [
     {
+      "t": "2026-12-15T09:04:24.566Z",
+      "m": "Merged Gameplay and Platform into dev after review. Fixed: offline cache now network-first, idle pad no longer blocks keyboard steering."
+    },
+    {
+      "t": "2026-12-15T09:02:06.765Z",
+      "m": "Merging Gameplay (achievements, daily challenges, Heat Run). Reviewing Platform: switching its offline cache to network-first so updates always reach players."
+    },
+    {
       "t": "2026-12-15T09:00:33.219Z",
       "m": "World races and player level done and tested: start point, picker, race, Back to the city, $1500 prize, LV 2."
     },
@@ -40,7 +48,7 @@
   ],
   "order": 0,
   "branch": "dev",
-  "updated": "2026-12-15T09:00:33.664Z",
+  "updated": "2026-12-15T09:04:24.567Z",
   "agent": "Claude",
   "model": "opus",
   "shipped": [

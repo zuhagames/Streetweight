@@ -3,29 +3,29 @@
   "name": "Platform Department",
   "who": "Volt",
   "role": "Platform engineer",
-  "task": "Gamepad support and install as an app (PWA)",
-  "state": "testing",
-  "progress": 0,
+  "task": "Gamepad and installable app: merged into dev",
+  "state": "done",
+  "progress": 100,
   "items": [
     {
       "t": "Gamepad polling + key mapping",
-      "done": false
+      "done": true
     },
     {
       "t": "Menu navigation + toast + settings",
-      "done": false
+      "done": true
     },
     {
       "t": "PWA manifest + icons",
-      "done": false
+      "done": true
     },
     {
       "t": "Service worker + register",
-      "done": false
+      "done": true
     },
     {
       "t": "Playwright tests",
-      "done": false
+      "done": true
     }
   ],
   "log": [
@@ -36,7 +36,17 @@
   ],
   "order": 5,
   "branch": "studio/platform",
-  "updated": "2026-12-15T08:54:14.386Z",
+  "updated": "2026-12-15T09:04:24.485Z",
   "agent": "Volt",
-  "model": "sonnet"
+  "model": "sonnet",
+  "shipped": [
+    {
+      "t": "Installable app (PWA), works offline",
+      "at": "2026-12-15T09:04:24.216Z"
+    },
+    {
+      "t": "Gamepad support",
+      "at": "2026-12-15T09:04:24.030Z"
+    }
+  ]
 }

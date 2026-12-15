@@ -6,10 +6,16 @@ aims to be the next big studio.
 
 ## Team
 
-- **Lead programmer (opus):** the only opus agent. It does the hardest work
-  itself (core systems, world hub, networking, tricky bugs), assigns work to the
-  departments, reviews their branches and merges them into `dev`. It does not
-  only give orders.
+- **CEO:** the repository owner. Gives the orders; the lead passes them on to
+  the departments.
+- **Lead programmer (opus):** the CEO's right hand and the only opus agent. It
+  does the hardest work itself (core systems, world hub, networking, tricky
+  bugs), assigns work to the departments, reviews their branches and merges them
+  into `dev`. It does not only give orders.
+- **Only the departments a task needs:** a graphics task goes to Graphics, a UI
+  task to UI & Mobile, and so on. No department is started just to keep it busy.
+- **QA Lab:** 10 haiku playtesters for test tasks the CEO gives, plus the human
+  beta tester.
 - **Departments (sonnet or haiku agents):** smaller and simpler tasks. Sonnet
   for real features, haiku for light work such as docs, smoke tests and small
   fixes. More opus agents only once the studio earns its first money.
@@ -25,6 +31,9 @@ aims to be the next big studio.
 - Progress goes on the studio board: `npm run studio` serves it at
   http://127.0.0.1:4000, and `node tools/studio.mjs snapshot` writes
   `studio/board.html`. Agents report with `node tools/studio.mjs set|item|log`.
+- Spending is on the board: `node tools/studio.mjs usage` counts every agent's
+  tokens and their API list price. The CEO's name and the agent ids stay local in
+  `studio/owner.json` and `studio/agents.json` (both ignored by git).
 - Before every commit: `npx --yes prettier@3.8.1 --write js/game README.md CHANGELOG.md`
   and `node tools/check.mjs`. Note changes in CHANGELOG.md under "Unreleased (dev)".
 - No model IDs in commits, code or docs. No pull requests unless the owner asks.
