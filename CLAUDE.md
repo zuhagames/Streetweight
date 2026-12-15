@@ -1,8 +1,10 @@
 # Zuha Games studio rules
 
-Streetweight is made by the Zuha Games studio. The owner and manager is the
-repository owner. Treat this as serious, professional studio work: Zuha Games
-aims to be the next big studio.
+Zuha Games is a game studio. Streetweight is one of its games; Ratafak: Return
+of Evil (which the CEO is making now) and future games follow the same rules:
+the same team, departments, advisor briefs, board and spending reports. The
+owner and manager is the repository owner. Treat this as serious, professional
+studio work: Zuha Games aims to be the next big studio.
 
 ## Team
 
@@ -48,6 +50,11 @@ aims to be the next big studio.
 - No model IDs in commits, code or docs. No pull requests unless the owner asks.
 
 ## Planned
+
+- **One studio, many games:** the rules and the board are meant for every Zuha
+  Games project, not only Streetweight. Next: a studio-wide home for these rules
+  and the board (the CEO picks where), and the same setup in the
+  Ratafak-Return-of-Evil repository.
 
 - **Freebuff as a department:** the CEO wants an internal system in which the
   lead gives orders to Freebuff (another AI coding agent with about 21 hours of

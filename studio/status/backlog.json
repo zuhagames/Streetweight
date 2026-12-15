@@ -42,10 +42,14 @@
     {
       "t": "Freebuff department: a system for the lead to give Freebuff orders (with the CEO, 14:00)",
       "done": false
+    },
+    {
+      "t": "Studio HQ: rules and board for every Zuha Games game (Ratafak: Return of Evil next)",
+      "done": false
     }
   ],
   "log": [],
   "order": 9,
-  "updated": "2026-12-15T09:32:23.529Z",
+  "updated": "2026-12-15T09:45:40.432Z",
   "agent": ""
 }
