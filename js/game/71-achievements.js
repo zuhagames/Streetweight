@@ -61,6 +61,7 @@ window.SWEV =
     paying = false;
   }
 
+  A.reward = reward;
   // ---------- achievements ----------
   // tier 1/2/3 sets the reward: $150/$400/$1000 and 40/100/250 XP
   const TIER = [null, [150, 40], [400, 100], [1000, 250]];
@@ -86,6 +87,8 @@ window.SWEV =
     ['mod1', 'Tuned Up', 'Buy a part in the mod shop.', 1, () => num('mods') >= 1],
     ['mod6', 'Gearhead', 'Buy 6 parts in the mod shop.', 2, () => num('mods') >= 6],
     ['cash10k', 'Big Earner', 'Earn $10,000 in total.', 2, () => num('earned') >= 10000],
+    ['heat4', 'Cold Nerves', 'Survive 2 minutes at 4 stars in a Heat Run.', 3, () => num('heat4') >= 120],
+    ['heat5', 'Untouchable', 'Survive 5 minutes at 5 stars in a Heat Run.', 3, () => num('heat5') >= 300],
     ['daily1', 'Daily Grind', 'Complete a daily challenge.', 1, () => num('dailies') >= 1],
     ['daily10', 'Creature of Habit', 'Complete 10 daily challenges.', 3, () => num('dailies') >= 10],
   ].map(([id, name, desc, tier, ok]) => ({ id, name, desc, tier, ok }));
@@ -93,7 +96,7 @@ window.SWEV =
 
   // ---------- toast ----------
   const CSS = `
-#ach-toasts{position:fixed;right:max(12px,env(safe-area-inset-right,0px));top:max(12px,env(safe-area-inset-top,0px));z-index:9500;display:flex;flex-direction:column;gap:8px;pointer-events:none;width:min(320px,80vw)}
+#ach-toasts{position:fixed;right:max(12px,env(safe-area-inset-right,0px));top:calc(90px + env(safe-area-inset-top,0px));z-index:9500;display:flex;flex-direction:column;gap:8px;pointer-events:none;width:min(320px,80vw)}
 .ach-t{background:rgba(11,22,28,.92);border:1px solid var(--sw-line,#fff3);border-left:4px solid var(--sw-ochre,#f2b84b);padding:9px 12px;color:var(--sw-bone,#f3eee2);font:600 13px var(--sw-tx,system-ui);transform:translateX(120%);transition:transform .3s,opacity .4s;box-shadow:0 6px 24px rgba(0,0,0,.5)}
 .ach-t.on{transform:none}.ach-t.off{opacity:0}
 .ach-t small{display:block;font:700 10px var(--sw-hd,Impact,sans-serif);letter-spacing:2px;text-transform:uppercase;color:var(--sw-ochre,#f2b84b)}
@@ -114,6 +117,7 @@ window.SWEV =
 #ach-screen .bar i{display:block;height:100%;background:var(--sw-ochre,#f2b84b)}
 #ach-screen .c.done .bar i{background:#6fd08c}
 #ach-screen .sub{color:var(--sw-mist,#a9bcbd);font-size:12px}
+body.is-mobile #ach-toasts{top:calc(64px + env(safe-area-inset-top,0px))}
 @media(max-width:600px){#ach-screen .row{grid-template-columns:1fr}.ach-t b{font-size:15px}}`;
   const st = document.createElement('style');
   st.textContent = CSS;
@@ -260,6 +264,11 @@ window.SWEV =
       count('wins');
       count(e.bike ? 'bikeWins' : 'carWins');
     }
+  });
+  EV.on('heat:end', e => {
+    if (e.time > num('heat' + e.stars)) C['heat' + e.stars] = Math.floor(e.time);
+    check();
+    save();
   });
   EV.on('kill', () => count('kills'));
   EV.on('car:enter', () => count('enter'));
@@ -455,6 +464,46 @@ window.SWEV =
       g.append(d);
     }
     inn.append(g);
+    const H = window.HEATRUN;
+    if (H) {
+      inn.append(el('h2', '', 'Heat Run'));
+      inn.append(
+        el(
+          'div',
+          'sub',
+          'Free mode only. Start at a fixed wanted level and survive as long as you can. Busted or dead ends the run.'
+        )
+      );
+      const hr = el('div', 'row');
+      const best = H.best();
+      for (const n of [3, 4, 5]) {
+        const d = el('div', 'c'),
+          b = el('button', '', H.on && H.stars == n ? 'Running' : 'Start ' + n + ' stars');
+        d.append(
+          el('b', '', n + ' stars'),
+          el('span', '', 'Best: ' + (best[n] ? H.fmt(best[n]) : 'none yet')),
+          el('div'),
+          b
+        );
+        b.onclick = () => {
+          const ok = H.start(n);
+          if (ok) A.close();
+          else toast('Heat Run', 'Cannot start', H.why || 'Not available right now.');
+        };
+        hr.append(d);
+      }
+      if (H.on) {
+        const d = el('div', 'c'),
+          b = el('button', '', 'Stop the run');
+        b.onclick = () => {
+          H.stop();
+          paint();
+        };
+        d.append(el('b', '', 'Heat Run: ' + H.fmt(H.time())), b);
+        hr.append(d);
+      }
+      inn.append(hr);
+    }
     screen.append(inn);
     screen.scrollTop = keepY;
   }

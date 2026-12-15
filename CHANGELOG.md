@@ -5,6 +5,9 @@ finished and tested.
 
 ## Unreleased (dev)
 
+- **Heat Run (Free mode):** start a 3, 4 or 5 star police chase from the Achievements screen and survive as long as
+  you can; milestones pay money and XP, best times are saved. `js/game/75-heat-run.js`, `window.HEATRUN`. Two new
+  achievements. Achievement toasts moved below the money and level badge.
 - **Achievements and daily challenges:** 23 achievements and 3 daily challenges (new every local midnight) with
   money and XP rewards, a corner toast, and a screen on the main menu or the J key. Graphics switch moved to
   Shift+J. New file `js/game/71-achievements.js` and a shared event bus, `window.SWEV`.
