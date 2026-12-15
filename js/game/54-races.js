@@ -802,7 +802,8 @@
       const again = btn('Race again', 'go', () => RC.start(RC.kind));
       if (window.RACEMENU) btn('Change vehicle', '', () => RACEMENU.picker(RC.kind, { inRace: true }));
       btn('Modes', '', () => {
-        // a fresh page is the clean way out of a race; the menu opens the modes page again
+        // back to the menu in place (no page reload); a reload stays as the fallback
+        if (window.MENU && MENU.toMenu) return MENU.toMenu('modes');
         try {
           sessionStorage.setItem('sw-open', 'modes');
         } catch (_) {}
@@ -832,6 +833,22 @@
       })
     );
   }
+  // back to the main menu without a page reload: the end screen, the race vehicles and the race state go away
+  RC.leave = () => {
+    RC.on = false;
+    RC.over = false;
+    RC.net = null;
+    if (end) {
+      end.remove();
+      end = null;
+    }
+    if (hud_) hud_.style.display = 'none';
+    if (big) big.textContent = '';
+    for (const c of RC.riders || []) dropRide(c);
+    RC.riders = RC.me = RC.made = null;
+    RC.cleared = false;
+    window.SCREEN = null;
+  };
   RC.refreshEnd = () => {
     if (RC.over && end) fillList(order());
   };

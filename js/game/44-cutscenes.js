@@ -7,9 +7,9 @@ const CS = (() => {
   const css = document.createElement('style');
   css.textContent = `
 #cs-top,#cs-bot{position:fixed;left:0;right:0;height:0;background:#000;z-index:50;pointer-events:none}#cs-top{top:0}#cs-bot{bottom:0}
-#cs-sub{position:fixed;left:50%;bottom:calc(11.5vh + 14px);transform:translateX(-50%);width:min(80vw,1000px);text-align:center;z-index:52;pointer-events:none;display:none;font:600 clamp(18px,2.2vw,30px)/1.32 "Segoe UI",system-ui,sans-serif;color:#fff;text-shadow:0 2px 6px #000,0 0 3px #000}
+#cs-sub{position:fixed;left:50%;bottom:calc(11.5vh + 14px);transform:translateX(-50%);width:min(80vw,1000px);text-align:center;z-index:52;pointer-events:none;display:none;font:600 clamp(18px,2.2vw,30px)/1.32 "Segoe UI",system-ui,sans-serif;color:#fff;text-shadow:0 2px 6px #000,0 0 3px #000,0 0 12px rgba(0,0,0,.9)}
 #cs-sub b{display:block;font:700 .56em/1.2 Bahnschrift,"Segoe UI",sans-serif;letter-spacing:.2em;text-transform:uppercase;color:#f2b84b;margin-bottom:2px}
-#cs-sub span{background:rgba(0,0,0,.42);padding:3px 12px;box-decoration-break:clone;-webkit-box-decoration-break:clone}
+#cs-sub span{background:rgba(0,0,0,.62);padding:4px 14px;border-radius:4px;box-decoration-break:clone;-webkit-box-decoration-break:clone}
 #cs-hint{position:fixed;right:20px;bottom:calc(5.5vh - 9px);z-index:52;pointer-events:none;display:none;color:#c9c4b6;font:12px "Segoe UI",system-ui,sans-serif;letter-spacing:.06em}
 #cs-hint kbd{background:#e9e4d6;color:#111;padding:1px 6px;margin:0 4px 0 10px;font:700 11px "Segoe UI",sans-serif}
 #cs-skip{position:fixed;left:20px;bottom:calc(5.5vh - 4px);width:120px;height:4px;background:rgba(255,255,255,.18);z-index:52;display:none}#cs-skip i{display:block;height:100%;width:0;background:#f2b84b}
@@ -840,6 +840,7 @@ body.cs-hide #map,body.cs-hide #hurt,body.cs-hide #stars,body.cs-hide #sub,body.
     if (typeof slowReset == 'function') slowReset();
     W.stars = 0;
     W.busted = 0;
+    document.getElementById('busted').style.opacity = 0; // an arrest cut short must not leave the BUSTED slab up
     S.cast = {};
     S.cars = [];
     S.adopt = [];

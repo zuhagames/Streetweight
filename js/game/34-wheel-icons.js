@@ -113,5 +113,22 @@ body #wheel .ws b{display:block}body #wheel .ws i{font-size:max(10px,calc(var(--
 .ws img.wi{display:block;width:calc(var(--w)*.17);height:calc(var(--w)*.085);margin:0 auto calc(var(--w)*.006);object-fit:contain;filter:drop-shadow(0 1px 2px #000)}`;
   document.head.appendChild(s);
 }
+// the old centre texts (place, talk, banners) show through the wheel: hide them while it is open
+{
+  const st = document.createElement('style');
+  st.textContent =
+    'body.wheel-on #sub,body.wheel-on #hint,body.wheel-on #ui-talk,body.wheel-on #ui-big,body.wheel-on #prompt{visibility:hidden!important}';
+  document.head.appendChild(st);
+  const ow = openWheel,
+    cw = closeWheel;
+  openWheel = function () {
+    document.body.classList.add('wheel-on');
+    return ow.apply(this, arguments);
+  };
+  closeWheel = function () {
+    document.body.classList.remove('wheel-on');
+    return cw.apply(this, arguments);
+  };
+}
 wheelRebuild();
 whBuild();

@@ -78,7 +78,8 @@ body.ui-players #mpbar{visibility:hidden!important}
 #ui-talk{left:50%;bottom:9vh;transform:translate(-50%,8px);opacity:0;transition:opacity .25s,transform .25s;max-width:min(720px,88vw);background:rgba(11,22,28,.8);padding:8px 18px 9px;border-top:2px solid var(--sw-ochre);text-align:center;pointer-events:none}
 #ui-talk.on{opacity:1;transform:translate(-50%,0)}
 #ui-talk .tw{display:block;font:700 13px var(--sw-tx);color:var(--sw-ochre);margin-bottom:2px}
-#ui-talk .tt{font:600 18px/1.35 var(--sw-tx)}
+#ui-talk .tt{font:600 18px/1.35 var(--sw-tx);text-shadow:0 1px 4px #000,0 0 10px rgba(0,0,0,.8)}
+#sub,#hint{background:rgba(11,22,28,.6)!important;padding:4px 14px;border-radius:4px;text-shadow:0 1px 4px #000,0 0 10px rgba(0,0,0,.9)}
 
 #ui-br{right:16px;bottom:calc(12px + env(safe-area-inset-bottom,0px));display:flex;flex-direction:column;align-items:flex-end;gap:8px}
 #ui-br>*{position:relative!important;right:auto!important;bottom:auto!important;top:auto!important;left:auto!important}
