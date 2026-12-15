@@ -5,6 +5,8 @@ finished and tested.
 
 ## Unreleased (dev)
 
+- Bridge Sprint (still off): the whole closure across the deck is now cleared for the sprint, and the corner from the Coast Road onto the bridge has a floor and an outer rail, so a car no longer drops into the sea there. A real test drive still sinks through the deck about 60 m onto the bridge; the sprint stays hidden until that is found.
+
 - Integrated graphics (Intel UHD/Iris, AMD APUs) start on the Performance preset with shadows and effects off. If a shader fails or the GPU drops the context, the game saves the lightest settings and reloads once instead of a black screen.
 - Studio board: Updates table (budget vs cost of each update), costs also in Kč, every chat's ledger.
 

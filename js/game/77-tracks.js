@@ -163,7 +163,7 @@
   // The closure is a solid gate plus fence and barrier blocks baked into the static meshes; the deck floor only
   // reaches 128 m. For the sprint the gate stops blocking, its barrier triangles are hidden, and the rest of the
   // deck gets a floor and side walls. Anywhere else the bridge is closed again.
-  const BR = { made: false, open: false, gate: null, hid: [], extra: [] };
+  const BR = { made: false, open: false, gates: null, hid: [], extra: [] };
   const park = (s, on) => {
     // moving a solid out of the world is how it is switched off (it stays in the 8 m grid, but never matches)
     if (!s.keep) s.keep = { x0: s.x0, x1: s.x1, z0: s.z0, z1: s.z1 };
@@ -176,9 +176,15 @@
       W2 = 4.6,
       s0 = RW_ + 0.2,
       z1 = s0 + 8 + 120;
-    BR.gate = solids.find(
-      s => s.noray && Math.abs(s.cx - at3(f, 0, 0, s0 + 10)[0]) < 0.2 && Math.abs(s.cz - at3(f, 0, 0, s0 + 10)[2]) < 0.2
-    );
+    // the closure: every solid standing across the deck at the gate (the gate itself and its barrier blocks)
+    BR.gates = solids.filter(s => {
+      if (s.floor || s.car) return false;
+      const dx = s.cx - f.x,
+        dz = s.cz - f.z,
+        u = dx * f.c - dz * f.s,
+        w = dx * f.s + dz * f.c;
+      return Math.abs(u) < 5 && w > s0 + 5 && w < s0 + 15;
+    });
     const mid = (z1 + br.len) / 2,
       sz = br.len - z1;
     BR.extra = [
@@ -186,6 +192,10 @@
       solid(f, -W2, mid, 0.35, sz, null, 1.1, {}),
       solid(f, W2, mid, 0.35, sz, null, 1.1, {}),
       solid(f, 0, br.len - 1, W2 * 2, 1.2, null, 3, { noray: 1 }), // the end of the deck
+      // the corner from the Coast Road onto the deck: the race line cuts it on the inside, where the road ends
+      // over water (a real drive dropped into the sea here), so it gets a floor at deck height
+      solid(f, 0, 4, 28, 24, -0.6, 0.02, { floor: 1 }),
+      solid(f, 10, 2, 0.4, 20, null, 1.1, {}), // a rail on the outside of the corner, where a fast car runs wide
     ];
     for (const s of BR.extra) park(s, false);
   }
@@ -245,7 +255,7 @@
       makeBridge(br);
     }
     BR.open = on;
-    if (BR.gate) park(BR.gate, !on);
+    for (const g of BR.gates || []) park(g, !on);
     for (const s of BR.extra) park(s, on);
     closure(!on);
   }
