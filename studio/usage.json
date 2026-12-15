@@ -1,5 +1,5 @@
 {
- "at": "2026-12-15T12:36:43.534Z",
+ "at": "2026-12-15T12:57:41.395Z",
  "founded": "2026-12-15T08:40:00Z",
  "prices": {
   "opus": [
@@ -27,42 +27,42 @@
  "people": {
   "lead": {
    "all": {
-    "input": 1970,
-    "output": 668946,
-    "cacheRead": 208857736,
-    "cacheWrite": 2071566,
-    "calls": 930,
-    "cost": 71.73,
+    "input": 1984,
+    "output": 672982,
+    "cacheRead": 209961179,
+    "cacheWrite": 2085784,
+    "calls": 936,
+    "cost": 72.15,
     "model": "opus"
    },
    "studio": {
-    "input": 628,
-    "output": 200275,
-    "cacheRead": 71093687,
-    "cacheWrite": 632490,
-    "calls": 282,
-    "cost": 23.29,
+    "input": 642,
+    "output": 204311,
+    "cacheRead": 72197130,
+    "cacheWrite": 646708,
+    "calls": 288,
+    "cost": 23.7,
     "model": "opus"
    }
   },
   "helpers": {
    "all": {
-    "input": 636,
-    "output": 317894,
+    "input": 646,
+    "output": 319782,
     "cacheRead": 39104916,
-    "cacheWrite": 2757207,
-    "calls": 318,
-    "cost": 0.89,
+    "cacheWrite": 3047580,
+    "calls": 323,
+    "cost": 1.64,
     "model": "haiku"
    },
    "studio": {
-    "input": 4,
-    "output": 482,
+    "input": 14,
+    "output": 2370,
     "cacheRead": 4299,
-    "cacheWrite": 6414,
-    "calls": 2,
-    "cost": 0,
-    "model": "haiku"
+    "cacheWrite": 296787,
+    "calls": 7,
+    "cost": 0.75,
+    "model": "sonnet"
    }
   },
   "platform": {
@@ -169,21 +169,21 @@
  "models": {
   "opus": {
    "all": {
-    "input": 1970,
-    "output": 668946,
-    "cacheRead": 208857736,
-    "cacheWrite": 2071566,
-    "calls": 930,
-    "cost": 71.73,
+    "input": 1984,
+    "output": 672982,
+    "cacheRead": 209961179,
+    "cacheWrite": 2085784,
+    "calls": 936,
+    "cost": 72.15,
     "model": "opus"
    },
    "studio": {
-    "input": 628,
-    "output": 200275,
-    "cacheRead": 71093687,
-    "cacheWrite": 632490,
-    "calls": 282,
-    "cost": 23.29,
+    "input": 642,
+    "output": 204311,
+    "cacheRead": 72197130,
+    "cacheWrite": 646708,
+    "calls": 288,
+    "cost": 23.7,
     "model": "opus"
    }
   },
@@ -209,21 +209,21 @@
   },
   "sonnet": {
    "all": {
-    "input": 532,
-    "output": 221312,
+    "input": 542,
+    "output": 223200,
     "cacheRead": 32049030,
-    "cacheWrite": 827474,
-    "calls": 265,
-    "cost": 7.49,
+    "cacheWrite": 1117847,
+    "calls": 270,
+    "cost": 8.23,
     "model": "sonnet"
    },
    "studio": {
-    "input": 532,
-    "output": 221312,
+    "input": 542,
+    "output": 223200,
     "cacheRead": 32049030,
-    "cacheWrite": 827474,
-    "calls": 265,
-    "cost": 7.49,
+    "cacheWrite": 1117847,
+    "calls": 270,
+    "cost": 8.23,
     "model": "sonnet"
    }
   }
@@ -680,12 +680,21 @@
    "tokens": 6677194
   },
   {
-   "h": "",
-   "t": "2026-12-15T12:28:28.117Z",
-   "s": "Work in progress",
+   "h": "9d475c5",
+   "t": "2026-12-15T12:36:44.000Z",
+   "s": "Studio: CEO away or in the office on the board, lead in charge while away",
+   "merge": false,
    "dept": "lead",
    "cost": 0.4,
-   "tokens": 1238983,
+   "tokens": 1238983
+  },
+  {
+   "h": "",
+   "t": "2026-12-15T12:36:48.385Z",
+   "s": "Work in progress",
+   "dept": "lead",
+   "cost": 1.16,
+   "tokens": 1413982,
    "open": true
   },
   {
