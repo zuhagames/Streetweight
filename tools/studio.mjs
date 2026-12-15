@@ -174,7 +174,7 @@ function readTranscript(f) {
   parsed.set(f, { m: st.mtimeMs, rows });
   return rows;
 }
-function usage() {
+function usage(write) {
   const cfg = readJson('agents.json', null);
   if (!cfg) return readJson('usage.json', null);
   const founded = readJson('studio.json', {}).foundedAt || '';
@@ -230,7 +230,8 @@ function usage() {
     }
   for (const bag of [out.people, out.models])
     for (const k in bag) for (const s in bag[k]) bag[k][s].cost = Math.round(bag[k][s].cost * 100) / 100;
-  writeFileSync(join(ROOT, 'studio', 'usage.json'), JSON.stringify(out, null, 1) + '\n');
+  // only the usage command writes the file; the live board counts in memory, so the repo stays clean
+  if (write) writeFileSync(join(ROOT, 'studio', 'usage.json'), JSON.stringify(out, null, 1) + '\n');
   return out;
 }
 let usageAt = 0,
@@ -263,7 +264,7 @@ if (cmd === 'set') {
   o.log = o.log.slice(0, 40);
   save(o);
 } else if (cmd === 'usage') {
-  const u = usage();
+  const u = usage(true);
   if (!u) console.log('no studio/agents.json and no studio/usage.json');
   else for (const [k, v] of Object.entries(u.people)) console.log(k.padEnd(10), '$' + v.all.cost.toFixed(2));
 } else if (cmd === 'ship') {

@@ -1,5 +1,5 @@
 {
- "at": "2026-12-15T09:11:09.915Z",
+ "at": "2026-12-15T09:11:37.795Z",
  "founded": "2026-12-15T08:40:00Z",
  "prices": {
   "opus": [
@@ -27,21 +27,21 @@
  "people": {
   "lead": {
    "all": {
-    "input": 1634,
-    "output": 585280,
-    "cacheRead": 170590522,
-    "cacheWrite": 1756264,
-    "calls": 787,
-    "cost": 59.88,
+    "input": 1642,
+    "output": 586844,
+    "cacheRead": 171606230,
+    "cacheWrite": 1758479,
+    "calls": 790,
+    "cost": 60.13,
     "model": "opus"
    },
    "studio": {
-    "input": 292,
-    "output": 116609,
-    "cacheRead": 32826473,
-    "cacheWrite": 317188,
-    "calls": 139,
-    "cost": 11.44,
+    "input": 300,
+    "output": 118173,
+    "cacheRead": 33842181,
+    "cacheWrite": 319403,
+    "calls": 142,
+    "cost": 11.69,
     "model": "opus"
    }
   },
@@ -138,21 +138,21 @@
   },
   "ui": {
    "all": {
-    "input": 144,
-    "output": 36598,
-    "cacheRead": 8411714,
-    "cacheWrite": 172781,
-    "calls": 72,
-    "cost": 1.64,
+    "input": 150,
+    "output": 37334,
+    "cacheRead": 8931380,
+    "cacheWrite": 174196,
+    "calls": 75,
+    "cost": 1.7,
     "model": "sonnet"
    },
    "studio": {
-    "input": 144,
-    "output": 36598,
-    "cacheRead": 8411714,
-    "cacheWrite": 172781,
-    "calls": 72,
-    "cost": 1.64,
+    "input": 150,
+    "output": 37334,
+    "cacheRead": 8931380,
+    "cacheWrite": 174196,
+    "calls": 75,
+    "cost": 1.7,
     "model": "sonnet"
    }
   }
@@ -160,21 +160,21 @@
  "models": {
   "opus": {
    "all": {
-    "input": 1634,
-    "output": 585280,
-    "cacheRead": 170590522,
-    "cacheWrite": 1756264,
-    "calls": 787,
-    "cost": 59.88,
+    "input": 1642,
+    "output": 586844,
+    "cacheRead": 171606230,
+    "cacheWrite": 1758479,
+    "calls": 790,
+    "cost": 60.13,
     "model": "opus"
    },
    "studio": {
-    "input": 292,
-    "output": 116609,
-    "cacheRead": 32826473,
-    "cacheWrite": 317188,
-    "calls": 139,
-    "cost": 11.44,
+    "input": 300,
+    "output": 118173,
+    "cacheRead": 33842181,
+    "cacheWrite": 319403,
+    "calls": 142,
+    "cost": 11.69,
     "model": "opus"
    }
   },
@@ -191,21 +191,21 @@
   },
   "sonnet": {
    "all": {
-    "input": 444,
-    "output": 184478,
-    "cacheRead": 24042030,
-    "cacheWrite": 708697,
-    "calls": 221,
-    "cost": 6.02,
+    "input": 450,
+    "output": 185214,
+    "cacheRead": 24561696,
+    "cacheWrite": 710112,
+    "calls": 224,
+    "cost": 6.08,
     "model": "sonnet"
    },
    "studio": {
-    "input": 444,
-    "output": 184478,
-    "cacheRead": 24042030,
-    "cacheWrite": 708697,
-    "calls": 221,
-    "cost": 6.02,
+    "input": 450,
+    "output": 185214,
+    "cacheRead": 24561696,
+    "cacheWrite": 710112,
+    "calls": 224,
+    "cost": 6.08,
     "model": "sonnet"
    }
   }
