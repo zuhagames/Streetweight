@@ -26,6 +26,10 @@
   ],
   "log": [
     {
+      "t": "2026-12-15T09:11:09.841Z",
+      "m": "Merged Graphics (photo mode) after a test with every module: P pauses and hides the HUD, Esc restores. No errors."
+    },
+    {
       "t": "2026-12-15T09:04:24.566Z",
       "m": "Merged Gameplay and Platform into dev after review. Fixed: offline cache now network-first, idle pad no longer blocks keyboard steering."
     },
@@ -48,7 +52,7 @@
   ],
   "order": 0,
   "branch": "dev",
-  "updated": "2026-12-15T09:04:24.567Z",
+  "updated": "2026-12-15T09:11:09.841Z",
   "agent": "Claude",
   "model": "opus",
   "shipped": [

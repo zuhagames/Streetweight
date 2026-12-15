@@ -3,24 +3,28 @@
   "name": "Graphics Department",
   "who": "Pixel",
   "role": "Graphics programmer",
-  "task": "Photo mode: free camera, hidden HUD, filters, save a screenshot",
-  "state": "working",
-  "progress": 0,
+  "task": "Photo mode: merged into dev",
+  "state": "done",
+  "progress": 100,
   "items": [
     {
       "t": "Photo mode core (camera, pause, HUD)",
-      "done": false
+      "done": true
     },
     {
       "t": "Panel + filters + capture",
-      "done": false
+      "done": true
     },
     {
       "t": "Mobile + test",
-      "done": false
+      "done": true
     }
   ],
   "log": [
+    {
+      "t": "2026-12-15T09:09:49.576Z",
+      "m": "Desktop + mobile tests passed, committed"
+    },
     {
       "t": "2026-12-15T08:48:51.808Z",
       "m": "Wrote 70-photo-mode.js, wired into index.html, starting tests"
@@ -28,7 +32,13 @@
   ],
   "order": 1,
   "branch": "studio/graphics",
-  "updated": "2026-12-15T08:54:13.838Z",
+  "updated": "2026-12-15T09:11:09.794Z",
   "agent": "Pixel",
-  "model": "sonnet"
+  "model": "sonnet",
+  "shipped": [
+    {
+      "t": "Photo mode",
+      "at": "2026-12-15T09:11:09.743Z"
+    }
+  ]
 }

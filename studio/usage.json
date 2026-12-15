@@ -1,5 +1,5 @@
 {
- "at": "2026-12-15T09:05:17.296Z",
+ "at": "2026-12-15T09:11:09.915Z",
  "founded": "2026-12-15T08:40:00Z",
  "prices": {
   "opus": [
@@ -27,21 +27,21 @@
  "people": {
   "lead": {
    "all": {
-    "input": 1612,
-    "output": 580717,
-    "cacheRead": 167281289,
-    "cacheWrite": 1744994,
-    "calls": 777,
-    "cost": 59.04,
+    "input": 1634,
+    "output": 585280,
+    "cacheRead": 170590522,
+    "cacheWrite": 1756264,
+    "calls": 787,
+    "cost": 59.88,
     "model": "opus"
    },
    "studio": {
-    "input": 270,
-    "output": 112046,
-    "cacheRead": 29517240,
-    "cacheWrite": 305918,
-    "calls": 129,
-    "cost": 10.59,
+    "input": 292,
+    "output": 116609,
+    "cacheRead": 32826473,
+    "cacheWrite": 317188,
+    "calls": 139,
+    "cost": 11.44,
     "model": "opus"
    }
   },
@@ -78,41 +78,41 @@
   },
   "graphics": {
    "all": {
-    "input": 62,
-    "output": 25141,
-    "cacheRead": 2787132,
-    "cacheWrite": 117304,
-    "calls": 30,
-    "cost": 0.82,
+    "input": 80,
+    "output": 29390,
+    "cacheRead": 3862416,
+    "cacheWrite": 121769,
+    "calls": 39,
+    "cost": 0.98,
     "model": "sonnet"
    },
    "studio": {
-    "input": 62,
-    "output": 25141,
-    "cacheRead": 2787132,
-    "cacheWrite": 117304,
-    "calls": 30,
-    "cost": 0.82,
+    "input": 80,
+    "output": 29390,
+    "cacheRead": 3862416,
+    "cacheWrite": 121769,
+    "calls": 39,
+    "cost": 0.98,
     "model": "sonnet"
    }
   },
   "level": {
    "all": {
-    "input": 90,
-    "output": 58760,
-    "cacheRead": 5822865,
-    "cacheWrite": 186854,
-    "calls": 45,
-    "cost": 1.64,
+    "input": 98,
+    "output": 63868,
+    "cacheRead": 6589870,
+    "cacheWrite": 196599,
+    "calls": 49,
+    "cost": 1.79,
     "model": "sonnet"
    },
    "studio": {
-    "input": 90,
-    "output": 58760,
-    "cacheRead": 5822865,
-    "cacheWrite": 186854,
-    "calls": 45,
-    "cost": 1.64,
+    "input": 98,
+    "output": 63868,
+    "cacheRead": 6589870,
+    "cacheWrite": 196599,
+    "calls": 49,
+    "cost": 1.79,
     "model": "sonnet"
    }
   },
@@ -138,21 +138,21 @@
   },
   "ui": {
    "all": {
-    "input": 122,
-    "output": 30979,
-    "cacheRead": 6597309,
-    "cacheWrite": 157977,
-    "calls": 61,
-    "cost": 1.36,
+    "input": 144,
+    "output": 36598,
+    "cacheRead": 8411714,
+    "cacheWrite": 172781,
+    "calls": 72,
+    "cost": 1.64,
     "model": "sonnet"
    },
    "studio": {
-    "input": 122,
-    "output": 30979,
-    "cacheRead": 6597309,
-    "cacheWrite": 157977,
-    "calls": 61,
-    "cost": 1.36,
+    "input": 144,
+    "output": 36598,
+    "cacheRead": 8411714,
+    "cacheWrite": 172781,
+    "calls": 72,
+    "cost": 1.64,
     "model": "sonnet"
    }
   }
@@ -160,21 +160,21 @@
  "models": {
   "opus": {
    "all": {
-    "input": 1612,
-    "output": 580717,
-    "cacheRead": 167281289,
-    "cacheWrite": 1744994,
-    "calls": 777,
-    "cost": 59.04,
+    "input": 1634,
+    "output": 585280,
+    "cacheRead": 170590522,
+    "cacheWrite": 1756264,
+    "calls": 787,
+    "cost": 59.88,
     "model": "opus"
    },
    "studio": {
-    "input": 270,
-    "output": 112046,
-    "cacheRead": 29517240,
-    "cacheWrite": 305918,
-    "calls": 129,
-    "cost": 10.59,
+    "input": 292,
+    "output": 116609,
+    "cacheRead": 32826473,
+    "cacheWrite": 317188,
+    "calls": 139,
+    "cost": 11.44,
     "model": "opus"
    }
   },
@@ -191,21 +191,21 @@
   },
   "sonnet": {
    "all": {
-    "input": 396,
-    "output": 169502,
-    "cacheRead": 20385336,
-    "cacheWrite": 679683,
-    "calls": 197,
-    "cost": 5.43,
+    "input": 444,
+    "output": 184478,
+    "cacheRead": 24042030,
+    "cacheWrite": 708697,
+    "calls": 221,
+    "cost": 6.02,
     "model": "sonnet"
    },
    "studio": {
-    "input": 396,
-    "output": 169502,
-    "cacheRead": 20385336,
-    "cacheWrite": 679683,
-    "calls": 197,
-    "cost": 5.43,
+    "input": 444,
+    "output": 184478,
+    "cacheRead": 24042030,
+    "cacheWrite": 708697,
+    "calls": 221,
+    "cost": 6.02,
     "model": "sonnet"
    }
   }
