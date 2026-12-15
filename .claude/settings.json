@@ -1,0 +1,7 @@
+{
+  "hooks": {
+    "Stop": [
+      { "hooks": [{ "type": "command", "command": "node \"$CLAUDE_PROJECT_DIR/tools/studio.mjs\" usage --hook", "timeout": 60 }] }
+    ]
+  }
+}

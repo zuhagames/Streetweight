@@ -1,0 +1,68 @@
+{
+ "session": "073c5944-e417-5cbb-9015-8b4899146c9b",
+ "project": "Streetweight",
+ "at": "2026-12-15T10:11:53.722Z",
+ "from": "2026-12-14T09:33:27.354Z",
+ "to": "2026-12-15T10:11:51.885Z",
+ "people": {
+  "lead": {
+   "tokens": 201170519,
+   "cost": 67.67,
+   "calls": 860
+  },
+  "qa": {
+   "tokens": 30615455,
+   "cost": 0.68,
+   "calls": 228
+  },
+  "platform": {
+   "tokens": 2621201,
+   "cost": 0.76,
+   "calls": 30
+  },
+  "ui": {
+   "tokens": 19183121,
+   "cost": 1.93,
+   "calls": 146
+  },
+  "graphics": {
+   "tokens": 4013655,
+   "cost": 0.98,
+   "calls": 39
+  },
+  "level": {
+   "tokens": 12749885,
+   "cost": 2.67,
+   "calls": 77
+  },
+  "gameplay": {
+   "tokens": 4216179,
+   "cost": 1.31,
+   "calls": 42
+  },
+  "helpers": {
+   "tokens": 1868306,
+   "cost": 0.05,
+   "calls": 19
+  }
+ },
+ "models": {
+  "opus": {
+   "tokens": 201170519,
+   "cost": 67.67,
+   "calls": 860
+  },
+  "haiku": {
+   "tokens": 42169454,
+   "cost": 0.89,
+   "calls": 316
+  },
+  "sonnet": {
+   "tokens": 33098348,
+   "cost": 7.49,
+   "calls": 265
+  }
+ },
+ "tokens": 276438321,
+ "cost": 76.05
+}

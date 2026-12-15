@@ -132,6 +132,7 @@ function all() {
     founded: readJson('studio.json', {}).foundedAt || null,
     projects: readJson('projects.json', null),
     usage: usageCached(),
+    ledger: ledgers(),
     at: now(),
     depts,
   };
@@ -287,6 +288,110 @@ function workItems(spent) {
     }
   return [...list, ...Object.values(open)].map(w => Object.assign(w, { cost: Math.round(w.cost * 100) / 100 }));
 }
+
+// ---------- one ledger per chat ----------
+// Every Claude Code session (any chat, any machine, any Zuha Games project) writes studio/ledger/<session>.json,
+// so the board can add up all chats, not only the one that built it.
+const DEPTS = [
+  [/graphic|pixel/i, 'graphics'],
+  [/level|atlas/i, 'level'],
+  [/gameplay|rook/i, 'gameplay'],
+  [/\bui\b|mobile|mira/i, 'ui'],
+  [/platform|volt/i, 'platform'],
+  [/qa|tester|playtest/i, 'qa'],
+  [/freebuff/i, 'freebuff'],
+];
+function deptOf(desc, id, cfg) {
+  for (const [re, d] of DEPTS) if (re.test(desc || '')) return d;
+  return ((cfg && cfg.agents) || {})[id] || 'helpers';
+}
+function priceOf(model, u) {
+  const [pi, po, pr, pw5, pw1] = PRICE[family(model)],
+    w1 = (u.cache_creation && u.cache_creation.ephemeral_1h_input_tokens) || 0,
+    w5 = (u.cache_creation_input_tokens || 0) - w1;
+  return (
+    ((u.input_tokens || 0) * pi +
+      (u.output_tokens || 0) * po +
+      (u.cache_read_input_tokens || 0) * pr +
+      w5 * pw5 +
+      w1 * pw1) /
+    1e6
+  );
+}
+const tokOf = u =>
+  (u.input_tokens || 0) +
+  (u.output_tokens || 0) +
+  (u.cache_read_input_tokens || 0) +
+  (u.cache_creation_input_tokens || 0);
+function writeLedger(main, project) {
+  const sid = main.replace(/^.*\//, '').replace(/\.jsonl$/, ''),
+    cfg = readJson('agents.json', null),
+    L = { session: sid, project, at: now(), from: null, to: null, people: {}, models: {}, tokens: 0, cost: 0 };
+  const add = (who, r) => {
+    const c = priceOf(r.model, r.u),
+      t = tokOf(r.u),
+      f = family(r.model);
+    for (const [k, bag] of [
+      [who, L.people],
+      [f, L.models],
+    ]) {
+      const b = (bag[k] = bag[k] || { tokens: 0, cost: 0, calls: 0 });
+      b.tokens += t;
+      b.cost += c;
+      b.calls++;
+    }
+    L.tokens += t;
+    L.cost += c;
+    if (!L.from || r.t < L.from) L.from = r.t;
+    if (!L.to || r.t > L.to) L.to = r.t;
+  };
+  for (const r of readTranscript(main)) add('lead', r);
+  const sub = join(dirname(main), sid, 'subagents');
+  for (const f of existsSync(sub) ? readdirSync(sub) : []) {
+    const m = /^agent-(\w+)\.jsonl$/.exec(f);
+    if (!m) continue;
+    let desc = '';
+    try {
+      desc = JSON.parse(readFileSync(join(sub, 'agent-' + m[1] + '.meta.json'), 'utf8')).description;
+    } catch {}
+    for (const r of readTranscript(join(sub, f))) add(deptOf(desc, m[1], cfg), r);
+  }
+  if (!L.tokens) return null;
+  const r2 = x => Math.round(x * 100) / 100;
+  L.cost = r2(L.cost);
+  for (const bag of [L.people, L.models]) for (const k in bag) bag[k].cost = r2(bag[k].cost);
+  mkdirSync(join(ROOT, 'studio', 'ledger'), { recursive: true });
+  writeFileSync(join(ROOT, 'studio', 'ledger', sid + '.json'), JSON.stringify(L, null, 1) + '\n');
+  return L;
+}
+function ledgers() {
+  const d = join(ROOT, 'studio', 'ledger'),
+    list = [];
+  for (const f of existsSync(d) ? readdirSync(d) : [])
+    if (f.endsWith('.json'))
+      try {
+        list.push(JSON.parse(readFileSync(join(d, f), 'utf8')));
+      } catch {}
+  list.sort((a, b) => (b.to || '').localeCompare(a.to || ''));
+  const total = { tokens: 0, cost: 0, people: {}, models: {}, projects: {} };
+  for (const L of list) {
+    total.tokens += L.tokens;
+    total.cost += L.cost;
+    for (const [src, dst] of [
+      [L.people, total.people],
+      [L.models, total.models],
+      [{ [L.project]: L }, total.projects],
+    ])
+      for (const k in src) {
+        const b = (dst[k] = dst[k] || { tokens: 0, cost: 0, chats: 0 });
+        b.tokens += src[k].tokens;
+        b.cost = Math.round((b.cost + src[k].cost) * 100) / 100;
+        b.chats++;
+      }
+  }
+  total.cost = Math.round(total.cost * 100) / 100;
+  return { total, chats: list.map(({ people, models, ...rest }) => Object.assign(rest, { people })) };
+}
 let usageAt = 0,
   usageVal = null;
 const usageCached = () => (Date.now() - usageAt > 30000 ? ((usageAt = Date.now()), (usageVal = usage())) : usageVal);
@@ -317,6 +422,30 @@ if (cmd === 'set') {
   o.log = o.log.slice(0, 40);
   save(o);
 } else if (cmd === 'usage') {
+  // which chat: the Stop hook passes its transcript on stdin; by hand it is this session (or --session <id>)
+  const opt = k => {
+    const i = process.argv.indexOf('--' + k);
+    return i > 0 ? process.argv[i + 1] : null;
+  };
+  let tp = opt('transcript');
+  if (process.argv.includes('--hook'))
+    try {
+      tp = JSON.parse(readFileSync(0, 'utf8')).transcript_path || tp;
+    } catch {}
+  const sids = new Set([
+      opt('session') || process.env.CLAUDE_CODE_SESSION_ID,
+      ...((readJson('agents.json', {}) || {}).sessions || []),
+    ]),
+    base = join(homedir(), '.claude', 'projects'),
+    mains = new Set(tp ? [tp] : []);
+  for (const p of existsSync(base) ? readdirSync(base) : [])
+    for (const s of sids) if (s && existsSync(join(base, p, s + '.jsonl'))) mains.add(join(base, p, s + '.jsonl'));
+  const project = opt('project') || readJson('studio.json', {}).project || 'Streetweight';
+  for (const m of mains) {
+    const L = writeLedger(m, project);
+    if (L) console.log('ledger', L.session.slice(0, 8), project, '$' + L.cost.toFixed(2));
+  }
+  if (process.argv.includes('--hook')) process.exit(0);
   const u = usage(true);
   if (!u) console.log('no studio/agents.json and no studio/usage.json');
   else for (const [k, v] of Object.entries(u.people)) console.log(k.padEnd(10), '$' + v.all.cost.toFixed(2));

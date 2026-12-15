@@ -61,3 +61,21 @@ studio work: Zuha Games aims to be the next big studio.
   usage a day). To build with the CEO: how Freebuff receives tasks and returns
   work, its place on the studio board, briefs from the lead, review and merge by
   the lead.
+
+## Every new chat
+
+Every Claude chat for any Zuha Games game (this repo, Ratafak: Return of Evil,
+future games; in the cloud or on the CEO's PC: Ryzen 5 5600, Radeon RX 7700 XT,
+32 GB RAM) works by these rules and records its spending on the board:
+
+- The Stop hook in `.claude/settings.json` runs `node tools/studio.mjs usage --hook`
+  after every answer. It writes `studio/ledger/<session>.json`: that chat's
+  tokens and API-price cost, per person (lead, departments by their agent
+  description) and per model. Commit the ledger with the rest of the work.
+- In another game's repository, run
+  `node <path to streetweight>/tools/studio.mjs usage --project "<game>" --transcript <transcript file>`
+  (or copy `tools/studio.mjs` and the hook there) so the ledger lands in this
+  board, until the studio-wide home exists.
+- The board's "Every chat" table and totals add up all ledgers.
+- Start each chat by reading this file; the lead role, advisor briefs and
+  department rules above apply the same way.

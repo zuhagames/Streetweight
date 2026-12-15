@@ -151,6 +151,10 @@ footer{padding:20px clamp(16px,4vw,44px) 30px;color:var(--mist);font-size:12px;m
     <div class="note" id="priceNote"></div>
   </section>
 
+  <section class="card" style="margin-top:16px">
+    <h2>Every chat <span id="chatSub">all Claude sessions of all Zuha Games projects, from studio/ledger</span></h2>
+    <div class="scroll"><table><thead><tr><th>Last active</th><th>Project</th><th>Chat</th><th>Who worked</th><th class="num">Tokens</th><th class="num">Cost</th></tr></thead><tbody id="chats"></tbody></table></div>
+  </section>
   <h2>Projects <span id="projSub"></span></h2>
   <div class="projs" id="projs"></div>
   <section class="card" style="margin-top:16px">
@@ -271,6 +275,9 @@ function draw(d) {
     ${r.here ? `<div class="big"><div>${usd(allCost)}<small>spent at API prices</small></div><div>${tok(allTok)}<small>tokens</small></div><div>${W.filter(w => !w.open).length}<small>pieces of work</small></div><div>${people.length + 1}<small>people</small></div></div>` : '<p>Not measured: built outside this studio\'s sessions.</p>'}
   </div>`).join('');
   const topW = Math.max(0.01, ...W.map(w => w.cost));
+  const LG = d.ledger || { total: { cost: 0, tokens: 0 }, chats: [] };
+  document.getElementById('chatSub').textContent = `${LG.chats.length} chats · ${tok(LG.total.tokens)} tokens · ${usd(LG.total.cost)} in total`;
+  document.getElementById('chats').innerHTML = LG.chats.map(c => `<tr><td>${esc(c.to ? new Date(c.to).toLocaleString([], { day: 'numeric', month: 'numeric', hour: '2-digit', minute: '2-digit' }) : '')}</td><td>${esc(c.project)}</td><td><code>${esc(c.session.slice(0, 8))}</code></td><td>${Object.keys(c.people).map(k => esc(names[k] || k)).join(', ')}</td><td class="num">${tok(c.tokens)}</td><td class="num">${usd(c.cost)}</td></tr>`).join('') || '<tr><td colspan="6">No chat has written a ledger yet.</td></tr>';
   document.getElementById('work').innerHTML = [...W].reverse().map(w => `<tr style="--c:${COL[w.dept] || '#888'}"><td>${esc(new Date(w.t).toLocaleString([], { day: 'numeric', month: 'numeric', hour: '2-digit', minute: '2-digit' }))}</td><td>${esc(names[w.dept] || w.dept)}</td><td class="wk">${w.h ? `<code style="color:var(--ochre);margin-right:6px">${esc(w.h)}</code>` : ''}${esc(w.s)}</td><td class="num">${tok(w.tokens)}</td><td class="num">${usd(w.cost)}</td><td><div class="bar" style="margin:0"><i style="width:${Math.max(1, w.cost / topW * 100)}%"></i></div></td></tr>`).join('') || '<tr><td colspan="6">No measured work yet.</td></tr>';
   // ---------- leaderboard and awards ----------
   const ranked = people.filter(p => p.points > 0 || p.model !== 'haiku').sort((a, b) => b.points - a.points).slice(0, 8);
