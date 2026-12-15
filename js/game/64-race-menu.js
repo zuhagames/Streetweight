@@ -122,6 +122,7 @@
         ['Best race', clock(st.bestRace), !!st.bestRace],
         ['Best lap', clock(st.bestLap)],
       ];
+    if (cf.solo) rows.splice(1, 5, ['Best time', clock(st.bestRace), !!st.bestRace]); // a time trial: no rivals, no podium
     if (cf.takedown) {
       rows.push(['Takedowns', st.takedowns, st.takedowns > 0]);
       rows.push(['Most in one race', st.bestTakedowns]);
@@ -160,6 +161,14 @@
   function bestLine(kind) {
     const st = RACE.stats(kind);
     if (!st.races) return h('span', { cls: 'b none', text: 'Not raced yet' });
+    if (CFG[kind].solo)
+      return h('span', {
+        cls: 'b',
+        text:
+          (st.bestRace ? 'Best ' + RACE.clock(st.bestRace) + ' · ' : '') +
+          st.races +
+          (st.races == 1 ? ' run' : ' runs'),
+      });
     return h('span', {
       cls: 'b',
       text:

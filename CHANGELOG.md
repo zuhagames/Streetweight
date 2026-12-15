@@ -31,6 +31,8 @@ finished and tested.
   BUSTED slab can no longer stay on screen if an arrest is cut short.
 - **Touch settings:** on phones, Settings has a Touch tab: button size (S, M, L), opacity, left-handed layout and
   camera sensitivity. They are saved in the browser and apply at once.
+- New race mode (77-tracks.js): Hill Circuit (3 laps with rivals, up Lookout Drive). A Bridge Sprint time trial is built but held back until it is proven on a real drive.
+
 - **Mod shop and garages in the open world:** Island Customs on the Coast Road repaints vehicles (16 colours,
   gloss, metallic, matte or chrome), fits engine, brakes, tyres and armour upgrades in three stages each, and
   repairs damaged cars. Two garages (by the harbour and on the headland) keep up to six vehicles with their paint
