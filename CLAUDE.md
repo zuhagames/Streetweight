@@ -45,3 +45,11 @@ aims to be the next big studio.
 - Before every commit: `npx --yes prettier@3.8.1 --write js/game README.md CHANGELOG.md`
   and `node tools/check.mjs`. Note changes in CHANGELOG.md under "Unreleased (dev)".
 - No model IDs in commits, code or docs. No pull requests unless the owner asks.
+
+## Planned
+
+- **Freebuff as a department:** the CEO wants an internal system in which the
+  lead gives orders to Freebuff (another AI coding agent with about 21 hours of
+  usage a day). To build with the CEO: how Freebuff receives tasks and returns
+  work, its place on the studio board, briefs from the lead, review and merge by
+  the lead.
