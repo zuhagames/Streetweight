@@ -5,6 +5,8 @@ finished and tested.
 
 ## Unreleased (dev)
 
+- Czech language (Settings > Language, or the main menu): about 1,200 translated texts across menus, races, HUD, mod shop, achievements and the whole story. Phone: Trophies button and Achievements and Photo mode in the pause menu.
+
 - Czech language (Čeština): a runtime translation layer (`78-lang.js`) with a language switch in Settings (new Language tab) and on the main menu. Default follows the browser; it is saved in `sw-lang` and applies at once. Menus, settings, races, HUD, subtitles, mod shop, achievements and the story are translated; text drawn on a canvas (shop shelves, signs) stays English.
 - Phones: a Trophies button (Achievements) beside Map and Pause, and Achievements and Photo mode in the pause menu.
 

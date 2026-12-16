@@ -407,6 +407,18 @@
     'Win $': 'Výhra $',
     'Race winnings: $': 'Výhra ze závodu: $',
     'Hill Circuit': 'Horský okruh',
+    'HILL CIRCUIT': 'HORSKÝ OKRUH',
+    BUSTED: 'CHYCEN',
+    'Gas / brake': 'Plyn / brzda',
+    Steer: 'Řízení',
+    Handbrake: 'Ruční brzda',
+    'Get up': 'Vstát',
+    'RACE MODES': 'ZÁVODNÍ REŽIMY',
+    'Race modes': 'Závodní režimy',
+    'R: back on the track': 'R: zpět na trať',
+    'Reset: back on the track': 'Reset: zpět na trať',
+    'Boost button': 'Tlačítko boostu',
+    'Shift: boost': 'Shift: boost',
     'Cars · 3 laps · hills': 'Auta · 3 kola · kopce',
     'Three laps against five drivers: along the coast, up Lookout Drive to the summit, round the turning circle and back down, then home through town. Climbs, hairpins and a fast run down.':
       'Tři kola proti pěti řidičům: podél pobřeží, nahoru Vyhlídkovou ulicí na vrchol, kolem obratiště a zpět dolů, pak domů městem. Stoupání, serpentiny a rychlý sjezd.',
@@ -1382,6 +1394,14 @@
   const plural = (n, a, b, c) => (n == 1 ? a : n >= 2 && n <= 4 ? b : c);
   const RULES = [
     [
+      /^(.*?) · (\d+) laps? · (.*)$/,
+      m => tr(m[1]) + ' · ' + m[2] + ' ' + plural(m[2], 'kolo', 'kola', 'kol') + ' · ' + tr(m[3]),
+    ],
+    [
+      /^LAP (\d+)\/(\d+)\s+·\s+(\d+)(?:st|nd|rd|th) of (\d+)\s+·\s+(.*)$/,
+      m => 'KOLO ' + m[1] + '/' + m[2] + '  ·  ' + m[3] + '. z ' + m[4] + '  ·  ' + m[5],
+    ],
+    [
       /^Joins the closest lobby with a free place\. Up to (\d+) players on one island\.$/,
       m => 'Připojí tě do nejbližší hry s volným místem. Až ' + m[1] + ' hráčů na jednom ostrově.',
     ],
@@ -1526,8 +1546,9 @@
   // ---------- say(): the subtitles ----------
   if (typeof say === 'function') {
     const say0 = say;
+    // the text goes in as it is: the observer translates it and keeps the English original, so switching back works
     window.say = function (t, d) {
-      return say0.call(this, tr(t), d);
+      return say0.call(this, t, d);
     };
   }
 
