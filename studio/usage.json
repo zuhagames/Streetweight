@@ -1,5 +1,5 @@
 {
- "at": "2026-12-15T15:20:31.727Z",
+ "at": "2026-12-16T07:05:28.251Z",
  "founded": "2026-12-15T08:40:00Z",
  "prices": {
   "opus": [
@@ -27,41 +27,41 @@
  "people": {
   "lead": {
    "all": {
-    "input": 2162,
-    "output": 715854,
-    "cacheRead": 228320243,
-    "cacheWrite": 2161504,
-    "calls": 1015,
-    "cost": 77.28,
+    "input": 2262,
+    "output": 743342,
+    "cacheRead": 241225484,
+    "cacheWrite": 3270238,
+    "calls": 1060,
+    "cost": 87.88,
     "model": "opus"
    },
    "studio": {
-    "input": 820,
-    "output": 247183,
-    "cacheRead": 90556194,
-    "cacheWrite": 722428,
-    "calls": 367,
-    "cost": 28.84,
+    "input": 920,
+    "output": 274671,
+    "cacheRead": 103461435,
+    "cacheWrite": 1831162,
+    "calls": 412,
+    "cost": 39.44,
     "model": "opus"
    }
   },
   "helpers": {
    "all": {
-    "input": 646,
-    "output": 319782,
-    "cacheRead": 39104916,
-    "cacheWrite": 3047580,
-    "calls": 323,
-    "cost": 1.64,
+    "input": 690,
+    "output": 335715,
+    "cacheRead": 41015441,
+    "cacheWrite": 3164568,
+    "calls": 345,
+    "cost": 2.28,
     "model": "haiku"
    },
    "studio": {
-    "input": 14,
-    "output": 2370,
-    "cacheRead": 4299,
-    "cacheWrite": 296787,
-    "calls": 7,
-    "cost": 0.75,
+    "input": 58,
+    "output": 18303,
+    "cacheRead": 1914824,
+    "cacheWrite": 413775,
+    "calls": 29,
+    "cost": 1.39,
     "model": "sonnet"
    }
   },
@@ -169,22 +169,42 @@
  "models": {
   "opus": {
    "all": {
-    "input": 2162,
-    "output": 715854,
-    "cacheRead": 228320243,
-    "cacheWrite": 2161504,
-    "calls": 1015,
-    "cost": 77.28,
+    "input": 2242,
+    "output": 738579,
+    "cacheRead": 238576365,
+    "cacheWrite": 2998064,
+    "calls": 1051,
+    "cost": 86.48,
     "model": "opus"
    },
    "studio": {
-    "input": 820,
-    "output": 247183,
-    "cacheRead": 90556194,
-    "cacheWrite": 722428,
-    "calls": 367,
-    "cost": 28.84,
+    "input": 900,
+    "output": 269908,
+    "cacheRead": 100812316,
+    "cacheWrite": 1558988,
+    "calls": 403,
+    "cost": 38.04,
     "model": "opus"
+   }
+  },
+  "sonnet": {
+   "all": {
+    "input": 606,
+    "output": 243896,
+    "cacheRead": 36608674,
+    "cacheWrite": 1507009,
+    "calls": 301,
+    "cost": 10.28,
+    "model": "sonnet"
+   },
+   "studio": {
+    "input": 606,
+    "output": 243896,
+    "cacheRead": 36608674,
+    "cacheWrite": 1507009,
+    "calls": 301,
+    "cost": 10.28,
+    "model": "sonnet"
    }
   },
   "haiku": {
@@ -205,26 +225,6 @@
     "calls": 2,
     "cost": 0,
     "model": "haiku"
-   }
-  },
-  "sonnet": {
-   "all": {
-    "input": 542,
-    "output": 223200,
-    "cacheRead": 32049030,
-    "cacheWrite": 1117847,
-    "calls": 270,
-    "cost": 8.23,
-    "model": "sonnet"
-   },
-   "studio": {
-    "input": 542,
-    "output": 223200,
-    "cacheRead": 32049030,
-    "cacheWrite": 1117847,
-    "calls": 270,
-    "cost": 8.23,
-    "model": "sonnet"
    }
   }
  },
@@ -396,106 +396,106 @@
    "t": "2026-12-15T08:47:50.000Z",
    "s": "Zuha Games studio board and studio rules",
    "merge": false,
-   "dept": "gameplay",
-   "cost": 0.32,
-   "tokens": 764718
+   "dept": "ui",
+   "cost": 0.37,
+   "tokens": 1051585
   },
   {
    "h": "21fba74",
    "t": "2026-12-15T08:48:14.000Z",
    "s": "Studio board: search description",
    "merge": false,
-   "dept": "gameplay",
-   "cost": 0.03,
-   "tokens": 83440
+   "dept": "ui",
+   "cost": 0,
+   "tokens": 0
   },
   {
    "h": "ed090ac",
    "t": "2026-12-15T08:50:23.000Z",
    "s": "Add achievements and daily challenges with a shared event bus",
    "merge": false,
-   "dept": "gameplay",
-   "cost": 0.27,
-   "tokens": 882165
+   "dept": "ui",
+   "cost": 0.1,
+   "tokens": 555789
   },
   {
    "h": "9e89da7",
    "t": "2026-12-15T08:55:30.000Z",
    "s": "Add Heat Run police chase mode and move achievement toasts below the HUD badge",
    "merge": false,
-   "dept": "gameplay",
-   "cost": 0.21,
-   "tokens": 983976
+   "dept": "ui",
+   "cost": 0.15,
+   "tokens": 1034628
   },
   {
    "h": "4b14667",
    "t": "2026-12-15T09:00:38.000Z",
    "s": "Races start on the island, player level, studio office board",
    "merge": false,
-   "dept": "gameplay",
-   "cost": 0.02,
-   "tokens": 114822
+   "dept": "ui",
+   "cost": 0.37,
+   "tokens": 2236646
   },
   {
    "h": "a268a8f",
    "t": "2026-12-15T09:01:22.000Z",
    "s": "Add gamepad support and installable offline PWA",
    "merge": false,
-   "dept": "platform",
-   "cost": 0.7,
-   "tokens": 2307853
+   "dept": "ui",
+   "cost": 0,
+   "tokens": 0
   },
   {
    "h": "a0bae14",
    "t": "2026-12-15T09:03:08.000Z",
    "s": "Merge Gameplay department: achievements, daily challenges, Heat Run",
    "merge": true,
-   "dept": "gameplay",
-   "cost": 0,
-   "tokens": 0
+   "dept": "ui",
+   "cost": 0.17,
+   "tokens": 982606
   },
   {
    "h": "caf0c3e",
    "t": "2026-12-15T09:03:38.000Z",
    "s": "Merge Platform department: gamepad and installable app",
    "merge": true,
-   "dept": "gameplay",
-   "cost": 0,
-   "tokens": 0
+   "dept": "ui",
+   "cost": 0.07,
+   "tokens": 298821
   },
   {
    "h": "3d83a67",
    "t": "2026-12-15T09:05:14.000Z",
    "s": "Studio rules: the CEO's orders, only the departments a task needs, QA Lab",
    "merge": false,
-   "dept": "gameplay",
-   "cost": 0,
-   "tokens": 0
+   "dept": "ui",
+   "cost": 0.13,
+   "tokens": 626312
   },
   {
    "h": "3bfc56c",
    "t": "2026-12-15T09:09:49.000Z",
    "s": "Add photo mode: free camera, filters and PNG capture",
    "merge": false,
-   "dept": "graphics",
-   "cost": 0.96,
-   "tokens": 3890449
+   "dept": "ui",
+   "cost": 0.25,
+   "tokens": 1661780
   },
   {
    "h": "aa27dba",
    "t": "2026-12-15T09:11:09.000Z",
    "s": "Merge Graphics department: photo mode",
    "merge": true,
-   "dept": "gameplay",
-   "cost": 0,
-   "tokens": 0
+   "dept": "ui",
+   "cost": 0.02,
+   "tokens": 173070
   },
   {
    "h": "b0c507c",
    "t": "2026-12-15T09:11:10.000Z",
    "s": "Studio board: Graphics shipped photo mode",
    "merge": false,
-   "dept": "gameplay",
+   "dept": "ui",
    "cost": 0,
    "tokens": 0
   },
@@ -504,9 +504,9 @@
    "t": "2026-12-15T09:11:38.000Z",
    "s": "Studio board: the live server no longer rewrites usage.json",
    "merge": false,
-   "dept": "gameplay",
-   "cost": 0,
-   "tokens": 0
+   "dept": "ui",
+   "cost": 0.06,
+   "tokens": 521823
   },
   {
    "h": "e90f99f",
@@ -514,24 +514,24 @@
    "s": "Fix beta UI bugs on phones and desktop, add touch settings",
    "merge": false,
    "dept": "ui",
-   "cost": 1.73,
-   "tokens": 9319137
+   "cost": 0.03,
+   "tokens": 176077
   },
   {
    "h": "5f138f6",
    "t": "2026-12-15T09:20:45.000Z",
    "s": "Merge UI & Mobile department: tester bugs and touch settings",
    "merge": true,
-   "dept": "gameplay",
-   "cost": 0,
-   "tokens": 0
+   "dept": "ui",
+   "cost": 0.04,
+   "tokens": 178291
   },
   {
    "h": "b97a7c5",
    "t": "2026-12-15T09:20:46.000Z",
    "s": "Studio board: projects and the cost of every piece of work",
    "merge": false,
-   "dept": "gameplay",
+   "dept": "ui",
    "cost": 0,
    "tokens": 0
   },
@@ -540,7 +540,7 @@
    "t": "2026-12-15T09:21:43.000Z",
    "s": "Studio rules: the lead advises the departments to save tokens",
    "merge": false,
-   "dept": "gameplay",
+   "dept": "ui",
    "cost": 0,
    "tokens": 0
   },
@@ -549,7 +549,7 @@
    "t": "2026-12-15T09:24:36.000Z",
    "s": "Motorbikes: MOTO.onStunt hook for landed jumps",
    "merge": false,
-   "dept": "gameplay",
+   "dept": "ui",
    "cost": 0,
    "tokens": 0
   },
@@ -558,233 +558,251 @@
    "t": "2026-12-15T09:30:50.000Z",
    "s": "Add Stunt Run: scored bike jumps with a combo, best scores and two achievements",
    "merge": false,
-   "dept": "gameplay",
-   "cost": 0.43,
-   "tokens": 1255662
+   "dept": "ui",
+   "cost": 0,
+   "tokens": 0
   },
   {
    "h": "cf1f901",
    "t": "2026-12-15T09:31:01.000Z",
    "s": "Merge Gameplay department: Stunt Run",
    "merge": true,
-   "dept": "lead",
-   "cost": 13.76,
-   "tokens": 41702067
+   "dept": "ui",
+   "cost": 0,
+   "tokens": 0
   },
   {
    "h": "dcc17a1",
    "t": "2026-12-15T09:31:51.000Z",
    "s": "Studio board: Gameplay shipped Stunt Run",
    "merge": false,
-   "dept": "lead",
-   "cost": 0.3,
-   "tokens": 1224251
+   "dept": "ui",
+   "cost": 0,
+   "tokens": 0
   },
   {
    "h": "17625e6",
    "t": "2026-12-15T09:32:23.000Z",
    "s": "Studio plan: Freebuff as a department",
    "merge": false,
-   "dept": "lead",
-   "cost": 0.1,
-   "tokens": 410000
+   "dept": "ui",
+   "cost": 0,
+   "tokens": 0
   },
   {
    "h": "6040419",
    "t": "2026-12-15T09:39:30.000Z",
    "s": "Add Hill Circuit and Bridge Sprint race modes",
    "merge": false,
-   "dept": "level",
-   "cost": 2.63,
-   "tokens": 12520986
+   "dept": "ui",
+   "cost": 0,
+   "tokens": 0
   },
   {
    "h": "1817fa6",
    "t": "2026-12-15T09:41:18.000Z",
    "s": "Merge Level Design department: Hill Circuit (Bridge Sprint held back)",
    "merge": true,
-   "dept": "lead",
-   "cost": 0.94,
-   "tokens": 3745491
+   "dept": "ui",
+   "cost": 0,
+   "tokens": 0
   },
   {
    "h": "9677d8f",
    "t": "2026-12-15T09:41:19.000Z",
    "s": "Studio board: Level Design shipped Hill Circuit",
    "merge": false,
-   "dept": "lead",
-   "cost": 0.11,
-   "tokens": 423416
+   "dept": "ui",
+   "cost": 0,
+   "tokens": 0
   },
   {
    "h": "52016d8",
    "t": "2026-12-15T09:45:41.000Z",
    "s": "Studio rules cover every Zuha Games game, not only Streetweight",
    "merge": false,
-   "dept": "lead",
-   "cost": 0.42,
-   "tokens": 1702437
+   "dept": "ui",
+   "cost": 0,
+   "tokens": 0
   },
   {
    "h": "5eb579b",
    "t": "2026-12-15T10:03:42.000Z",
    "s": "Studio board: token count update",
    "merge": false,
-   "dept": "lead",
-   "cost": 0.4,
-   "tokens": 1717802
+   "dept": "ui",
+   "cost": 0,
+   "tokens": 0
   },
   {
    "h": "6d78578",
    "t": "2026-12-15T10:12:14.000Z",
    "s": "Studio: one spending ledger per chat, Every chat table, Stop hook",
    "merge": false,
-   "dept": "lead",
-   "cost": 1.44,
-   "tokens": 3599968
+   "dept": "ui",
+   "cost": 0,
+   "tokens": 0
   },
   {
    "h": "f14c6cc",
    "t": "2026-12-15T10:12:56.000Z",
    "s": "Studio: first letter to Freebuff",
    "merge": false,
-   "dept": "lead",
-   "cost": 0.13,
-   "tokens": 369000
+   "dept": "ui",
+   "cost": 0,
+   "tokens": 0
   },
   {
    "h": "1e18fb4",
    "t": "2026-12-15T10:15:08.000Z",
    "s": "Studio: strict budget per update (budget command and rules)",
    "merge": false,
-   "dept": "lead",
-   "cost": 0.32,
-   "tokens": 754098
+   "dept": "ui",
+   "cost": 0,
+   "tokens": 0
   },
   {
    "h": "cf841c6",
    "t": "2026-12-15T10:31:47.000Z",
    "s": "Studio: only dev and main on GitHub",
    "merge": false,
-   "dept": "lead",
-   "cost": 0.33,
-   "tokens": 1058190
+   "dept": "ui",
+   "cost": 0,
+   "tokens": 0
   },
   {
    "h": "b3e5616",
    "t": "2026-12-15T12:28:21.000Z",
    "s": "Integrated GPU: weak preset and a reload rescue; board: Updates and Kč; Freebuff rules",
    "merge": false,
-   "dept": "lead",
-   "cost": 2.73,
-   "tokens": 6677194
+   "dept": "ui",
+   "cost": 0,
+   "tokens": 0
   },
   {
    "h": "9d475c5",
    "t": "2026-12-15T12:36:44.000Z",
    "s": "Studio: CEO away or in the office on the board, lead in charge while away",
    "merge": false,
-   "dept": "lead",
-   "cost": 0.4,
-   "tokens": 1238983
+   "dept": "ui",
+   "cost": 0,
+   "tokens": 0
   },
   {
    "h": "5cfb11f",
    "t": "2026-12-15T12:57:42.000Z",
    "s": "Studio: department meeting before the CEO meeting",
    "merge": false,
-   "dept": "lead",
-   "cost": 1.16,
-   "tokens": 1413982
+   "dept": "ui",
+   "cost": 0,
+   "tokens": 0
   },
   {
    "h": "46a91dd",
    "t": "2026-12-15T12:59:06.000Z",
    "s": "Studio board: Kč under the money KPIs instead of raw HTML",
    "merge": false,
-   "dept": "lead",
-   "cost": 0.39,
-   "tokens": 1586260
+   "dept": "ui",
+   "cost": 0,
+   "tokens": 0
   },
   {
    "h": "e3220a8",
    "t": "2026-12-15T13:29:04.000Z",
    "s": "Studio: CEO in the office",
    "merge": false,
-   "dept": "lead",
-   "cost": 0.25,
-   "tokens": 1009743
+   "dept": "ui",
+   "cost": 0,
+   "tokens": 0
   },
   {
    "h": "9e6c1df",
    "t": "2026-12-15T15:20:05.000Z",
    "s": "Bridge Sprint: clear the whole closure, floor and rail at the corner (sprint still off)",
    "merge": false,
-   "dept": "lead",
-   "cost": 4.34,
-   "tokens": 15331478
+   "dept": "ui",
+   "cost": 0,
+   "tokens": 0
   },
   {
    "h": "c768cc6",
    "t": "2026-12-15T15:20:23.000Z",
    "s": "Bridge Sprint: ?bridge=1 turns it on for a test drive on a real PC",
    "merge": false,
-   "dept": "lead",
-   "cost": 0.09,
-   "tokens": 274864
+   "dept": "ui",
+   "cost": 0,
+   "tokens": 0
+  },
+  {
+   "h": "8851cc6",
+   "t": "2026-12-15T15:20:32.000Z",
+   "s": "Studio: board update",
+   "merge": false,
+   "dept": "ui",
+   "cost": 0,
+   "tokens": 0
+  },
+  {
+   "h": "d7a6459",
+   "t": "2026-12-15T22:27:52.000Z",
+   "s": "Studio: Brick joins Level Design; board edited in place",
+   "merge": false,
+   "dept": "ui",
+   "cost": 0,
+   "tokens": 0
+  },
+  {
+   "h": "3d17716",
+   "t": "2026-12-15T23:55:43.000Z",
+   "s": "Studio: Noir (opus) joins Graphics with the CEO's approval",
+   "merge": false,
+   "dept": "ui",
+   "cost": 0,
+   "tokens": 0
   },
   {
    "h": "",
-   "t": "2026-12-15T15:20:31.053Z",
+   "t": "2026-12-15T08:43:16.932Z",
    "s": "Work in progress",
    "dept": "lead",
-   "cost": 0.07,
-   "tokens": 275489,
+   "cost": 38.93,
+   "tokens": 100599766,
    "open": true
   },
   {
    "h": "",
-   "t": "2026-12-15T09:01:23.746Z",
+   "t": "2026-12-15T08:46:56.684Z",
    "s": "Work in progress",
    "dept": "platform",
-   "cost": 0.06,
-   "tokens": 313348,
+   "cost": 0.76,
+   "tokens": 2621201,
    "open": true
   },
   {
    "h": "",
-   "t": "2026-12-15T09:10:00.051Z",
+   "t": "2026-12-15T08:46:56.513Z",
    "s": "Work in progress",
    "dept": "graphics",
-   "cost": 0.03,
-   "tokens": 123206,
+   "cost": 0.98,
+   "tokens": 4013655,
    "open": true
   },
   {
    "h": "",
-   "t": "2026-12-15T09:39:41.614Z",
+   "t": "2026-12-15T08:46:56.964Z",
    "s": "Work in progress",
    "dept": "level",
-   "cost": 0.04,
-   "tokens": 228899,
+   "cost": 2.67,
+   "tokens": 12749885,
    "open": true
   },
   {
    "h": "",
-   "t": "2026-12-15T09:30:57.367Z",
+   "t": "2026-12-15T08:46:56.694Z",
    "s": "Work in progress",
    "dept": "gameplay",
-   "cost": 0.02,
-   "tokens": 131396,
-   "open": true
-  },
-  {
-   "h": "",
-   "t": "2026-12-15T09:12:02.744Z",
-   "s": "Work in progress",
-   "dept": "ui",
-   "cost": 0.04,
-   "tokens": 178291,
+   "cost": 1.31,
+   "tokens": 4216179,
    "open": true
   }
  ]
