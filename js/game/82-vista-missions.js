@@ -72,8 +72,10 @@
   VM.add = d => VM.list.push(d);
   const next = () => VM.list.find(d => !SV.done.includes(d.id) && (!d.needs || SV.done.includes(d.needs)));
   const alive = () => !(P.hp <= 0 || P.rag || (typeof W != 'undefined' && W.busted > 0));
+  // pay through the game's own wallet function (as the achievements do), so the autosave keeps the money
   const money = n => {
-    if (typeof setBank == 'function' && typeof bank == 'function') setBank(bank() + n);
+    if (typeof econ == 'function' && econ() && typeof earn == 'function') earn(n, 'Vista Real', 0);
+    else if (typeof setBank == 'function' && typeof bank == 'function') setBank(bank() + n);
   };
 
   function start(d) {
