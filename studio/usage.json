@@ -1,5 +1,5 @@
 {
- "at": "2026-12-16T08:38:06.871Z",
+ "at": "2026-12-16T08:55:30.400Z",
  "founded": "2026-12-15T08:40:00Z",
  "prices": {
   "opus": [
@@ -27,41 +27,41 @@
  "people": {
   "lead": {
    "all": {
-    "input": 2450,
-    "output": 829746,
-    "cacheRead": 277265240,
-    "cacheWrite": 3430209,
-    "calls": 1148,
-    "cost": 92.98,
+    "input": 2460,
+    "output": 831863,
+    "cacheRead": 279717782,
+    "cacheWrite": 3437982,
+    "calls": 1153,
+    "cost": 93.28,
     "model": "opus"
    },
    "studio": {
-    "input": 1108,
-    "output": 361075,
-    "cacheRead": 139501191,
-    "cacheWrite": 1991133,
-    "calls": 500,
-    "cost": 44.54,
+    "input": 1118,
+    "output": 363192,
+    "cacheRead": 141953733,
+    "cacheWrite": 1998906,
+    "calls": 505,
+    "cost": 44.84,
     "model": "opus"
    }
   },
   "helpers": {
    "all": {
-    "input": 914,
-    "output": 489007,
-    "cacheRead": 52383887,
-    "cacheWrite": 3709243,
-    "calls": 457,
-    "cost": 4.89,
+    "input": 1030,
+    "output": 620339,
+    "cacheRead": 61372146,
+    "cacheWrite": 3893657,
+    "calls": 511,
+    "cost": 7.57,
     "model": "haiku"
    },
    "studio": {
-    "input": 282,
-    "output": 171595,
-    "cacheRead": 13283270,
-    "cacheWrite": 958450,
-    "calls": 141,
-    "cost": 4,
+    "input": 398,
+    "output": 302927,
+    "cacheRead": 22271529,
+    "cacheWrite": 1142864,
+    "calls": 195,
+    "cost": 6.67,
     "model": "haiku"
    }
   },
@@ -189,21 +189,21 @@
   },
   "sonnet": {
    "all": {
-    "input": 930,
-    "output": 430801,
-    "cacheRead": 80910098,
-    "cacheWrite": 1942264,
-    "calls": 457,
-    "cost": 17.9,
+    "input": 1056,
+    "output": 564250,
+    "cacheRead": 92350899,
+    "cacheWrite": 2134451,
+    "calls": 516,
+    "cost": 20.87,
     "model": "sonnet"
    },
    "studio": {
-    "input": 930,
-    "output": 430801,
-    "cacheRead": 80910098,
-    "cacheWrite": 1942264,
-    "calls": 457,
-    "cost": 17.9,
+    "input": 1056,
+    "output": 564250,
+    "cacheRead": 92350899,
+    "cacheWrite": 2134451,
+    "calls": 516,
+    "cost": 20.87,
     "model": "sonnet"
    }
   },
@@ -842,12 +842,39 @@
    "tokens": 0
   },
   {
-   "h": "",
-   "t": "2026-12-15T08:43:16.932Z",
-   "s": "Work in progress",
+   "h": "e903a57",
+   "t": "2026-12-16T08:38:07.000Z",
+   "s": "Vista Real: mission engine and mission 1 (Open Road), access rules, mission file stub",
+   "merge": false,
    "dept": "lead",
    "cost": 46.64,
-   "tokens": 148952722,
+   "tokens": 148952722
+  },
+  {
+   "h": "8e01f38",
+   "t": "2026-12-16T08:53:27.000Z",
+   "s": "Vista Real: marina and harbour (quay, piers, boats, yachts, restaurant, container yard, cranes, walk-in warehouse, road details)",
+   "merge": false,
+   "dept": "lead",
+   "cost": 2.57,
+   "tokens": 8823496
+  },
+  {
+   "h": "34dcd7b",
+   "t": "2026-12-16T08:54:09.000Z",
+   "s": "Merge Level Design (Brick): Vista Real marina and harbour",
+   "merge": true,
+   "dept": "lead",
+   "cost": 0.19,
+   "tokens": 1361242
+  },
+  {
+   "h": "",
+   "t": "2026-12-16T08:54:09.181Z",
+   "s": "Work in progress",
+   "dept": "lead",
+   "cost": 0.21,
+   "tokens": 1581825,
    "open": true
   },
   {
