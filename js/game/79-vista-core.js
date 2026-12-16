@@ -23,7 +23,17 @@
     f = br.f;
     end = br.end; // [x, y, z] last point of the deck
     deckY = f.y + 0.02;
-    Object.assign(V.spots, { bridgeEnd: [end[0], end[2]], landing: [end[0] - 40, end[2] - 4] });
+    // named places (x, z): the districts are the areas of the island plan; main road: bridge end > hub > marina
+    Object.assign(V.spots, {
+      bridgeEnd: [end[0], end[2]],
+      landing: [end[0] - 40, end[2] - 4],
+      hub: [-694, 11], // crossroads of the main road, the tower district
+      strip: [-548, 140], // casino strip
+      marina: [-937, 119],
+      oldtown: [-774, 211],
+      villas: [-598, -160],
+      resort: [-815, 387],
+    });
     return true;
   };
   const sm = (a, b, x) => {
@@ -53,7 +63,7 @@
   V.h = (x, z) => {
     if (!V.ready()) return 0;
     const e = Math.hypot(x - end[0], z - end[2]),
-      land = FAR.height(q, x, z);
+      land = SEA + FAR.height(q, x, z); // the distant model stands on SEA + landH
     return deckY + (land - deckY) * sm(10, 70, e);
   };
   const g0 = baseGround;
@@ -205,9 +215,23 @@
   K.solid = (x, z, w, d, gy, h, rot, o) =>
     solid({ x, y: gy, z, c: Math.cos(rot || 0), s: Math.sin(rot || 0) }, 0, 0, w, d, null, h, o || {});
   // a part is the builder of one district: it gets a kit with three batches and the colliders it makes
+  // colliders for the buildings of the distant model (towers, houses, casinos) within 520 m of the landing: the same
+  // boxes the model draws, so people and cars cannot walk through them
+  V.buildColliders = () => {
+    if (V.cb || !V.ready()) return;
+    V.cb = true;
+    const [lx, lz] = V.spots.landing;
+    for (const it of FAR.layout(q)) {
+      if (it.t == 'tree' || it.t == 'stack' || Math.hypot(it.x - lx, it.z - lz) > 520) continue;
+      const gy = SEA + it.y - 0.6;
+      if (it.t == 'casino') K.solid(it.x, it.z, it.w * 1.35, it.d * 1.35, gy, 7 + it.h);
+      else K.solid(it.x, it.z, it.w, it.d, gy, it.h);
+    }
+  };
   const parts = (V.parts = []);
   V.part = (name, build) => parts.push({ name, build, built: false });
   V.ensure = () => {
+    V.buildColliders();
     for (const pt of parts) {
       if (pt.built) continue;
       pt.built = true;
@@ -233,7 +257,7 @@
   };
   // lazily: when the bridge is open and the player gets within 320 m of the landing (or ?vista=1)
   TICK.push(() => {
-    if (!V.open || parts.every(pt => pt.built)) return;
+    if (!V.open || (V.cb && parts.every(pt => pt.built))) return;
     if (V.ready() && Math.hypot(P.p.x - end[0], P.p.z - end[2]) < 320) V.ensure();
   });
 
@@ -242,11 +266,4 @@
     const [x, z] = V.spots[name] || V.spots.landing;
     P.p.set(x, V.h(x, z) + 0.2, z);
   };
-  if (/[?&]vistademo=1/.test(location.search))
-    V.part('demo', k => {
-      const [x, z] = V.spots.landing;
-      k.house(x - 14, z - 20, 14, 12, 18, 0xe8b890, 0.2);
-      k.block(x - 30, z - 8, 6, 2, 1.2, 0x8a8a88, 0);
-      k.sign(x - 14, 14, z - 13.8, 8, 1.2, 0xff3fa8, 0.2);
-    });
 })();

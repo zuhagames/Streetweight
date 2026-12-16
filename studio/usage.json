@@ -1,5 +1,5 @@
 {
- "at": "2026-12-16T08:25:43.550Z",
+ "at": "2026-12-16T08:31:52.240Z",
  "founded": "2026-12-15T08:40:00Z",
  "prices": {
   "opus": [
@@ -27,21 +27,21 @@
  "people": {
   "lead": {
    "all": {
-    "input": 2402,
-    "output": 797441,
-    "cacheRead": 266277711,
-    "cacheWrite": 3381483,
-    "calls": 1124,
-    "cost": 91.37,
+    "input": 2426,
+    "output": 808482,
+    "cacheRead": 271612716,
+    "cacheWrite": 3398550,
+    "calls": 1136,
+    "cost": 92.08,
     "model": "opus"
    },
    "studio": {
-    "input": 1060,
-    "output": 328770,
-    "cacheRead": 128513662,
-    "cacheWrite": 1942407,
-    "calls": 476,
-    "cost": 42.92,
+    "input": 1084,
+    "output": 339811,
+    "cacheRead": 133848667,
+    "cacheWrite": 1959474,
+    "calls": 488,
+    "cost": 43.64,
     "model": "opus"
    }
   },
@@ -189,21 +189,21 @@
   },
   "sonnet": {
    "all": {
-    "input": 810,
-    "output": 359438,
-    "cacheRead": 67178652,
-    "cacheWrite": 1698145,
-    "calls": 397,
-    "cost": 15.13,
+    "input": 834,
+    "output": 370479,
+    "cacheRead": 72513657,
+    "cacheWrite": 1715212,
+    "calls": 409,
+    "cost": 15.84,
     "model": "sonnet"
    },
    "studio": {
-    "input": 810,
-    "output": 359438,
-    "cacheRead": 67178652,
-    "cacheWrite": 1698145,
-    "calls": 397,
-    "cost": 15.13,
+    "input": 834,
+    "output": 370479,
+    "cacheRead": 72513657,
+    "cacheWrite": 1715212,
+    "calls": 409,
+    "cost": 15.84,
     "model": "sonnet"
    }
   },
@@ -824,12 +824,21 @@
    "tokens": 3971867
   },
   {
-   "h": "",
-   "t": "2026-12-16T07:43:00.971Z",
-   "s": "Work in progress",
+   "h": "7c9be4b",
+   "t": "2026-12-16T08:25:43.000Z",
+   "s": "Vista Real foundation: bridge root cause (invisible world edge), island ground, building kit, ?vista=1 test entry",
+   "merge": false,
    "dept": "lead",
    "cost": 2.08,
-   "tokens": 15031462,
+   "tokens": 15031462
+  },
+  {
+   "h": "",
+   "t": "2026-12-16T08:25:48.565Z",
+   "s": "Work in progress",
+   "dept": "lead",
+   "cost": 0.71,
+   "tokens": 5363137,
    "open": true
   },
   {
