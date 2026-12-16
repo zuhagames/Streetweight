@@ -8,6 +8,7 @@ finished and tested.
 - Vista Real (work in progress): the mainland city across the west bridge becomes a place to walk and drive on in Free mode (the story mode after the ending). Found the real cause of the Bridge Sprint failure: an invisible world edge pushed cars back 38 m off the main island; fixed. Island ground, building colliders, a building kit and the first mission "Open Road".
 
 - Vista Real marina and harbour: quay with piers, 12 boats and 2 yachts, restaurant, harbour office, boat house, fuel station, container yard with quay cranes and a cargo ship, and a walk-in warehouse; the road from the hub gets kerbs, a centre line and lamps.
+- Vista Real waterfront: bridge landing plaza with a fountain, toll plaza and a neon VISTA REAL gateway, the main road to the hub with kerbs, lamps and palm planters, marquees and red carpets on the casino strip, and Casino Royale Vista, a casino you can walk into (gaming floor, bar, vault).
 - Czech language (Settings > Language, or the main menu): about 1,200 translated texts across menus, races, HUD, mod shop, achievements and the whole story. Phone: Trophies button and Achievements and Photo mode in the pause menu.
 
 - Czech language (Čeština): a runtime translation layer (`78-lang.js`) with a language switch in Settings (new Language tab) and on the main menu. Default follows the browser; it is saved in `sw-lang` and applies at once. Menus, settings, races, HUD, subtitles, mod shop, achievements and the story are translated; text drawn on a canvas (shop shelves, signs) stays English.
