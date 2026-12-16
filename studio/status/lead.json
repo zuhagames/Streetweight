@@ -26,6 +26,10 @@
   ],
   "log": [
     {
+      "t": "2026-12-16T07:38:21.484Z",
+      "m": "SW update 1: Czech (about 1,200 texts) and phone buttons merged into dev; QA Lab round 1 (Ash, Bea, Cole)"
+    },
+    {
       "t": "2026-12-15T15:20:04.718Z",
       "m": "Bridge Sprint: corner floor, rail and gate fixed; still sinks ~60 m onto the deck, stays off"
     },
@@ -80,7 +84,7 @@
   ],
   "order": 0,
   "branch": "dev",
-  "updated": "2026-12-15T15:20:31.134Z",
+  "updated": "2026-12-16T07:38:21.484Z",
   "agent": "Claude",
   "model": "opus",
   "shipped": [
