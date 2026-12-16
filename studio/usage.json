@@ -1,5 +1,5 @@
 {
- "at": "2026-12-16T09:06:48.759Z",
+ "at": "2026-12-16T09:12:09.952Z",
  "founded": "2026-12-15T08:40:00Z",
  "prices": {
   "opus": [
@@ -27,41 +27,41 @@
  "people": {
   "lead": {
    "all": {
-    "input": 2492,
-    "output": 849032,
-    "cacheRead": 287293631,
-    "cacheWrite": 3464719,
-    "calls": 1168,
-    "cost": 94.32,
+    "input": 2502,
+    "output": 851173,
+    "cacheRead": 289914395,
+    "cacheWrite": 3470405,
+    "calls": 1173,
+    "cost": 94.62,
     "model": "opus"
    },
    "studio": {
-    "input": 1150,
-    "output": 380361,
-    "cacheRead": 149529582,
-    "cacheWrite": 2025643,
-    "calls": 520,
-    "cost": 45.87,
+    "input": 1160,
+    "output": 382502,
+    "cacheRead": 152150346,
+    "cacheWrite": 2031329,
+    "calls": 525,
+    "cost": 46.18,
     "model": "opus"
    }
   },
   "helpers": {
    "all": {
-    "input": 1104,
-    "output": 655464,
-    "cacheRead": 65336150,
-    "cacheWrite": 4009861,
-    "calls": 547,
-    "cost": 8.61,
+    "input": 1122,
+    "output": 659119,
+    "cacheRead": 66171690,
+    "cacheWrite": 4016899,
+    "calls": 556,
+    "cost": 8.74,
     "model": "haiku"
    },
    "studio": {
-    "input": 472,
-    "output": 338052,
-    "cacheRead": 26235533,
-    "cacheWrite": 1259068,
-    "calls": 231,
-    "cost": 7.71,
+    "input": 490,
+    "output": 341707,
+    "cacheRead": 27071073,
+    "cacheWrite": 1266106,
+    "calls": 240,
+    "cost": 7.85,
     "model": "haiku"
    }
   },
@@ -189,21 +189,21 @@
   },
   "sonnet": {
    "all": {
-    "input": 1162,
-    "output": 616544,
-    "cacheRead": 103890752,
-    "cacheWrite": 2277392,
-    "calls": 567,
-    "cost": 22.94,
+    "input": 1190,
+    "output": 622340,
+    "cacheRead": 107347056,
+    "cacheWrite": 2290116,
+    "calls": 581,
+    "cost": 23.39,
     "model": "sonnet"
    },
    "studio": {
-    "input": 1162,
-    "output": 616544,
-    "cacheRead": 103890752,
-    "cacheWrite": 2277392,
-    "calls": 567,
-    "cost": 22.94,
+    "input": 1190,
+    "output": 622340,
+    "cacheRead": 107347056,
+    "cacheWrite": 2290116,
+    "calls": 581,
+    "cost": 23.39,
     "model": "sonnet"
    }
   },
@@ -914,12 +914,39 @@
    "tokens": 0
   },
   {
-   "h": "",
-   "t": "2026-12-15T08:43:16.932Z",
-   "s": "Work in progress",
+   "h": "70a41ea",
+   "t": "2026-12-16T09:06:48.000Z",
+   "s": "Vista Real: parked cars along the roads, QA helper library",
+   "merge": false,
    "dept": "lead",
    "cost": 51.69,
-   "tokens": 172454479,
+   "tokens": 172454479
+  },
+  {
+   "h": "f000106",
+   "t": "2026-12-16T09:09:24.000Z",
+   "s": "Vista Real missions 2 to 4: House Always Wins, Harbour Run, Slack Tide",
+   "merge": false,
+   "dept": "gameplay",
+   "cost": 1.31,
+   "tokens": 4216179
+  },
+  {
+   "h": "fdcd35d",
+   "t": "2026-12-16T09:09:54.000Z",
+   "s": "Merge Gameplay (Rook): Vista Real missions 2-4; mission rewards go through earn()",
+   "merge": false,
+   "dept": "lead",
+   "cost": 0.3,
+   "tokens": 2302925
+  },
+  {
+   "h": "",
+   "t": "2026-12-16T09:10:02.064Z",
+   "s": "Work in progress",
+   "dept": "lead",
+   "cost": 0.14,
+   "tokens": 1171927,
    "open": true
   },
   {
@@ -929,15 +956,6 @@
    "dept": "platform",
    "cost": 0.76,
    "tokens": 2621201,
-   "open": true
-  },
-  {
-   "h": "",
-   "t": "2026-12-15T08:46:56.694Z",
-   "s": "Work in progress",
-   "dept": "gameplay",
-   "cost": 1.31,
-   "tokens": 4216179,
    "open": true
   }
  ]
