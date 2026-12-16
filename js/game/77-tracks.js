@@ -191,7 +191,6 @@
       solid(f, 0, mid, W2 * 2, sz, -0.6, 0.02, { floor: 1 }),
       solid(f, -W2, mid, 0.35, sz, null, 1.1, {}),
       solid(f, W2, mid, 0.35, sz, null, 1.1, {}),
-      solid(f, 0, br.len - 1, W2 * 2, 1.2, null, 3, { noray: 1 }), // the end of the deck
       // the corner from the Coast Road onto the deck: the race line cuts it on the inside, where the road ends
       // over water (a real drive dropped into the sea here), so it gets a floor at deck height
       solid(f, 0, 4, 28, 24, -0.6, 0.02, { floor: 1 }),
@@ -261,13 +260,15 @@
   }
   // Bridge Sprint is held back until a real drive proves the finish across the deck (lead review): with it off the
   // closed west bridge is never touched
-  const BRIDGE = /[?&]bridge=1/.test(location.search); // test on a real PC with ?bridge=1
-  if (BRIDGE) RC.hooks.start.push(kind => bridgeOpen(kind == 'bridge'));
-  // anywhere else (the story, free mode after a reload-less return) the bridge is closed again
-  if (BRIDGE)
-    TICK.push(() => {
-      if (BR.open && !(RC.on && RC.kind == 'bridge' && GMODE == 'bridge')) bridgeOpen(false);
-    });
+  const BRIDGE = /[?&]bridge=1/.test(location.search); // Bridge Sprint in the menu: on with ?bridge=1 until a clean drive on a real PC
+  // the bridge state has one owner: window.VISTA.open (79-vista-core.js) or the sprint
+  window.VISTABRIDGE = bridgeOpen;
+  RC.hooks.start.push(kind => bridgeOpen(kind == 'bridge' || !!(window.VISTA && VISTA.open)));
+  // the bridge is open for the sprint, or for the whole of Vista Real; anywhere else it is closed again
+  TICK.push(() => {
+    const want = (RC.on && RC.kind == 'bridge' && GMODE == 'bridge') || !!(window.VISTA && VISTA.open);
+    if (BR.open !== want) bridgeOpen(want);
+  });
 
   // ---------- the two modes ----------
   RC.tracks.hill = hillPath;

@@ -1521,6 +1521,11 @@
     return m[1] + out + m[3];
   }
   window.TR = tr;
+  // later files (79+) add their own Czech here: TR.add({ 'English': 'Česky' })
+  tr.add = o => {
+    Object.assign(CS, o);
+    miss.clear();
+  };
 
   // ---------- the DOM: translated in place, English kept in a WeakMap ----------
   const ATTR = ['title', 'placeholder', 'aria-label', 'alt'];

@@ -11,7 +11,7 @@ TICK.push((dt, now) => {
   for (const p of [P.p, P.inCar && P.inCar.p])
     if (p && p.x < 900) {
       const d = landD(p.x, p.z);
-      if (d < -38) {
+      if (d < -38 && !(window.VISTA && VISTA.free(p.x, p.z))) {
         const l = Math.hypot(p.x, p.z),
           k = (-38 - d) / l;
         p.x -= p.x * k;

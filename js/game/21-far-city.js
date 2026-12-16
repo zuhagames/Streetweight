@@ -685,6 +685,9 @@ const FARISLES = [],
     return (q.items = L);
   }
   FAR.layout = layout;
+  FAR.coast = coast;
+  FAR.height = (q, x, z) => landH(q, x, z, coast(q, x, z)[0]);
+  FAR.roadD = roadD;
 
   // ---------- the distant models ----------
   FAR.build = function () {

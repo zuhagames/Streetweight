@@ -1,5 +1,5 @@
 {
- "at": "2026-12-16T07:42:55.218Z",
+ "at": "2026-12-16T08:25:43.550Z",
  "founded": "2026-12-15T08:40:00Z",
  "prices": {
   "opus": [
@@ -27,21 +27,21 @@
  "people": {
   "lead": {
    "all": {
-    "input": 2324,
-    "output": 763407,
-    "cacheRead": 251343356,
-    "cacheWrite": 3318488,
-    "calls": 1088,
-    "cost": 89.28,
+    "input": 2402,
+    "output": 797441,
+    "cacheRead": 266277711,
+    "cacheWrite": 3381483,
+    "calls": 1124,
+    "cost": 91.37,
     "model": "opus"
    },
    "studio": {
-    "input": 982,
-    "output": 294736,
-    "cacheRead": 113579307,
-    "cacheWrite": 1879412,
-    "calls": 440,
-    "cost": 40.84,
+    "input": 1060,
+    "output": 328770,
+    "cacheRead": 128513662,
+    "cacheWrite": 1942407,
+    "calls": 476,
+    "cost": 42.92,
     "model": "opus"
    }
   },
@@ -189,21 +189,21 @@
   },
   "sonnet": {
    "all": {
-    "input": 732,
-    "output": 325404,
-    "cacheRead": 52244297,
-    "cacheWrite": 1635150,
-    "calls": 361,
-    "cost": 13.05,
+    "input": 810,
+    "output": 359438,
+    "cacheRead": 67178652,
+    "cacheWrite": 1698145,
+    "calls": 397,
+    "cost": 15.13,
     "model": "sonnet"
    },
    "studio": {
-    "input": 732,
-    "output": 325404,
-    "cacheRead": 52244297,
-    "cacheWrite": 1635150,
-    "calls": 361,
-    "cost": 13.05,
+    "input": 810,
+    "output": 359438,
+    "cacheRead": 67178652,
+    "cacheWrite": 1698145,
+    "calls": 397,
+    "cost": 15.13,
     "model": "sonnet"
    }
   },
@@ -815,12 +815,21 @@
    "tokens": 5275083
   },
   {
-   "h": "",
-   "t": "2026-12-16T07:34:14.725Z",
-   "s": "Work in progress",
+   "h": "4887104",
+   "t": "2026-12-16T07:42:55.000Z",
+   "s": "Czech: achievement and daily challenge texts, rewards, modes title",
+   "merge": false,
    "dept": "lead",
    "cost": 0.4,
-   "tokens": 3971867,
+   "tokens": 3971867
+  },
+  {
+   "h": "",
+   "t": "2026-12-16T07:43:00.971Z",
+   "s": "Work in progress",
+   "dept": "lead",
+   "cost": 2.08,
+   "tokens": 15031462,
    "open": true
   },
   {
