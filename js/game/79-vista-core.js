@@ -267,7 +267,7 @@
           tx = (b[0] - a[0]) / L,
           tz = (b[1] - a[1]) / L;
         for (let d = 30; d < L - 20 && k < 18; d += 34, k++) {
-          const side = k % 2 ? 6 : -6,
+          const side = k % 2 ? 3.4 : -3.4,
             x = a[0] + tx * d - tz * side,
             z = a[1] + tz * d + tx * side;
           if (!V.inside(x, z) || Math.hypot(x - end[0], z - end[2]) < 45) continue;
