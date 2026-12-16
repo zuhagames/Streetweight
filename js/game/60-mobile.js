@@ -100,7 +100,7 @@ body.is-mobile.mc-race #sw-speedo{top:calc(70px + ${SAFE_T})}
 #mctl .ctx{position:absolute;right:calc(10px + ${SAFE_R});display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end;max-width:56vw;pointer-events:none}
 #mctl .ctx:empty{display:none}
 #mctl .ctx .mb{position:static;width:auto;height:36px;padding:0 13px;border-radius:999px;font-size:10px;flex-direction:row}
-#mctl .sys{position:absolute;top:calc(128px + ${SAFE_T});left:calc(10px + ${SAFE_L});display:flex;gap:6px;pointer-events:none}
+#mctl .sys{position:absolute;top:calc(128px + ${SAFE_T});left:calc(10px + ${SAFE_L});display:flex;flex-wrap:wrap;max-width:calc(100vw - 20px - ${SAFE_L} - ${SAFE_R});gap:6px;pointer-events:none}
 #mctl .sys .mb{position:static;width:auto;min-width:42px;height:38px;padding:0 10px;border-radius:19px;font-size:10px;flex-direction:row}
 #mctl .sys .mpb{display:none}
 body.mc-mp #mctl .sys .mpb{display:flex}
@@ -345,8 +345,9 @@ body.mc-map #mmap{display:flex}
   const bShop = tk('', '', 'Shop', 'KeyB'),
     bList = kb('mpb', '', 'List', 'Backquote'),
     bMap = tk('', '', 'Map', 'KeyM'),
-    bPause = tk('', '', 'II', 'Escape');
-  sys.append(bShop, bList, bMap, bPause);
+    bPause = tk('', '', 'II', 'Escape'),
+    bAch = mkBtn('', '', 'Trophies', () => window.ACH && ACH.open()); // Achievements (J on a PC)
+  sys.append(bShop, bList, bMap, bAch, bPause); // 70-photo-mode.js adds its Photo button after these
 
   // the ammo counter opens the weapon wheel too
   const hookAmmo = () => {
