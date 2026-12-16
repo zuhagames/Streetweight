@@ -1009,6 +1009,11 @@ html body #mp .dim{color:var(--sw-mist);font-size:13px}
     S.ptab = tabs[(i + d + tabs.length) % tabs.length].id;
     paintPause();
   }
+  // run `f` once the pause menu is closed and the game is live again
+  function later(f) {
+    resumePause();
+    setTimeout(f, 90);
+  }
   function resumePause() {
     const f = S.pause && S.pause.onResume;
     hideAll();
@@ -1048,6 +1053,21 @@ html body #mp .dim{color:var(--sw-mist);font-size:13px}
           'div',
           { cls: 'p-foot' },
           $('button', { cls: 'btn pri', 'data-k': 'resume', onclick: () => resumePause() }, 'Resume'),
+          // phones have no J and P keys: Achievements and Photo mode open from here (after the game resumes)
+          ...(document.body.classList.contains('is-mobile')
+            ? [
+                $(
+                  'button',
+                  { cls: 'btn', 'data-k': 'p-ach', onclick: () => later(() => window.ACH && ACH.open()) },
+                  'Achievements'
+                ),
+                $(
+                  'button',
+                  { cls: 'btn', 'data-k': 'p-photo', onclick: () => later(() => window.PHOTO && PHOTO.enter()) },
+                  'Photo mode'
+                ),
+              ]
+            : []),
           $('div', { cls: 'p-hint' }, hint(['Q', 'E'], 'Switch tab'), hint(['Esc'], 'Resume'))
         ),
       ],
