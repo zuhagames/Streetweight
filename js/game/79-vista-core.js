@@ -249,7 +249,8 @@
       const it = L[i];
       if (it.t != 'house' && it.t != 'tree') continue;
       const r = it.t == 'tree' ? 7 * (it.s || 1) + 1 : Math.hypot(it.w || 0, it.d || 0) / 2;
-      if (rects.some(([x0, z0, x1, z1]) => it.x + r > x0 && it.x - r < x1 && it.z + r > z0 && it.z - r < z1)) L.splice(i, 1);
+      if (rects.some(([x0, z0, x1, z1]) => it.x + r > x0 && it.x - r < x1 && it.z + r > z0 && it.z - r < z1))
+        L.splice(i, 1);
     }
   };
   const parts = (V.parts = []);
