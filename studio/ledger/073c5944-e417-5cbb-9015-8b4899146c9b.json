@@ -1,19 +1,24 @@
 {
  "session": "073c5944-e417-5cbb-9015-8b4899146c9b",
  "project": "Streetweight",
- "at": "2026-12-16T09:01:20.293Z",
+ "at": "2026-12-16T09:06:48.090Z",
  "from": "2026-12-14T09:33:27.354Z",
- "to": "2026-12-16T09:01:17.867Z",
+ "to": "2026-12-16T09:06:47.997Z",
  "people": {
   "lead": {
-   "tokens": 288500401,
-   "cost": 93.84,
-   "calls": 1162
+   "tokens": 291609874,
+   "cost": 94.32,
+   "calls": 1168
   },
   "qa": {
    "tokens": 34044503,
    "cost": 0.77,
    "calls": 272
+  },
+  "graphics": {
+   "tokens": 5712539,
+   "cost": 1.64,
+   "calls": 57
   },
   "ui": {
    "tokens": 26944152,
@@ -25,20 +30,15 @@
    "cost": 6.89,
    "calls": 176
   },
-  "graphics": {
-   "tokens": 4072097,
-   "cost": 1.13,
-   "calls": 40
-  },
   "platform": {
    "tokens": 2679640,
    "cost": 0.9,
    "calls": 31
   },
   "gameplay": {
-   "tokens": 4274661,
-   "cost": 1.46,
-   "calls": 43
+   "tokens": 5090249,
+   "cost": 1.74,
+   "calls": 54
   },
   "helpers": {
    "tokens": 1879505,
@@ -53,9 +53,9 @@
    "calls": 1051
   },
   "sonnet": {
-   "tokens": 101220347,
-   "cost": 21.67,
-   "calls": 533
+   "tokens": 106785850,
+   "cost": 22.94,
+   "calls": 567
   },
   "haiku": {
    "tokens": 45609701,
@@ -63,6 +63,6 @@
    "calls": 362
   }
  },
- "tokens": 389145298,
- "cost": 109.14
+ "tokens": 394710801,
+ "cost": 110.41
 }

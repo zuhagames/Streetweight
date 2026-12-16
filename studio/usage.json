@@ -1,5 +1,5 @@
 {
- "at": "2026-12-16T09:01:20.862Z",
+ "at": "2026-12-16T09:06:48.759Z",
  "founded": "2026-12-15T08:40:00Z",
  "prices": {
   "opus": [
@@ -27,41 +27,41 @@
  "people": {
   "lead": {
    "all": {
-    "input": 2480,
-    "output": 837953,
-    "cacheRead": 284209767,
-    "cacheWrite": 3450201,
-    "calls": 1162,
-    "cost": 93.84,
+    "input": 2492,
+    "output": 849032,
+    "cacheRead": 287293631,
+    "cacheWrite": 3464719,
+    "calls": 1168,
+    "cost": 94.32,
     "model": "opus"
    },
    "studio": {
-    "input": 1138,
-    "output": 369282,
-    "cacheRead": 146445718,
-    "cacheWrite": 2011125,
-    "calls": 514,
-    "cost": 45.4,
+    "input": 1150,
+    "output": 380361,
+    "cacheRead": 149529582,
+    "cacheWrite": 2025643,
+    "calls": 520,
+    "cost": 45.87,
     "model": "opus"
    }
   },
   "helpers": {
    "all": {
-    "input": 1046,
-    "output": 625708,
-    "cacheRead": 63015263,
-    "cacheWrite": 3904532,
-    "calls": 519,
-    "cost": 7.81,
+    "input": 1104,
+    "output": 655464,
+    "cacheRead": 65336150,
+    "cacheWrite": 4009861,
+    "calls": 547,
+    "cost": 8.61,
     "model": "haiku"
    },
    "studio": {
-    "input": 414,
-    "output": 308296,
-    "cacheRead": 23914646,
-    "cacheWrite": 1153739,
-    "calls": 203,
-    "cost": 6.92,
+    "input": 472,
+    "output": 338052,
+    "cacheRead": 26235533,
+    "cacheWrite": 1259068,
+    "calls": 231,
+    "cost": 7.71,
     "model": "haiku"
    }
   },
@@ -189,21 +189,21 @@
   },
   "sonnet": {
    "all": {
-    "input": 1092,
-    "output": 575709,
-    "cacheRead": 98486001,
-    "cacheWrite": 2157545,
-    "calls": 533,
-    "cost": 21.67,
+    "input": 1162,
+    "output": 616544,
+    "cacheRead": 103890752,
+    "cacheWrite": 2277392,
+    "calls": 567,
+    "cost": 22.94,
     "model": "sonnet"
    },
    "studio": {
-    "input": 1092,
-    "output": 575709,
-    "cacheRead": 98486001,
-    "cacheWrite": 2157545,
-    "calls": 533,
-    "cost": 21.67,
+    "input": 1162,
+    "output": 616544,
+    "cacheRead": 103890752,
+    "cacheWrite": 2277392,
+    "calls": 567,
+    "cost": 22.94,
     "model": "sonnet"
    }
   },
@@ -846,36 +846,36 @@
    "t": "2026-12-16T08:38:07.000Z",
    "s": "Vista Real: mission engine and mission 1 (Open Road), access rules, mission file stub",
    "merge": false,
-   "dept": "lead",
-   "cost": 46.64,
-   "tokens": 148952722
+   "dept": "graphics",
+   "cost": 0.98,
+   "tokens": 4013655
   },
   {
    "h": "8e01f38",
    "t": "2026-12-16T08:53:27.000Z",
    "s": "Vista Real: marina and harbour (quay, piers, boats, yachts, restaurant, container yard, cranes, walk-in warehouse, road details)",
    "merge": false,
-   "dept": "lead",
-   "cost": 2.57,
-   "tokens": 8823496
+   "dept": "graphics",
+   "cost": 0,
+   "tokens": 0
   },
   {
    "h": "34dcd7b",
    "t": "2026-12-16T08:54:09.000Z",
    "s": "Merge Level Design (Brick): Vista Real marina and harbour",
    "merge": true,
-   "dept": "lead",
-   "cost": 0.19,
-   "tokens": 1361242
+   "dept": "graphics",
+   "cost": 0,
+   "tokens": 0
   },
   {
    "h": "c5f5b70",
    "t": "2026-12-16T08:55:39.000Z",
    "s": "Studio: ledger update",
    "merge": false,
-   "dept": "lead",
-   "cost": 0.29,
-   "tokens": 2279081
+   "dept": "graphics",
+   "cost": 0,
+   "tokens": 0
   },
   {
    "h": "a6837f6",
@@ -891,26 +891,35 @@
    "t": "2026-12-16T08:59:08.000Z",
    "s": "Merge Level Design (Atlas): Vista Real landing plaza, main road, casino strip, Casino Royale Vista",
    "merge": true,
-   "dept": "lead",
-   "cost": 0.32,
-   "tokens": 2449801
+   "dept": "graphics",
+   "cost": 0,
+   "tokens": 0
   },
   {
    "h": "9b38995",
    "t": "2026-12-16T08:59:29.000Z",
    "s": "Merge Level Design (Atlas): Vista Real landing plaza, main road, casino strip, Casino Royale Vista; clear the distant model where they stand",
    "merge": false,
-   "dept": "lead",
-   "cost": 0.13,
-   "tokens": 999917
+   "dept": "graphics",
+   "cost": 0,
+   "tokens": 0
+  },
+  {
+   "h": "a64e45d",
+   "t": "2026-12-16T09:01:20.000Z",
+   "s": "Vista Real: clear the distant model under the plaza, landing and casino; lights stub",
+   "merge": false,
+   "dept": "graphics",
+   "cost": 0,
+   "tokens": 0
   },
   {
    "h": "",
-   "t": "2026-12-16T08:59:29.400Z",
+   "t": "2026-12-15T08:43:16.932Z",
    "s": "Work in progress",
    "dept": "lead",
-   "cost": 0.28,
-   "tokens": 2022717,
+   "cost": 51.69,
+   "tokens": 172454479,
    "open": true
   },
   {
@@ -920,15 +929,6 @@
    "dept": "platform",
    "cost": 0.76,
    "tokens": 2621201,
-   "open": true
-  },
-  {
-   "h": "",
-   "t": "2026-12-15T08:46:56.513Z",
-   "s": "Work in progress",
-   "dept": "graphics",
-   "cost": 0.98,
-   "tokens": 4013655,
    "open": true
   },
   {

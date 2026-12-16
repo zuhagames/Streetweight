@@ -253,10 +253,37 @@
         L.splice(i, 1);
     }
   };
+  // parked cars along the main road (the island has no traffic or pedestrians yet): they can be taken like any car
+  V.parked = () => {
+    if (V.pk || !V.ready() || typeof makeCar != 'function') return;
+    V.pk = true;
+    const types = ['sedan', 'taxi', 'van', 'sedan', 'super', 'sedan'];
+    let k = 0;
+    for (const R of q.roads)
+      for (let i = 1; i < R.length && k < 18; i++) {
+        const a = R[i - 1],
+          b = R[i],
+          L = Math.hypot(b[0] - a[0], b[1] - a[1]),
+          tx = (b[0] - a[0]) / L,
+          tz = (b[1] - a[1]) / L;
+        for (let d = 30; d < L - 20 && k < 18; d += 34, k++) {
+          const side = k % 2 ? 6 : -6,
+            x = a[0] + tx * d - tz * side,
+            z = a[1] + tz * d + tx * side;
+          if (!V.inside(x, z) || Math.hypot(x - end[0], z - end[2]) < 45) continue;
+          if (Math.hypot(x - V.spots.landing[0], z - V.spots.landing[1]) > 480) continue;
+          if (nearS(x, z, 3).some(o => !o.floor && o.h > V.h(x, z) + 0.4 && inS(o, x, z, 2.6))) continue;
+          try {
+            makeCar(types[k % types.length], x, z, Math.atan2(tx, tz) + (side > 0 ? 0 : Math.PI));
+          } catch (_) {}
+        }
+      }
+  };
   const parts = (V.parts = []);
   V.part = (name, build) => parts.push({ name, build, built: false });
   V.ensure = () => {
     V.buildColliders();
+    V.parked();
     for (const pt of parts) {
       if (pt.built) continue;
       pt.built = true;
