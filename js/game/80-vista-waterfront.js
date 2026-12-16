@@ -156,6 +156,7 @@
       hsum(plain, [x, y + 6.2, z], [x + ax * 1.9, y + 6.55, z + az * 1.9], 0.07, 0.06, 0x2d3236);
       neon.box(x + ax * 1.95, y + 6.35, z + az * 1.95, 0.95, 0.16, 0.42, col || 0xfff0c8, Math.atan2(-az, ax), false);
       plain.box(x + ax * 1.95, y + 6.51, z + az * 1.95, 1.05, 0.1, 0.5, 0x2d3236, Math.atan2(-az, ax), false);
+      V.lamp(x + ax * 1.95, y + 6.1, z + az * 1.95, col || 0xfff0c8);
     };
     const palm = (x, z, y, hgt, rot, seed) => {
       const lean = 0.5 + (seed % 3) * 0.25,
@@ -209,6 +210,10 @@
     const sgn = (F, lx, lz, w, d, y, hgt, col) => {
       const [x, z] = F.p(lx, lz);
       neon.box(x, H(x, z) + y, z, w, hgt, d, col, F.r, false);
+    };
+    const vl = (F, lx, lz, y, col, k) => {
+      const [x, z] = F.p(lx, lz);
+      V.lamp(x, H(x, z) + y, z, col, k); // a light source for 84-vista-lights
     };
     const bollard = (F, lx, lz, col) => {
       blk(F, lx, lz, 0.28, 0.28, 0.95, 0x3b4046);
@@ -272,6 +277,7 @@
       dec(plain, cF, 0, 0, 1.6, 1.6, 1.5, 0.5, 0xe4dccb);
       dec(plain, cF, 0, 0, 1.0, 1.0, 2.0, 0.6, 0xd2c8b2);
       sgn(cF, 0, 0, 0.26, 0.26, 2.6, 3.0, 0xbdf1ff); // the jet, glowing
+      vl(cF, 0, 0, 4.2, 0xbdf1ff, 1.3);
       for (const [lx, lz] of [
         [1.6, 0],
         [-1.6, 0],
@@ -347,6 +353,12 @@
           neon.box(x, H(x, z) + 9.3, z, 0.3, 1.5, w, col, gF.r, false);
         }
       sgn(gF, 0, 0, 2.2, 0.8, 10.8, 0.5, 0xffffff);
+      for (const [off, col] of [
+        [-7.2, 0xff2d95],
+        [0, 0x2de2ff],
+        [7.2, 0xffc22d],
+      ])
+        vl(gF, 0, off, 7.8, col, 1.6);
       void bF;
       void bx;
       void bz;
@@ -462,6 +474,7 @@
         const my = 3.9,
           mw = Math.min(face * 0.7, 17);
         sgn(F, 0, 0.18, mw, 0.3, my, 1.9, col); // the marquee
+        vl(F, 0, 1.6, my + 1, col, 1.6);
         sgn(F, 0, 0.2, mw + 0.8, 0.3, my - 0.25, 0.14, col2);
         sgn(F, 0, 0.2, mw + 0.8, 0.3, my + 1.9 + 0.1, 0.14, col2);
         for (let k = -3; k <= 3; k++) sgn(F, (k * mw) / 7.2, 0.34, 0.35, 0.12, my + 0.7, 0.5, 0xfff3c8);
@@ -577,6 +590,8 @@
       for (let k = 0; k < 4; k++) sgn(CF, 0, -2 + k * 3.4, W - 5, 0.25, 5.7, 0.1, PAL[k]); // ceiling neon
       sgn(CF, 0, 3, 1.8, 1.8, 4.7, 0.2, 0xffc93a); // chandelier
       sgn(CF, 0, 3, 0.3, 0.3, 4.9, 0.8, 0xfff3c8);
+      vl(CF, 0, 3, 4.0, 0xffd9a0, 1.8); // chandelier
+      vl(CF, -W / 2 + 1.6, 5, 1.7, 0xffb060, 1.2); // bar shelf
       // the vault: thick walls, a 2 m door gap in the front wall (VISTA.casino.vaultDoor), red lintel, open steel door
       const vw = 4,
         vz1 = -D / 2 + 5.4,
@@ -599,6 +614,7 @@
       slab(plain, 0, fz + 0.12, W + 2 * T, 0.3, g0 + 4.4, 0.5, gold);
       slab(plain, 0, fz + 0.12, W + 2 * T, 0.3, wallTop - 0.6, 0.6, gold);
       sgn(CF, 0, fz + 0.2, 20, 0.3, 7.6, 2.6, 0xff2d95);
+      vl(CF, 0, fz + 1.8, 8.8, 0xff2d95, 2);
       sgn(CF, 0, fz + 0.22, 21.4, 0.3, 7.4, 0.14, 0x35e0ff);
       sgn(CF, 0, fz + 0.22, 21.4, 0.3, 10.36, 0.14, 0x35e0ff);
       for (let k = -4; k <= 4; k++) sgn(CF, k * 2.2, fz + 0.36, 0.5, 0.14, 8.45, 0.5, 0xfff3c8);
