@@ -160,6 +160,7 @@
       B(x, z, 0.2, 0.2, y + 0.4, h || 5.4, 0x3a4046, 0);
       B(x, z, 0.55, 0.55, y + (h || 5.4) + 0.3, 0.15, 0x3a4046, 0);
       N(x, z, 0.9, 0.9, y + (h || 5.4) + 0.05, 0.25, 0xfff0c4, 0);
+      V.lamp(x, y + (h || 5.4) - 0.1, z, 0xfff0c4);
     };
     for (const z of [52, 68, 84]) lamp(-981, z);
     for (const z of [47, 61, 75, 90]) lamp(-961, z);
@@ -205,6 +206,7 @@
     function lamp2(x, z) {
       B(x, z, 0.14, 0.14, DECK, 3.6, 0x3a4046, 0);
       N(x, z, 0.6, 0.6, DECK + 3.5, 0.2, 0xfff0c4, 0);
+      V.lamp(x, DECK + 3.3, z, 0xfff0c4);
     }
 
     // --- boats ---
@@ -313,6 +315,7 @@
         B(tx, tz, 3.0, 3.0, TOP + 2.8, 0.12, umb[ui++ % 2], 0);
       }
     kit.sign(-948.8, TOP + 6.3, 58, 8, 1.4, 0xff3fa4, PI / 2);
+    V.lamp(-951, TOP + 7, 58, 0xff3fa4, 1.6);
     kit.sign(-948.8, TOP + 4.6, 58, 5.5, 0.35, 0x35e0ff, PI / 2);
 
     // --- harbour office (radio mast, signal light), boat house ---
@@ -486,6 +489,13 @@
       for (const lx of [cx - 4.2, cx + 4.2]) B(lx, cz, 0.18, d - 2, y + 0.05, 0.02, 0xe0b020, 0); // forklift lane
       for (const lz of [z0 + 8, cz, z1 - 8]) N(cx, lz, w - 6, 0.5, y + h - 0.25, 0.15, 0xfff4d8, 0); // ceiling lights
       N(cx, cz, 0.5, d - 6, y + h - 0.25, 0.15, 0xfff4d8, 0);
+      for (const [lx, lz] of [
+        [cx - 14, cz],
+        [cx, z0 + 8],
+        [cx + 14, cz],
+        [cx, z1 - 8],
+      ])
+        V.lamp(lx, y + h - 1, lz, 0xcfe4ff, 1.5);
       B(cx, z1 - 0.5, 5.4, 0.15, y + 0.05, 0.02, 0xe0b020, 0);
       // office room, north-west corner: two walls, a door gap, a flat roof, desk and screens
       const ox0 = x0 + 0.6,
