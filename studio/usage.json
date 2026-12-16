@@ -1,5 +1,5 @@
 {
- "at": "2026-12-16T07:23:29.796Z",
+ "at": "2026-12-16T07:24:03.651Z",
  "founded": "2026-12-15T08:40:00Z",
  "prices": {
   "opus": [
@@ -27,21 +27,21 @@
  "people": {
   "lead": {
    "all": {
-    "input": 2286,
-    "output": 749384,
-    "cacheRead": 244542772,
-    "cacheWrite": 3283728,
-    "calls": 1069,
-    "cost": 88.33,
+    "input": 2290,
+    "output": 752313,
+    "cacheRead": 245223377,
+    "cacheWrite": 3286360,
+    "calls": 1071,
+    "cost": 88.43,
     "model": "opus"
    },
    "studio": {
-    "input": 944,
-    "output": 280713,
-    "cacheRead": 106778723,
-    "cacheWrite": 1844652,
-    "calls": 421,
-    "cost": 39.88,
+    "input": 948,
+    "output": 283642,
+    "cacheRead": 107459328,
+    "cacheWrite": 1847284,
+    "calls": 423,
+    "cost": 39.99,
     "model": "opus"
    }
   },
@@ -189,21 +189,21 @@
   },
   "sonnet": {
    "all": {
-    "input": 694,
-    "output": 311381,
-    "cacheRead": 45443713,
-    "cacheWrite": 1600390,
-    "calls": 342,
-    "cost": 12.09,
+    "input": 698,
+    "output": 314310,
+    "cacheRead": 46124318,
+    "cacheWrite": 1603022,
+    "calls": 344,
+    "cost": 12.19,
     "model": "sonnet"
    },
    "studio": {
-    "input": 694,
-    "output": 311381,
-    "cacheRead": 45443713,
-    "cacheWrite": 1600390,
-    "calls": 342,
-    "cost": 12.09,
+    "input": 698,
+    "output": 314310,
+    "cacheRead": 46124318,
+    "cacheWrite": 1603022,
+    "calls": 344,
+    "cost": 12.19,
     "model": "sonnet"
    }
   },
@@ -788,12 +788,21 @@
    "tokens": 0
   },
   {
-   "h": "",
-   "t": "2026-12-16T07:16:04.955Z",
-   "s": "Work in progress",
+   "h": "15c3c1d",
+   "t": "2026-12-16T07:23:29.000Z",
+   "s": "Studio: ledger after merge of UI department (Czech + phone buttons)",
+   "merge": false,
    "dept": "lead",
    "cost": 0.55,
-   "tokens": 3812485,
+   "tokens": 3812485
+  },
+  {
+   "h": "",
+   "t": "2026-12-16T07:23:43.167Z",
+   "s": "Work in progress",
+   "dept": "lead",
+   "cost": 0.11,
+   "tokens": 686170,
    "open": true
   },
   {

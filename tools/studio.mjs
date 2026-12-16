@@ -137,9 +137,11 @@ function all() {
     updates: (() => {
       // each update costs what all chats spent from its start until the next update started
       const U = readJson('updates.json', []),
-        cur = ledgers().total.cost;
+        T = ledgers().total,
+        now1 = u => (u.project ? (T.projects[u.project] || {}).cost || 0 : T.cost);
       return U.map((u, i) => {
-        const end = i + 1 < U.length ? U[i + 1].startCost : cur;
+        const nx = U.slice(i + 1).find(v => (v.project || '') === (u.project || '')),
+          end = nx ? nx.startCost : now1(u);
         return Object.assign({}, u, { cost: Math.round((end - u.startCost) * 100) / 100, open: i + 1 == U.length });
       });
     })(),
@@ -439,9 +441,20 @@ if (cmd === 'set') {
 } else if (cmd === 'budget') {
   // budget <usd> <update name>: start an update with a hard dollar limit; budget: show what is left
   const B = join(ROOT, 'studio', 'budget.json'),
-    spent = () => ledgers().total.cost;
+    proj = readJson('studio.json', {}).project || 'Streetweight',
+    spent = p => {
+      const t = ledgers().total;
+      return p ? (t.projects[p] || {}).cost || 0 : t.cost;
+    };
   if (dept) {
-    const b = { update: rest.join(' ') || 'update', limit: +dept, startCost: spent(), at: now() };
+    const pr = process.argv.includes('--project') ? process.argv[process.argv.indexOf('--project') + 1] : proj,
+      b = {
+        update: rest.filter(x => x !== '--project' && x !== pr).join(' ') || 'update',
+        limit: +dept,
+        project: pr,
+        startCost: spent(pr),
+        at: now(),
+      };
     writeFileSync(B, JSON.stringify(b, null, 1) + '\n');
     const U = readJson('updates.json', []);
     U.push(b);
@@ -449,7 +462,7 @@ if (cmd === 'set') {
     console.log('budget $' + b.limit + ' for ' + b.update);
   } else if (existsSync(B)) {
     const b = JSON.parse(readFileSync(B, 'utf8')),
-      used = Math.round((spent() - b.startCost) * 100) / 100,
+      used = Math.round((spent(b.project) - b.startCost) * 100) / 100,
       warn = used >= b.limit ? ' - OVER BUDGET, stop' : used >= b.limit * 0.8 ? ' - 80% used, wrap up' : '';
     console.log(
       b.update + ': $' + used + ' of $' + b.limit + ' used, $' + (b.limit - used).toFixed(2) + ' left' + warn
