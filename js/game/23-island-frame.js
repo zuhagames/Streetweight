@@ -11,7 +11,8 @@ TICK.push((dt, now) => {
   for (const p of [P.p, P.inCar && P.inCar.p])
     if (p && p.x < 900) {
       const d = landD(p.x, p.z);
-      if (d < -38 && !(window.VISTA && VISTA.free(p.x, p.z))) {
+      // west of x = -430 the sea belongs to Vista Real: 79-vista-core.js pulls swimmers back to its own shore
+      if (d < -38 && !(window.VISTA && (p.x < -430 || VISTA.free(p.x, p.z)))) {
         const l = Math.hypot(p.x, p.z),
           k = (-38 - d) / l;
         p.x -= p.x * k;

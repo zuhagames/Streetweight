@@ -80,16 +80,17 @@
   };
   const g0 = baseGround;
   baseGround = (x, z) => (x < -300 && V.inside(x, z) ? V.h(x, z) : g0(x, z));
-  // while the player is far out at sea on the island side, swim back to the bridge end (the old edge pulled to the centre)
+  // while the player is far out at sea on the island side, the shore pulls them back gently (the old world edge pulled to the centre)
   TICK.push(() => {
     for (const p of [P.p, P.inCar && P.inCar.p]) {
       if (!p || p.x > -430 || !V.ready() || V.free(p.x, p.z)) continue;
-      const d = FAR.coast(q, p.x, p.z)[0];
+      // far out at sea: swim back towards the nearest shore, at most 3 m per frame (never a jump)
+      const [d, bx, bz] = FAR.coast(q, p.x, p.z);
       if (d > 40) {
-        const dx = end[0] - p.x,
-          dz = end[2] - p.z,
+        const dx = bx - p.x,
+          dz = bz - p.z,
           l = Math.hypot(dx, dz) || 1,
-          k = (d - 40) / l;
+          k = Math.min(3, d - 40) / l;
         p.x += dx * k;
         p.z += dz * k;
       }
