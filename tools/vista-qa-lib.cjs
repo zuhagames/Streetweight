@@ -67,6 +67,25 @@ exports.open = async ({ port = 8124, lang = 'en', phone = false, vista = 1, nigh
     }, type);
     await p.waitForTimeout(3000);
   };
+  // a car standing on road i (VISTA.q.roads[i]), 20 m along it, pointing along it, and get in
+  g.carOnRoad = async (i, type = 'sedan') => {
+    await p.evaluate(
+      ([i, t]) => {
+        const R = VISTA.q.roads[i],
+          [x0, z0] = R[0],
+          [x1, z1] = R[1],
+          L = Math.hypot(x1 - x0, z1 - z0),
+          tx = (x1 - x0) / L,
+          tz = (z1 - z0) / L,
+          x = x0 + tx * 20,
+          z = z0 + tz * 20;
+        P.p.set(x - tx * 3, VISTA.h(x, z) + 0.3, z - tz * 3);
+        enterCar(makeCar(t, x, z, Math.atan2(tx, tz)));
+      },
+      [i, type]
+    );
+    await p.waitForTimeout(4000);
+  };
   // hold W and steer towards [x, z] for up to ms milliseconds (a car or on foot); returns the distance left
   g.goto = async (x, z, ms = 60000) => {
     await p.keyboard.down('KeyW');
@@ -88,6 +107,8 @@ exports.open = async ({ port = 8124, lang = 'en', phone = false, vista = 1, nigh
       d = o.d;
       if (d < 6) break;
       const want = o.a > 0.1 ? 'KeyA' : o.a < -0.1 ? 'KeyD' : null;
+      if (Math.abs(o.a) > 0.7) await p.keyboard.up('KeyW');
+      else await p.keyboard.down('KeyW');
       if (want !== held) {
         if (held) await p.keyboard.up(held);
         if (want) await p.keyboard.down(want);
@@ -97,6 +118,23 @@ exports.open = async ({ port = 8124, lang = 'en', phone = false, vista = 1, nigh
     }
     if (held) await p.keyboard.up(held);
     await p.keyboard.up('KeyW');
+    return d;
+  };
+  // drive along the centre line of a road of the island plan (VISTA.q.roads[i]); i: 0 = bridge end > hub, 4 = hub > marina
+  g.road = async (i, ms = 120000, lane = 3) => {
+    // a lane 'lane' metres to the right of the centre line (a toll booth stands on the centre line at the landing)
+    const pts = await p.evaluate(
+      ([i, lane]) =>
+        VISTA.q.roads[i].map((q, k, R) => {
+          const a = R[Math.max(0, k - 1)],
+            b = R[Math.min(R.length - 1, k + 1)],
+            L = Math.hypot(b[0] - a[0], b[1] - a[1]);
+          return [q[0] - ((b[1] - a[1]) / L) * lane, q[1] + ((b[0] - a[0]) / L) * lane];
+        }),
+      [i, lane]
+    );
+    let d = 0;
+    for (const [x, z] of pts) d = await g.goto(x, z, ms);
     return d;
   };
   g.shot = n => p.screenshot({ path: dir + '/' + n + '.png' });

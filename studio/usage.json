@@ -1,5 +1,5 @@
 {
- "at": "2026-12-16T09:12:09.952Z",
+ "at": "2026-12-16T09:57:57.557Z",
  "founded": "2026-12-15T08:40:00Z",
  "prices": {
   "opus": [
@@ -27,41 +27,41 @@
  "people": {
   "lead": {
    "all": {
-    "input": 2502,
-    "output": 851173,
-    "cacheRead": 289914395,
-    "cacheWrite": 3470405,
-    "calls": 1173,
-    "cost": 94.62,
+    "input": 2540,
+    "output": 864773,
+    "cacheRead": 300108965,
+    "cacheWrite": 3490047,
+    "calls": 1192,
+    "cost": 95.86,
     "model": "opus"
    },
    "studio": {
-    "input": 1160,
-    "output": 382502,
-    "cacheRead": 152150346,
-    "cacheWrite": 2031329,
-    "calls": 525,
-    "cost": 46.18,
+    "input": 1198,
+    "output": 396102,
+    "cacheRead": 162344916,
+    "cacheWrite": 2050971,
+    "calls": 544,
+    "cost": 47.41,
     "model": "opus"
    }
   },
   "helpers": {
    "all": {
-    "input": 1122,
-    "output": 659119,
-    "cacheRead": 66171690,
-    "cacheWrite": 4016899,
-    "calls": 556,
-    "cost": 8.74,
+    "input": 1130,
+    "output": 661073,
+    "cacheRead": 66639168,
+    "cacheWrite": 4018482,
+    "calls": 560,
+    "cost": 8.81,
     "model": "haiku"
    },
    "studio": {
-    "input": 490,
-    "output": 341707,
-    "cacheRead": 27071073,
-    "cacheWrite": 1266106,
-    "calls": 240,
-    "cost": 7.85,
+    "input": 498,
+    "output": 343661,
+    "cacheRead": 27538551,
+    "cacheWrite": 1267689,
+    "calls": 244,
+    "cost": 7.92,
     "model": "haiku"
    }
   },
@@ -189,21 +189,21 @@
   },
   "sonnet": {
    "all": {
-    "input": 1190,
-    "output": 622340,
-    "cacheRead": 107347056,
-    "cacheWrite": 2290116,
-    "calls": 581,
-    "cost": 23.39,
+    "input": 1236,
+    "output": 637894,
+    "cacheRead": 118009104,
+    "cacheWrite": 2311341,
+    "calls": 604,
+    "cost": 24.69,
     "model": "sonnet"
    },
    "studio": {
-    "input": 1190,
-    "output": 622340,
-    "cacheRead": 107347056,
-    "cacheWrite": 2290116,
-    "calls": 581,
-    "cost": 23.39,
+    "input": 1236,
+    "output": 637894,
+    "cacheRead": 118009104,
+    "cacheWrite": 2311341,
+    "calls": 604,
+    "cost": 24.69,
     "model": "sonnet"
    }
   },
@@ -941,12 +941,30 @@
    "tokens": 2302925
   },
   {
+   "h": "a1327fa",
+   "t": "2026-12-16T09:12:39.000Z",
+   "s": "Vista Real: night lights and glow halos",
+   "merge": false,
+   "dept": "graphics",
+   "cost": 0,
+   "tokens": 0
+  },
+  {
+   "h": "66c0071",
+   "t": "2026-12-16T09:12:57.000Z",
+   "s": "Merge Graphics (Pixel): Vista Real night lights and halos",
+   "merge": true,
+   "dept": "lead",
+   "cost": 0.27,
+   "tokens": 2171208
+  },
+  {
    "h": "",
-   "t": "2026-12-16T09:10:02.064Z",
+   "t": "2026-12-16T09:12:57.802Z",
    "s": "Work in progress",
    "dept": "lead",
-   "cost": 0.14,
-   "tokens": 1171927,
+   "cost": 1.18,
+   "tokens": 9699592,
    "open": true
   },
   {
