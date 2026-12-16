@@ -1,5 +1,5 @@
 {
- "at": "2026-12-16T11:32:29.894Z",
+ "at": "2026-12-16T12:20:34.872Z",
  "founded": "2026-12-15T08:40:00Z",
  "prices": {
   "opus": [
@@ -27,41 +27,41 @@
  "people": {
   "lead": {
    "all": {
-    "input": 2606,
-    "output": 893391,
-    "cacheRead": 317461775,
-    "cacheWrite": 3549044,
-    "calls": 1222,
-    "cost": 98.12,
+    "input": 2636,
+    "output": 903744,
+    "cacheRead": 326675379,
+    "cacheWrite": 3565257,
+    "calls": 1237,
+    "cost": 99.21,
     "model": "opus"
    },
    "studio": {
-    "input": 1264,
-    "output": 424720,
-    "cacheRead": 179697726,
-    "cacheWrite": 2109968,
-    "calls": 574,
-    "cost": 49.67,
+    "input": 1294,
+    "output": 435073,
+    "cacheRead": 188911330,
+    "cacheWrite": 2126181,
+    "calls": 589,
+    "cost": 50.76,
     "model": "opus"
    }
   },
   "helpers": {
    "all": {
-    "input": 1586,
-    "output": 877492,
-    "cacheRead": 87290345,
-    "cacheWrite": 5000704,
-    "calls": 787,
-    "cost": 9.25,
+    "input": 1590,
+    "output": 882284,
+    "cacheRead": 87400377,
+    "cacheWrite": 5114587,
+    "calls": 789,
+    "cost": 9.27,
     "model": "haiku"
    },
    "studio": {
-    "input": 954,
-    "output": 560080,
-    "cacheRead": 48189728,
-    "cacheWrite": 2249911,
-    "calls": 471,
-    "cost": 8.36,
+    "input": 958,
+    "output": 564872,
+    "cacheRead": 48299760,
+    "cacheWrite": 2363794,
+    "calls": 473,
+    "cost": 8.37,
     "model": "haiku"
    }
   },
@@ -189,41 +189,41 @@
   },
   "sonnet": {
    "all": {
-    "input": 1302,
-    "output": 666512,
-    "cacheRead": 135361914,
-    "cacheWrite": 2370338,
-    "calls": 634,
-    "cost": 26.95,
+    "input": 1332,
+    "output": 676865,
+    "cacheRead": 144575518,
+    "cacheWrite": 2386551,
+    "calls": 649,
+    "cost": 28.04,
     "model": "sonnet"
    },
    "studio": {
-    "input": 1302,
-    "output": 666512,
-    "cacheRead": 135361914,
-    "cacheWrite": 2370338,
-    "calls": 634,
-    "cost": 26.95,
+    "input": 1332,
+    "output": 676865,
+    "cacheRead": 144575518,
+    "cacheWrite": 2386551,
+    "calls": 649,
+    "cost": 28.04,
     "model": "sonnet"
    }
   },
   "haiku": {
    "all": {
-    "input": 1180,
-    "output": 587104,
-    "cacheRead": 62862871,
-    "cacheWrite": 4008820,
-    "calls": 589,
-    "cost": 1.42,
+    "input": 1184,
+    "output": 591896,
+    "cacheRead": 62972903,
+    "cacheWrite": 4122703,
+    "calls": 591,
+    "cost": 1.44,
     "model": "haiku"
    },
    "studio": {
-    "input": 548,
-    "output": 269692,
-    "cacheRead": 23762254,
-    "cacheWrite": 1258027,
-    "calls": 273,
-    "cost": 0.53,
+    "input": 552,
+    "output": 274484,
+    "cacheRead": 23872286,
+    "cacheWrite": 1371910,
+    "calls": 275,
+    "cost": 0.55,
     "model": "haiku"
    }
   }
@@ -977,12 +977,21 @@
    "tokens": 11306111
   },
   {
-   "h": "",
-   "t": "2026-12-16T10:20:54.513Z",
-   "s": "Work in progress",
+   "h": "4e4f5f7",
+   "t": "2026-12-16T11:32:30.000Z",
+   "s": "Vista Real: swimmers are pulled back to the nearest shore, no jump to Gull Island",
+   "merge": false,
    "dept": "lead",
    "cost": 1.93,
-   "tokens": 27984654,
+   "tokens": 27984654
+  },
+  {
+   "h": "",
+   "t": "2026-12-16T11:32:35.375Z",
+   "s": "Work in progress",
+   "dept": "lead",
+   "cost": 1.11,
+   "tokens": 9468911,
    "open": true
   },
   {

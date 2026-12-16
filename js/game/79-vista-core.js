@@ -78,6 +78,15 @@
       land = SEA + FAR.height(q, x, z); // the distant model stands on SEA + landH
     return deckY + (land - deckY) * sm(10, 70, e);
   };
+  // the bridge deck is a floor at one height: while the bridge is open anything that is over the deck and not far below it
+  // stands on it, however long a frame took (a hitch used to drop a car through the deck, and it could not climb back)
+  const ga0 = groundAt;
+  groundAt = (x, z, y) => {
+    const g = ga0(x, z, y);
+    if (x < -190 && V.ready() && window.VISTADECK && VISTADECK() && y > deckY - 2.6 && segD(x, z) < 4.9)
+      return Math.max(g, deckY);
+    return g;
+  };
   const g0 = baseGround;
   baseGround = (x, z) => (x < -300 && V.inside(x, z) ? V.h(x, z) : g0(x, z));
   // while the player is far out at sea on the island side, the shore pulls them back gently (the old world edge pulled to the centre)

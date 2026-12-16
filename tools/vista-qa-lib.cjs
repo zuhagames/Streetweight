@@ -20,7 +20,15 @@ const TYPES = {
   '.glb': 'model/gltf-binary',
 };
 // no web server needed: requests to http://127.0.0.1:<port>/ are answered from the repository folder on disk
-exports.open = async ({ port = 8124, lang = 'en', phone = false, vista = 1, night = false, dir = '.' } = {}) => {
+exports.open = async ({
+  port = 8124,
+  lang = 'en',
+  phone = false,
+  vista = 1,
+  night = false,
+  dir = '.',
+  query = '',
+} = {}) => {
   const b = await chromium.launch({
     args: ['--use-gl=angle', '--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist'],
   });
@@ -56,7 +64,7 @@ exports.open = async ({ port = 8124, lang = 'en', phone = false, vista = 1, nigh
       return Promise.resolve();
     };
   }, lang);
-  await p.goto('http://127.0.0.1:' + port + '/?nosw' + (vista ? '&vista=1' : ''));
+  await p.goto('http://127.0.0.1:' + port + '/?nosw' + (vista ? '&vista=1' : '') + query);
   await p.waitForTimeout(20000);
   await p
     .waitForFunction(() => !document.body.innerText.includes('Building the island'), null, { timeout: 120000 })

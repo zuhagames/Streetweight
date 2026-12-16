@@ -263,6 +263,7 @@
   const BRIDGE = /[?&]bridge=1/.test(location.search); // Bridge Sprint in the menu: on with ?bridge=1 until a clean drive on a real PC
   // the bridge state has one owner: window.VISTA.open (79-vista-core.js) or the sprint
   window.VISTABRIDGE = bridgeOpen;
+  window.VISTADECK = () => BR.open;
   RC.hooks.start.push(kind => bridgeOpen(kind == 'bridge' || !!(window.VISTA && VISTA.open)));
   // the bridge is open for the sprint, or for the whole of Vista Real; anywhere else it is closed again
   TICK.push(() => {
