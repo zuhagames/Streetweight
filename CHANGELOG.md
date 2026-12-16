@@ -5,6 +5,8 @@ finished and tested.
 
 ## Unreleased (dev)
 
+- Vista Real missions 2 to 4 (House Always Wins, Harbour Run, Slack Tide): fetch the ledger from the casino vault, run it to the yacht, and choose its fate at the warehouse (Czech translated).
+
 - Vista Real (work in progress): the mainland city across the west bridge becomes a place to walk and drive on in Free mode (the story mode after the ending). Found the real cause of the Bridge Sprint failure: an invisible world edge pushed cars back 38 m off the main island; fixed. Island ground, building colliders, a building kit and the first mission "Open Road".
 
 - Vista Real marina and harbour: quay with piers, 12 boats and 2 yachts, restaurant, harbour office, boat house, fuel station, container yard with quay cranes and a cargo ship, and a walk-in warehouse; the road from the hub gets kerbs, a centre line and lamps.
