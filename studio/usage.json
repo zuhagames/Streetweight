@@ -1,5 +1,5 @@
 {
- "at": "2026-12-16T09:57:57.557Z",
+ "at": "2026-12-16T10:20:45.765Z",
  "founded": "2026-12-15T08:40:00Z",
  "prices": {
   "opus": [
@@ -27,41 +27,41 @@
  "people": {
   "lead": {
    "all": {
-    "input": 2540,
-    "output": 864773,
-    "cacheRead": 300108965,
-    "cacheWrite": 3490047,
-    "calls": 1192,
-    "cost": 95.86,
+    "input": 2556,
+    "output": 873215,
+    "cacheRead": 304007200,
+    "cacheWrite": 3508637,
+    "calls": 1199,
+    "cost": 96.41,
     "model": "opus"
    },
    "studio": {
-    "input": 1198,
-    "output": 396102,
-    "cacheRead": 162344916,
-    "cacheWrite": 2050971,
-    "calls": 544,
-    "cost": 47.41,
+    "input": 1214,
+    "output": 404544,
+    "cacheRead": 166243151,
+    "cacheWrite": 2069561,
+    "calls": 551,
+    "cost": 47.96,
     "model": "opus"
    }
   },
   "helpers": {
    "all": {
-    "input": 1130,
-    "output": 661073,
-    "cacheRead": 66639168,
-    "cacheWrite": 4018482,
-    "calls": 560,
-    "cost": 8.81,
+    "input": 1296,
+    "output": 729534,
+    "cacheRead": 72880617,
+    "cacheWrite": 4522978,
+    "calls": 643,
+    "cost": 8.97,
     "model": "haiku"
    },
    "studio": {
-    "input": 498,
-    "output": 343661,
-    "cacheRead": 27538551,
-    "cacheWrite": 1267689,
-    "calls": 244,
-    "cost": 7.92,
+    "input": 664,
+    "output": 412122,
+    "cacheRead": 33780000,
+    "cacheWrite": 1772185,
+    "calls": 327,
+    "cost": 8.08,
     "model": "haiku"
    }
   },
@@ -189,41 +189,41 @@
   },
   "sonnet": {
    "all": {
-    "input": 1236,
-    "output": 637894,
-    "cacheRead": 118009104,
-    "cacheWrite": 2311341,
-    "calls": 604,
-    "cost": 24.69,
+    "input": 1252,
+    "output": 646336,
+    "cacheRead": 121907339,
+    "cacheWrite": 2329931,
+    "calls": 611,
+    "cost": 25.24,
     "model": "sonnet"
    },
    "studio": {
-    "input": 1236,
-    "output": 637894,
-    "cacheRead": 118009104,
-    "cacheWrite": 2311341,
-    "calls": 604,
-    "cost": 24.69,
+    "input": 1252,
+    "output": 646336,
+    "cacheRead": 121907339,
+    "cacheWrite": 2329931,
+    "calls": 611,
+    "cost": 25.24,
     "model": "sonnet"
    }
   },
   "haiku": {
    "all": {
-    "input": 724,
-    "output": 370685,
-    "cacheRead": 42211694,
-    "cacheWrite": 3026598,
-    "calls": 362,
-    "cost": 0.99,
+    "input": 890,
+    "output": 439146,
+    "cacheRead": 48453143,
+    "cacheWrite": 3531094,
+    "calls": 445,
+    "cost": 1.15,
     "model": "haiku"
    },
    "studio": {
-    "input": 92,
-    "output": 53273,
-    "cacheRead": 3111077,
-    "cacheWrite": 275805,
-    "calls": 46,
-    "cost": 0.09,
+    "input": 258,
+    "output": 121734,
+    "cacheRead": 9352526,
+    "cacheWrite": 780301,
+    "calls": 129,
+    "cost": 0.25,
     "model": "haiku"
    }
   }
@@ -959,12 +959,21 @@
    "tokens": 2171208
   },
   {
-   "h": "",
-   "t": "2026-12-16T09:12:57.802Z",
-   "s": "Work in progress",
+   "h": "75ece4a",
+   "t": "2026-12-16T09:57:57.000Z",
+   "s": "Vista Real: QA helper for roads and lanes",
+   "merge": false,
    "dept": "lead",
    "cost": 1.18,
-   "tokens": 9699592,
+   "tokens": 9699592
+  },
+  {
+   "h": "",
+   "t": "2026-12-16T09:58:36.144Z",
+   "s": "Work in progress",
+   "dept": "lead",
+   "cost": 0.71,
+   "tokens": 10739855,
    "open": true
   },
   {

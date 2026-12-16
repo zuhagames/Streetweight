@@ -3,6 +3,23 @@
 //   await g.tp('plaza'); await g.walk('KeyW', 3000); await g.state(); await g.shot('name'); await g.close();
 // g.errs collects page errors and console errors. g.fell() is true if the player is under the island (y < -1.5 on land).
 const { chromium } = require('playwright');
+const fs = require('fs');
+const path = require('path');
+const ROOT = path.join(__dirname, '..');
+const TYPES = {
+  '.html': 'text/html',
+  '.js': 'text/javascript',
+  '.json': 'application/json',
+  '.png': 'image/png',
+  '.jpg': 'image/jpeg',
+  '.svg': 'image/svg+xml',
+  '.webmanifest': 'application/manifest+json',
+  '.mp3': 'audio/mpeg',
+  '.ogg': 'audio/ogg',
+  '.wav': 'audio/wav',
+  '.glb': 'model/gltf-binary',
+};
+// no web server needed: requests to http://127.0.0.1:<port>/ are answered from the repository folder on disk
 exports.open = async ({ port = 8124, lang = 'en', phone = false, vista = 1, night = false, dir = '.' } = {}) => {
   const b = await chromium.launch({
     args: ['--use-gl=angle', '--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist'],
@@ -12,6 +29,18 @@ exports.open = async ({ port = 8124, lang = 'en', phone = false, vista = 1, nigh
       ? { viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true, deviceScaleFactor: 2 }
       : { viewport: { width: 1100, height: 650 } }
   );
+  await ctx.route('http://127.0.0.1:' + port + '/**', route => {
+    const u = new URL(route.request().url());
+    let f = path.join(ROOT, decodeURIComponent(u.pathname));
+    if (u.pathname.endsWith('/')) f = path.join(f, 'index.html');
+    if (!f.startsWith(ROOT) || !fs.existsSync(f) || fs.statSync(f).isDirectory())
+      return route.fulfill({ status: 404, body: '' });
+    return route.fulfill({
+      status: 200,
+      body: fs.readFileSync(f),
+      contentType: TYPES[path.extname(f)] || 'application/octet-stream',
+    });
+  });
   const p = await ctx.newPage();
   const errs = [];
   p.on('pageerror', e => errs.push('pageerror: ' + e.message));
