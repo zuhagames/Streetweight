@@ -46,6 +46,11 @@
     'position:fixed;left:50%;top:calc(64px + env(safe-area-inset-top,0px));transform:translateX(-50%);z-index:30;display:none;' +
     'background:rgba(10,14,18,.72);color:#f3eee2;font:600 15px/1.35 "Segoe UI",system-ui,sans-serif;padding:7px 16px;border-left:4px solid #f2b84b;max-width:80vw;text-align:center;pointer-events:none';
   document.body.appendChild(hud);
+  // phone in portrait: the row of Map / Trophies / Pause / Photo buttons sits at the top, so the objective goes below it
+  const st = document.createElement('style');
+  st.textContent =
+    '@media (orientation:portrait){body.is-mobile #vm-hud{top:calc(180px + env(safe-area-inset-top,0px));max-width:92vw;font-size:14px}}';
+  document.head.appendChild(st);
   const setHud = t => {
     hud.style.display = t ? 'block' : 'none';
     if (t && hud.textContent !== t) hud.textContent = t;
