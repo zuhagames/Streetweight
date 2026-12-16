@@ -1,5 +1,5 @@
 {
- "at": "2026-12-16T10:20:45.765Z",
+ "at": "2026-12-16T11:07:05.553Z",
  "founded": "2026-12-15T08:40:00Z",
  "prices": {
   "opus": [
@@ -27,41 +27,41 @@
  "people": {
   "lead": {
    "all": {
-    "input": 2556,
-    "output": 873215,
-    "cacheRead": 304007200,
-    "cacheWrite": 3508637,
-    "calls": 1199,
-    "cost": 96.41,
+    "input": 2580,
+    "output": 881643,
+    "cacheRead": 309715326,
+    "cacheWrite": 3523584,
+    "calls": 1209,
+    "cost": 97.12,
     "model": "opus"
    },
    "studio": {
-    "input": 1214,
-    "output": 404544,
-    "cacheRead": 166243151,
-    "cacheWrite": 2069561,
-    "calls": 551,
-    "cost": 47.96,
+    "input": 1238,
+    "output": 412972,
+    "cacheRead": 171951277,
+    "cacheWrite": 2084508,
+    "calls": 561,
+    "cost": 48.68,
     "model": "opus"
    }
   },
   "helpers": {
    "all": {
-    "input": 1296,
-    "output": 729534,
-    "cacheRead": 72880617,
-    "cacheWrite": 4522978,
-    "calls": 643,
-    "cost": 8.97,
+    "input": 1418,
+    "output": 775347,
+    "cacheRead": 80724755,
+    "cacheWrite": 4622879,
+    "calls": 703,
+    "cost": 9.09,
     "model": "haiku"
    },
    "studio": {
-    "input": 664,
-    "output": 412122,
-    "cacheRead": 33780000,
-    "cacheWrite": 1772185,
-    "calls": 327,
-    "cost": 8.08,
+    "input": 786,
+    "output": 457935,
+    "cacheRead": 41624138,
+    "cacheWrite": 1872086,
+    "calls": 387,
+    "cost": 8.19,
     "model": "haiku"
    }
   },
@@ -189,41 +189,41 @@
   },
   "sonnet": {
    "all": {
-    "input": 1252,
-    "output": 646336,
-    "cacheRead": 121907339,
-    "cacheWrite": 2329931,
-    "calls": 611,
-    "cost": 25.24,
+    "input": 1276,
+    "output": 654764,
+    "cacheRead": 127615465,
+    "cacheWrite": 2344878,
+    "calls": 621,
+    "cost": 25.96,
     "model": "sonnet"
    },
    "studio": {
-    "input": 1252,
-    "output": 646336,
-    "cacheRead": 121907339,
-    "cacheWrite": 2329931,
-    "calls": 611,
-    "cost": 25.24,
+    "input": 1276,
+    "output": 654764,
+    "cacheRead": 127615465,
+    "cacheWrite": 2344878,
+    "calls": 621,
+    "cost": 25.96,
     "model": "sonnet"
    }
   },
   "haiku": {
    "all": {
-    "input": 890,
-    "output": 439146,
-    "cacheRead": 48453143,
-    "cacheWrite": 3531094,
-    "calls": 445,
-    "cost": 1.15,
+    "input": 1012,
+    "output": 484959,
+    "cacheRead": 56297281,
+    "cacheWrite": 3630995,
+    "calls": 505,
+    "cost": 1.26,
     "model": "haiku"
    },
    "studio": {
-    "input": 258,
-    "output": 121734,
-    "cacheRead": 9352526,
-    "cacheWrite": 780301,
-    "calls": 129,
-    "cost": 0.25,
+    "input": 380,
+    "output": 167547,
+    "cacheRead": 17196664,
+    "cacheWrite": 880202,
+    "calls": 189,
+    "cost": 0.37,
     "model": "haiku"
    }
   }
@@ -968,12 +968,21 @@
    "tokens": 9699592
   },
   {
+   "h": "3432548",
+   "t": "2026-12-16T10:20:54.000Z",
+   "s": "Vista Real QA helper without a web server; ledger",
+   "merge": false,
+   "dept": "lead",
+   "cost": 0.77,
+   "tokens": 11306111
+  },
+  {
    "h": "",
-   "t": "2026-12-16T09:58:36.144Z",
+   "t": "2026-12-16T10:20:54.513Z",
    "s": "Work in progress",
    "dept": "lead",
-   "cost": 0.71,
-   "tokens": 10739855,
+   "cost": 0.77,
+   "tokens": 13155243,
    "open": true
   },
   {

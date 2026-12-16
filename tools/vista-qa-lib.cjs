@@ -61,7 +61,13 @@ exports.open = async ({ port = 8124, lang = 'en', phone = false, vista = 1, nigh
   await p
     .waitForFunction(() => !document.body.innerText.includes('Building the island'), null, { timeout: 120000 })
     .catch(() => {});
-  await p.click('text=' + (lang == 'cs' ? 'VOLNÁ HRA' : 'FREE MODE'), { timeout: 8000, noWaitAfter: true });
+  try {
+    await p.click('text=' + (lang == 'cs' ? 'VOLNÁ HRA' : 'FREE MODE'), { timeout: 8000, noWaitAfter: true });
+  } catch (_) {
+    // the menu also works with the keyboard: the third entry is Free mode
+    for (let i = 0; i < 3; i++) await p.keyboard.press('ArrowDown');
+    await p.keyboard.press('Enter');
+  }
   await p.waitForTimeout(20000);
   if (night) await p.evaluate(() => (DN.t = DN.DAY + 5));
   const g = { p, b, errs };
@@ -126,7 +132,7 @@ exports.open = async ({ port = 8124, lang = 'en', phone = false, vista = 1, nigh
         ([x, z]) => {
           const c = P.inCar,
             q = c ? c.p : P.p,
-            yaw = c ? c.yaw : P.yaw || 0;
+            yaw = c ? c.yaw : typeof cy == 'number' ? cy : P.yaw || 0; // on foot the camera heading (cy) sets the direction
           let a = Math.atan2(x - q.x, z - q.z) - yaw;
           a = Math.atan2(Math.sin(a), Math.cos(a));
           return { a, d: Math.hypot(x - q.x, z - q.z) };
@@ -136,6 +142,14 @@ exports.open = async ({ port = 8124, lang = 'en', phone = false, vista = 1, nigh
       d = o.d;
       if (d < 6) break;
       const want = o.a > 0.1 ? 'KeyA' : o.a < -0.1 ? 'KeyD' : null;
+      if (Math.abs(o.a) > 2.2 && (await p.evaluate(() => !!P.inCar))) {
+        // pointing away from the target: reverse with the wheel turned, then go on
+        await p.keyboard.up('KeyW');
+        await p.keyboard.down('KeyS');
+        await p.waitForTimeout(1800);
+        await p.keyboard.up('KeyS');
+        continue;
+      }
       if (Math.abs(o.a) > 0.7) await p.keyboard.up('KeyW');
       else await p.keyboard.down('KeyW');
       if (want !== held) {
