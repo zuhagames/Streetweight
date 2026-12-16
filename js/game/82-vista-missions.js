@@ -218,7 +218,7 @@
     'Mara Vale': 'Mara Vale',
     Reno: 'Reno',
     'You crossed the one bridge nobody was meant to cross again. Nice driving.':
-      'Přejel jsi most, přes který už nikdo jet neměl. Pěkná jízda.',
+      'Přejel jsi most, po kterém už neměl jezdit nikdo. Pěkná jízda.',
     'They closed both bridges two days after the bank job. "Repairs." There was never a crew.':
       'Oba mosty zavřeli dva dny po přepadení banky. „Opravy.“ Žádná parta tam nikdy nebyla.',
     'Mister Reno owns every casino on this strip, and he wants to know who came across.':
@@ -228,7 +228,7 @@
     'I am in.': 'Beru to.',
     'What is in the envelope?': 'Co je v té obálce?',
     'Your invitation. Without it nobody gets past the door.': 'Tvoje pozvánka. Bez ní se nikdo přes dveře nedostane.',
-    'Go. The strip is the lit one. You cannot miss it.': 'Jdi. Bulvár je ten osvětlený. Nemůžeš ho minout.',
+    'Go. The strip is the lit one. You cannot miss it.': 'Jdi. Bulvár máš rovnou před sebou, nemineš ho.',
     'You are the one from the island.': 'Ty jsi ten z ostrova.',
     'Mara said you drive well. Let us see if you also keep your mouth shut.':
       'Mara říkala, že dobře jezdíš. Uvidíme, jestli umíš i mlčet.',

@@ -408,6 +408,9 @@
     'Race winnings: $': 'Výhra ze závodu: $',
     'Hill Circuit': 'Horský okruh',
     'HILL CIRCUIT': 'HORSKÝ OKRUH',
+    Sprint: 'Běh',
+    'Hip fire': 'Střelba z boku',
+    none: 'žádná',
     'Win a race.': 'Vyhraj závod.',
     'Win a race on a bike.': 'Vyhraj závod na motorce.',
     'Win a race in a car.': 'Vyhraj závod v autě.',
@@ -1438,6 +1441,7 @@
   // ---------- rules for text with numbers in it ----------
   const plural = (n, a, b, c) => (n == 1 ? a : n >= 2 && n <= 4 ? b : c);
   const RULES = [
+    [/^(\d+) of (\d+)$/, m => m[1] + ' z ' + m[2]],
     [/^(.*?) {2}\$([\d,]+)$/, m => tr(m[1]) + '  $' + m[2]],
     [/^(.*?) {2}Unlocked (.*)$/, m => tr(m[1]) + '  Odemčeno ' + m[2]],
     [/^(.*?) {2}\+\$(\d+) \+(\d+) XP$/, m => tr(m[1]) + '  +$' + m[2] + ' +' + m[3] + ' XP'],
