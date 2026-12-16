@@ -65,6 +65,11 @@
   const showBeacon = (x, z, col) => {
     beaconMat.color.setHex(col || 0xf2b84b);
     beacon.position.set(x, Math.max(V.h(x, z), -1) + 45, z);
+    // thin and faint close up (it filled the screen at the giver), stronger from a distance
+    const d = dist(x, z),
+      t = Math.min(1, Math.max(0, (d - 5) / 25));
+    beaconMat.opacity = 0.08 + 0.27 * t;
+    beacon.scale.set(0.55 + 0.45 * t, 1, 0.55 + 0.45 * t);
     beacon.visible = true;
   };
 
