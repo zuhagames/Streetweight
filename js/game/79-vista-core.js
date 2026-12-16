@@ -10,7 +10,19 @@
 (() => {
   const q = FARISLES.find(i => i.id == 'vista');
   if (!q) return;
-  const V = (window.VISTA = { q, open: /[?&]vista=1/.test(location.search), spots: {} });
+  const FORCE = /[?&]vista=1/.test(location.search);
+  const V = (window.VISTA = { q, open: FORCE, spots: {} });
+  // who may cross: ?vista=1 always, Free mode always, the story mode only after the main story is finished
+  const storyDone = () => {
+    try {
+      return typeof SXG == 'function' && !!SXG().end;
+    } catch (_) {
+      return false;
+    }
+  };
+  TICK.push(() => {
+    V.open = FORCE || (typeof GMODE != 'undefined' && GMODE == 'free') || storyDone();
+  });
   // the bridges are built later, when the island is (harbour() in 22-bridges.js): find the west one on first use
   let br = null,
     f = null,

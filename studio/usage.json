@@ -1,5 +1,5 @@
 {
- "at": "2026-12-16T08:31:52.240Z",
+ "at": "2026-12-16T08:38:06.871Z",
  "founded": "2026-12-15T08:40:00Z",
  "prices": {
   "opus": [
@@ -27,41 +27,41 @@
  "people": {
   "lead": {
    "all": {
-    "input": 2426,
-    "output": 808482,
-    "cacheRead": 271612716,
-    "cacheWrite": 3398550,
-    "calls": 1136,
-    "cost": 92.08,
+    "input": 2450,
+    "output": 829746,
+    "cacheRead": 277265240,
+    "cacheWrite": 3430209,
+    "calls": 1148,
+    "cost": 92.98,
     "model": "opus"
    },
    "studio": {
-    "input": 1084,
-    "output": 339811,
-    "cacheRead": 133848667,
-    "cacheWrite": 1959474,
-    "calls": 488,
-    "cost": 43.64,
+    "input": 1108,
+    "output": 361075,
+    "cacheRead": 139501191,
+    "cacheWrite": 1991133,
+    "calls": 500,
+    "cost": 44.54,
     "model": "opus"
    }
   },
   "helpers": {
    "all": {
-    "input": 842,
-    "output": 449949,
-    "cacheRead": 49639970,
-    "cacheWrite": 3513850,
-    "calls": 421,
-    "cost": 3.74,
+    "input": 914,
+    "output": 489007,
+    "cacheRead": 52383887,
+    "cacheWrite": 3709243,
+    "calls": 457,
+    "cost": 4.89,
     "model": "haiku"
    },
    "studio": {
-    "input": 210,
-    "output": 132537,
-    "cacheRead": 10539353,
-    "cacheWrite": 763057,
-    "calls": 105,
-    "cost": 2.85,
+    "input": 282,
+    "output": 171595,
+    "cacheRead": 13283270,
+    "cacheWrite": 958450,
+    "calls": 141,
+    "cost": 4,
     "model": "haiku"
    }
   },
@@ -189,21 +189,21 @@
   },
   "sonnet": {
    "all": {
-    "input": 834,
-    "output": 370479,
-    "cacheRead": 72513657,
-    "cacheWrite": 1715212,
-    "calls": 409,
-    "cost": 15.84,
+    "input": 930,
+    "output": 430801,
+    "cacheRead": 80910098,
+    "cacheWrite": 1942264,
+    "calls": 457,
+    "cost": 17.9,
     "model": "sonnet"
    },
    "studio": {
-    "input": 834,
-    "output": 370479,
-    "cacheRead": 72513657,
-    "cacheWrite": 1715212,
-    "calls": 409,
-    "cost": 15.84,
+    "input": 930,
+    "output": 430801,
+    "cacheRead": 80910098,
+    "cacheWrite": 1942264,
+    "calls": 457,
+    "cost": 17.9,
     "model": "sonnet"
    }
   },
@@ -765,18 +765,18 @@
    "t": "2026-12-16T07:05:28.000Z",
    "s": "Studio: Streetweight game budget $100, update 1 budget",
    "merge": false,
-   "dept": "lead",
-   "cost": 38.93,
-   "tokens": 100599766
+   "dept": "level",
+   "cost": 2.67,
+   "tokens": 12749885
   },
   {
    "h": "ff80153",
    "t": "2026-12-16T07:16:00.000Z",
    "s": "Studio: rules and ledger update",
    "merge": false,
-   "dept": "lead",
-   "cost": 1.26,
-   "tokens": 5183508
+   "dept": "level",
+   "cost": 0,
+   "tokens": 0
   },
   {
    "h": "8388458",
@@ -792,53 +792,62 @@
    "t": "2026-12-16T07:23:29.000Z",
    "s": "Studio: ledger after merge of UI department (Czech + phone buttons)",
    "merge": false,
-   "dept": "lead",
-   "cost": 0.55,
-   "tokens": 3812485
+   "dept": "level",
+   "cost": 0,
+   "tokens": 0
   },
   {
    "h": "3789d60",
    "t": "2026-12-16T07:24:15.000Z",
    "s": "Studio: budget per game, estimated start of update 1",
    "merge": false,
-   "dept": "lead",
-   "cost": 0.16,
-   "tokens": 1031503
+   "dept": "level",
+   "cost": 0,
+   "tokens": 0
   },
   {
    "h": "678ce31",
    "t": "2026-12-16T07:34:10.000Z",
    "s": "Czech: race HUD, controls and BUSTED texts; subtitles restore English on switch",
    "merge": false,
-   "dept": "lead",
-   "cost": 0.49,
-   "tokens": 5275083
+   "dept": "level",
+   "cost": 0,
+   "tokens": 0
   },
   {
    "h": "4887104",
    "t": "2026-12-16T07:42:55.000Z",
    "s": "Czech: achievement and daily challenge texts, rewards, modes title",
    "merge": false,
-   "dept": "lead",
-   "cost": 0.4,
-   "tokens": 3971867
+   "dept": "level",
+   "cost": 0,
+   "tokens": 0
   },
   {
    "h": "7c9be4b",
    "t": "2026-12-16T08:25:43.000Z",
    "s": "Vista Real foundation: bridge root cause (invisible world edge), island ground, building kit, ?vista=1 test entry",
    "merge": false,
-   "dept": "lead",
-   "cost": 2.08,
-   "tokens": 15031462
+   "dept": "level",
+   "cost": 0,
+   "tokens": 0
+  },
+  {
+   "h": "9601026",
+   "t": "2026-12-16T08:31:52.000Z",
+   "s": "Vista Real: building colliders from the distant model, named districts, screenshot tool",
+   "merge": false,
+   "dept": "level",
+   "cost": 0,
+   "tokens": 0
   },
   {
    "h": "",
-   "t": "2026-12-16T08:25:48.565Z",
+   "t": "2026-12-15T08:43:16.932Z",
    "s": "Work in progress",
    "dept": "lead",
-   "cost": 0.71,
-   "tokens": 5363137,
+   "cost": 46.64,
+   "tokens": 148952722,
    "open": true
   },
   {
@@ -857,15 +866,6 @@
    "dept": "graphics",
    "cost": 0.98,
    "tokens": 4013655,
-   "open": true
-  },
-  {
-   "h": "",
-   "t": "2026-12-15T08:46:56.964Z",
-   "s": "Work in progress",
-   "dept": "level",
-   "cost": 2.67,
-   "tokens": 12749885,
    "open": true
   },
   {
