@@ -1,5 +1,5 @@
 {
- "at": "2026-12-16T07:05:28.251Z",
+ "at": "2026-12-16T07:15:41.805Z",
  "founded": "2026-12-15T08:40:00Z",
  "prices": {
   "opus": [
@@ -27,41 +27,41 @@
  "people": {
   "lead": {
    "all": {
-    "input": 2262,
-    "output": 743342,
-    "cacheRead": 241225484,
-    "cacheWrite": 3270238,
-    "calls": 1060,
-    "cost": 87.88,
+    "input": 2270,
+    "output": 744811,
+    "cacheRead": 242209070,
+    "cacheWrite": 3272025,
+    "calls": 1062,
+    "cost": 88,
     "model": "opus"
    },
    "studio": {
-    "input": 920,
-    "output": 274671,
-    "cacheRead": 103461435,
-    "cacheWrite": 1831162,
-    "calls": 412,
-    "cost": 39.44,
+    "input": 928,
+    "output": 276140,
+    "cacheRead": 104445021,
+    "cacheWrite": 1832949,
+    "calls": 414,
+    "cost": 39.56,
     "model": "opus"
    }
   },
   "helpers": {
    "all": {
-    "input": 690,
-    "output": 335715,
-    "cacheRead": 41015441,
-    "cacheWrite": 3164568,
-    "calls": 345,
-    "cost": 2.28,
+    "input": 732,
+    "output": 389991,
+    "cacheRead": 44425756,
+    "cacheWrite": 3232263,
+    "calls": 366,
+    "cost": 3.34,
     "model": "haiku"
    },
    "studio": {
-    "input": 58,
-    "output": 18303,
-    "cacheRead": 1914824,
-    "cacheWrite": 413775,
-    "calls": 29,
-    "cost": 1.39,
+    "input": 100,
+    "output": 72579,
+    "cacheRead": 5325139,
+    "cacheWrite": 481470,
+    "calls": 50,
+    "cost": 2.44,
     "model": "sonnet"
    }
   },
@@ -189,21 +189,21 @@
   },
   "sonnet": {
    "all": {
-    "input": 606,
-    "output": 243896,
-    "cacheRead": 36608674,
-    "cacheWrite": 1507009,
-    "calls": 301,
-    "cost": 10.28,
+    "input": 656,
+    "output": 299641,
+    "cacheRead": 41002575,
+    "cacheWrite": 1576491,
+    "calls": 324,
+    "cost": 11.45,
     "model": "sonnet"
    },
    "studio": {
-    "input": 606,
-    "output": 243896,
-    "cacheRead": 36608674,
-    "cacheWrite": 1507009,
-    "calls": 301,
-    "cost": 10.28,
+    "input": 656,
+    "output": 299641,
+    "cacheRead": 41002575,
+    "cacheWrite": 1576491,
+    "calls": 324,
+    "cost": 11.45,
     "model": "sonnet"
    }
   },
@@ -761,12 +761,21 @@
    "tokens": 0
   },
   {
-   "h": "",
-   "t": "2026-12-15T08:43:16.932Z",
-   "s": "Work in progress",
+   "h": "a3ca7e1",
+   "t": "2026-12-16T07:05:28.000Z",
+   "s": "Studio: Streetweight game budget $100, update 1 budget",
+   "merge": false,
    "dept": "lead",
    "cost": 38.93,
-   "tokens": 100599766,
+   "tokens": 100599766
+  },
+  {
+   "h": "",
+   "t": "2026-12-16T07:05:34.559Z",
+   "s": "Work in progress",
+   "dept": "lead",
+   "cost": 1.17,
+   "tokens": 4519178,
    "open": true
   },
   {

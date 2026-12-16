@@ -23,7 +23,7 @@ studio work: Zuha Games aims to be the next big studio.
 
 - **CEO:** the repository owner. Gives the orders; the lead passes them on to
   the departments.
-- **Lead programmer (opus):** the CEO's right hand and the only opus agent. It
+- **Lead programmer (sonnet, with an opus advisor the CEO set up on 16 Dec; the lead calls the advisor before choosing an approach, when stuck and before declaring done):** the CEO's right hand. Noir (Graphics, Ratafak) is the only opus worker, approved by the CEO. It
   does the hardest work itself (core systems, world hub, networking, tricky
   bugs), assigns work to the departments, reviews their branches and merges them
   into `dev`. It does not only give orders.
