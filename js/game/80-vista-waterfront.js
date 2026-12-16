@@ -620,3 +620,16 @@
     }
   });
 })();
+
+// the distant model's houses and palms stood where the plaza, the landing and the casino are: clear them (before the build)
+(() => {
+  const V = window.VISTA;
+  if (!V || !V.clear) return;
+  const c = V.casino,
+    rects = [[-582, -66, -520, -22]]; // landing, toll plaza and plaza
+  if (c && c.centre) {
+    const r = Math.hypot(c.w, c.d) / 2 + 9;
+    rects.push([c.centre[0] - r, c.centre[1] - r, c.centre[0] + r, c.centre[1] + r]);
+  }
+  V.clear(...rects);
+})();
