@@ -61,7 +61,7 @@
     'Go to the warehouse gate': 'Jdi k bráně skladu',
     'Go inside the warehouse': 'Jdi dovnitř do skladu',
     'You came. Good.': 'Přišel jsi. Dobře.',
-    'He was not invited.': 'Tebe sem nikdo nezval.',
+    'He was not invited.': 'Nikdo ho nezval.',
     'Neither were you, Mara. The ledger is mine. So is the money in it.':
       'Ty taky ne, Maro. Ta kniha je moje. A peníze v ní taky.',
     'Your money? Page nine says every cent came out of the people who worked for you.':
